@@ -23,11 +23,11 @@ function artDirected(desktop: string, desktopSize: Size, mobile: string, mobileS
   return { desktopSrcSet: srcSet, img: { ...img, srcSet: mobileSrcSet } };
 }
 
-// St Stephen's, Ponsonby (client's first review): the lancet wall on wide screens, the rose window on
-// phones. Each holds a cross of mullions that lines up with the T (lib/motion/crossAlign.ts).
+// St Stephen's, Ponsonby: the facade on wide screens, the rose window on phones. Each holds a cross
+// of mullions that lines up with the T (lib/motion/crossAlign.ts).
 const cross = artDirected(
-  "/images/hero/window-desktop.jpg",
-  { width: 2046, height: 1475 },
+  "/images/hero/church-desktop.jpg",
+  { width: 2752, height: 1536 },
   "/images/hero/window-mobile.jpg",
   { width: 1535, height: 2047 },
 );

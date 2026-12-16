@@ -25,7 +25,7 @@ Logo: PNG `public/images/logo/6–9-logo.png` (black, white, cream, green; trans
 Tone: majestic, intimate, peaceful, minimalist. Not a megachurch look.
 
 ## Nodo signature
-Every Nodo site has a preloader, a striking preloader → hero transition, a high-impact hero, and the footer credit "Built with 💚 by Nodo.co.nz". Here: a Latin-cross window opens behind ALTAR in the preloader and becomes the pinned hero's window, which grows to full screen on scroll. The window, the cross of mullions in the St Stephen's photo (a lancet on desktop, the rose window on phones) and the T of ALTAR share one stem and one crossbar (measured live: `src/lib/motion/glyph.ts`, `crossAlign.ts`, `windowShape.ts`); the shape can be switched back to the gothic arch (plan §1).
+Every Nodo site has a preloader, a striking preloader → hero transition, a high-impact hero, and the footer credit "Built with 💚 by Nodo.co.nz". Here: a Latin-cross window opens behind ALTAR in the preloader and becomes the pinned hero's window, which grows to full screen on scroll. The window, the cross of mullions in the St Stephen's photo (the facade's four-light window on desktop, the rose window on phones) and the T of ALTAR share one stem and one crossbar (measured live: `src/lib/motion/glyph.ts`, `crossAlign.ts`, `windowShape.ts`); the shape can be switched back to the gothic arch (plan §1).
 
 ## Content rules
 Never invent testimonials, people, dates, bios, numbers or quotes. Missing material → `<Placeholder>` with the final aspect ratio and a label. Spanish source texts are translated to English (en-NZ) pending client review.

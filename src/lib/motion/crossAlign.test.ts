@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { alignCrossToGlyph, coverScale, crossOnScreen, finalCrossTransform, mixTransforms, withCover } from "./crossAlign";
 
 describe("crossOnScreen", () => {
-  it("finds the centre lancet's cross in a 16:9 frame", () => {
+  it("finds the facade window's cross in a 16:9 frame", () => {
     const cross = crossOnScreen(1600, 900);
-    expect(cross.x).toBeCloseTo(782, -1);
-    expect(cross.y).toBeCloseTo(276, -1);
+    expect(cross.x).toBeCloseTo(806, -1);
+    expect(cross.y).toBeCloseTo(454, -1);
   });
 
   it("uses the portrait source on tall screens", () => {

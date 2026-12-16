@@ -108,7 +108,8 @@ Aplicada en EN y ES. Los textos en español de los ministerios, el home y Global
 - [ ] Fotos y biografías de líderes (hoy: placeholder)
 - [ ] Logo en SVG con la "A" con onda (hoy: PNG 6–9 en header/footer; "ALTAR" grande con TAN Mon Cheri)
 - [x] Email de contacto definitivo: contact@altar.org.nz
-- [x] Imágenes del hero: la cruz de IA se reemplazó por fotos de St Stephen's (revisión del 11-12-2026): muro de lancetas en escritorio, rosetón en teléfonos; Auckland (IA) sigue de fondo
+- [x] Imágenes del hero: la cruz de IA se reemplazó por fotos de St Stephen's (revisión del 11-12-2026): la fachada en escritorio (desde el 16-12-2026; original en `design-source/hero/church.png`), rosetón en teléfonos; Auckland (IA) sigue de fondo
+  - Para volver al muro de lancetas en escritorio: `window-desktop.jpg` sigue en `public/images/hero/`. En `HomeHero.tsx`, `cross` vuelve a esa ruta (2046×1475), y en `crossAlign.ts`, `CROSS_IN_IMAGE.landscape` vuelve a `{ width: 2046, height: 1475, x: 0.4885, y: 0.3491, barWidth: 0.0733 }`. El test de `crossAlign.test.ts` esperaba x 782, y 276
   - Para volver a la cruz de IA: las fotos siguen en `public/images/hero/cross-{desktop,mobile}.jpg`. En `HomeHero.tsx`, `cross` vuelve a esas rutas (escritorio 2752×1536, móvil 864×1536). En `src/lib/motion/crossAlign.ts`, `CROSS_IN_IMAGE` vuelve a `landscape: { width: 2752, height: 1536, x: 0.4996, y: 0.5104, barWidth: 0.089 }` y `portrait: { width: 864, height: 1536, x: 0.4988, y: 0.5104, barWidth: 0.2836 }`, y se restauran las expectativas de `crossAlign.test.ts` (ver el commit anterior a 0a6c50e)
 - [ ] Opcional: reemplazar Auckland por foto real equivalente (North Shore → CBD + Harbour Bridge, hora azul)
 - [ ] Plataforma y URL de la transmisión online (hoy: "Watch online" apunta a Instagram; cambiar `streamUrl` en `src/lib/site.ts`)

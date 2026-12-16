@@ -18,12 +18,14 @@ type CrossSpec = {
 };
 
 /**
- * St Stephen's photos (measured on public/images/hero). Landscape: the centre lancet of the window
- * wall, its mullion as the stem and its upper transom as the bar. Portrait: the rose window, whose
- * central mullions form a cross the full width of the window.
+ * St Stephen's photos (measured on public/images/hero). Landscape: the facade's four-light window,
+ * its central mullion as the stem and the upper row of glazing bars (taken where it meets the
+ * mullion; the facade is seen at an angle, so the row falls ~11° to the right) as the bar, the
+ * width of the glazed lights. Portrait: the rose window, whose central mullions form a cross the
+ * full width of the window.
  */
 export const CROSS_IN_IMAGE: Record<"landscape" | "portrait", CrossSpec> = {
-  landscape: { width: 2046, height: 1475, x: 0.4885, y: 0.3491, barWidth: 0.0733 },
+  landscape: { width: 2752, height: 1536, x: 0.5036, y: 0.5049, barWidth: 0.06 },
   portrait: { width: 1535, height: 2047, x: 0.5538, y: 0.21, barWidth: 0.407 },
 };
 

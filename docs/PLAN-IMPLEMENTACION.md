@@ -93,7 +93,7 @@ Secuencia continua (sello de los sitios Nodo: preloader + transición + hero de 
 - Mobile: misma secuencia con arco vertical; pin más corto.
 
 **Imágenes del hero (a generar/conseguir)**
-- Ventana del hero (revisión del cliente, 11-12-2026): fotos reales de St Stephen's en vez de la cruz de IA. Escritorio: muro de lancetas (la cruz es el parteluz y el travesaño de la lanceta central); teléfono: el rosetón (la cruz son sus parteluces centrales). Medidas en `src/lib/motion/crossAlign.ts`. Pendiente: originales en alta resolución.
+- Ventana del hero (revisión del cliente, 11-12-2026): fotos reales de St Stephen's en vez de la cruz de IA. Escritorio (desde el 16-12-2026): la fachada (`church-desktop.jpg`); la cruz es el parteluz central de la ventana de cuatro luces y su fila superior de travesaños, que cae ~11° hacia la derecha porque la fachada se ve en ángulo. Teléfono: el rosetón (la cruz son sus parteluces centrales). Medidas en `src/lib/motion/crossAlign.ts`.
 - Fondo Auckland: preferir foto real con licencia (Unsplash) sobre IA.
 - No usar IA para el edificio ni la congregación (autenticidad).
 
