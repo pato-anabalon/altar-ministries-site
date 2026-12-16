@@ -74,7 +74,7 @@ export function ContactForm({ defaultTopic }: { defaultTopic?: (typeof CONTACT_T
 
   if (status === "sent") {
     return (
-      <div role="status" className="grid gap-3 border-t border-rule pt-8">
+      <div role="status" data-testid="contact-form-sent" className="grid gap-3 border-t border-rule pt-8">
         <p className="type-h2">{t("sentTitle")}</p>
         <p className="type-lead text-muted">{t("sentText")}</p>
       </div>
@@ -84,20 +84,33 @@ export function ContactForm({ defaultTopic }: { defaultTopic?: (typeof CONTACT_T
   const error = (field: keyof ContactInput) => (errors[field] ? t(`errors.${errors[field]}`) : undefined);
 
   return (
-    <form ref={form} noValidate onSubmit={submit} onChange={onChange} className="grid gap-6">
-      {about && <p className="type-ui">{t("about", { about })}</p>}
+    <form ref={form} noValidate data-testid="contact-form" onSubmit={submit} onChange={onChange} className="grid gap-6">
+      {about && (
+        <p data-testid="contact-form-about" className="type-ui">
+          {t("about", { about })}
+        </p>
+      )}
 
       <div className="grid gap-6 sm:grid-cols-2">
-        <FormField id={`${id}-name`} label={t("name")} error={error("name")}>
+        <FormField id={`${id}-name`} label={t("name")} error={error("name")} data-testid="contact-form-name">
           {(describedBy) => (
-            <input id={`${id}-name`} name="name" autoComplete="name" className={controlClasses} aria-invalid={Boolean(errors.name)} aria-describedby={describedBy} />
+            <input
+              id={`${id}-name`}
+              name="name"
+              data-testid="contact-form-name-input"
+              autoComplete="name"
+              className={controlClasses}
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={describedBy}
+            />
           )}
         </FormField>
-        <FormField id={`${id}-email`} label={t("email")} error={error("email")}>
+        <FormField id={`${id}-email`} label={t("email")} error={error("email")} data-testid="contact-form-email">
           {(describedBy) => (
             <input
               id={`${id}-email`}
               name="email"
+              data-testid="contact-form-email-input"
               type="email"
               autoComplete="email"
               inputMode="email"
@@ -110,16 +123,26 @@ export function ContactForm({ defaultTopic }: { defaultTopic?: (typeof CONTACT_T
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
-        <FormField id={`${id}-phone`} label={t("phone")} error={error("phone")}>
+        <FormField id={`${id}-phone`} label={t("phone")} error={error("phone")} data-testid="contact-form-phone">
           {(describedBy) => (
-            <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" className={controlClasses} aria-invalid={Boolean(errors.phone)} aria-describedby={describedBy} />
+            <input
+              id={`${id}-phone`}
+              name="phone"
+              data-testid="contact-form-phone-input"
+              type="tel"
+              autoComplete="tel"
+              className={controlClasses}
+              aria-invalid={Boolean(errors.phone)}
+              aria-describedby={describedBy}
+            />
           )}
         </FormField>
-        <FormField id={`${id}-topic`} label={t("topic")} error={error("topic")}>
+        <FormField id={`${id}-topic`} label={t("topic")} error={error("topic")} data-testid="contact-form-topic">
           {(describedBy) => (
             <Select
               id={`${id}-topic`}
               name="topic"
+              data-testid="contact-form-topic-input"
               defaultValue={presetTopic}
               aria-invalid={Boolean(errors.topic)}
               aria-describedby={describedBy}
@@ -137,9 +160,17 @@ export function ContactForm({ defaultTopic }: { defaultTopic?: (typeof CONTACT_T
         </FormField>
       </div>
 
-      <FormField id={`${id}-message`} label={t("message")} error={error("message")}>
+      <FormField id={`${id}-message`} label={t("message")} error={error("message")} data-testid="contact-form-message">
         {(describedBy) => (
-          <textarea id={`${id}-message`} name="message" rows={6} className={controlClasses} aria-invalid={Boolean(errors.message)} aria-describedby={describedBy} />
+          <textarea
+            id={`${id}-message`}
+            name="message"
+            data-testid="contact-form-message-input"
+            rows={6}
+            className={controlClasses}
+            aria-invalid={Boolean(errors.message)}
+            aria-describedby={describedBy}
+          />
         )}
       </FormField>
 
@@ -153,6 +184,7 @@ export function ContactForm({ defaultTopic }: { defaultTopic?: (typeof CONTACT_T
         <label className="flex items-start gap-3 type-body">
           <input
             name="consent"
+            data-testid="contact-form-consent-input"
             type="checkbox"
             className="mt-1.5 size-4 shrink-0 accent-[var(--s-accent)]"
             aria-invalid={Boolean(errors.consent)}
@@ -163,16 +195,20 @@ export function ContactForm({ defaultTopic }: { defaultTopic?: (typeof CONTACT_T
           </span>
         </label>
         {errors.consent && (
-          <p id={`${id}-consent-error`} className="type-small">
+          <p id={`${id}-consent-error`} data-testid="contact-form-consent-error" className="type-small">
             {error("consent")}
           </p>
         )}
       </div>
 
       <div aria-live="polite" className="grid gap-4">
-        {status === "error" && <p className="type-body">{failure}</p>}
+        {status === "error" && (
+          <p data-testid="contact-form-failure" className="type-body">
+            {failure}
+          </p>
+        )}
         <div>
-          <Button type="submit" disabled={status === "sending"} arrow>
+          <Button type="submit" disabled={status === "sending"} arrow data-testid="contact-form-submit">
             {status === "sending" ? t("sending") : t("send")}
           </Button>
         </div>

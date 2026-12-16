@@ -22,6 +22,14 @@ export const photos = [
     alt: { en: "The worship team singing", es: "El equipo de adoración cantando" },
   },
   {
+    id: "st-stephens-exterior",
+    src: "/images/church/1.avif",
+    alt: {
+      en: "St Stephen’s Presbyterian Church on Jervois Road, Ponsonby, where we meet on Sundays",
+      es: "La iglesia presbiteriana St Stephen’s en Jervois Road, Ponsonby, donde nos reunimos los domingos",
+    },
+  },
+  {
     id: "conversation",
     src: "/images/church/3.avif",
     alt: { en: "Members of the church in conversation", es: "Miembros de la iglesia conversando" },

@@ -39,6 +39,23 @@ Motivo visual: el edificio de St Stephen's (arcos ojivales, rosetón, vitrales, 
 - cream vs white = 1.2 → las cards blancas sobre crema llevan borde `stone/15` o sombra suave.
 - Sin color de acento: CTAs en verde/crema. Derivar tintes de `green` (hover, bordes) con `color-mix`.
 
+#### Luz de vitral (solo `page-header`)
+Tomados de los vitrales de la iglesia (visita del 29-11-2026). **Uso exclusivo:** el fondo animado del `page-header` de las páginas internas. Hay tres propuestas guardadas, se elige con `GLASS` en `PageHeader.tsx` (activa: **rosetón con su luz**, en prueba):
+1. `GlassLight`: luz de colores cayendo sobre la pared crema (muy sutil sobre crema).
+2. `RoseWindow`: el rosetón real de la iglesia. Una cruz griega dentro de una retícula de piedra: cuatro paños centrales con flor (capullo ámbar, hojas menta), dos lancetas por brazo, una lanceta en cada diagonal con un trébol a cada lado contra el borde. Las lancetas llevan cuadros emplomados rosa y menta dentro de un borde de vidrio claro. Un sol bajo gira detrás (28 s por vuelta): cada paño se ilumina al pasar la luz y un resplandor de día se mueve por el vidrio claro. En el cuadro fijo la luz viene de arriba a la izquierda. Desde `xl` a plena intensidad, con el borde izquierdo después del ancho del intro (68ch ≈ 63rem) para no quedar detrás del texto; más angosto, un fragmento tenue (40 %) arriba a la derecha. Nunca en texto, botones, bordes, superficies ni otras secciones; el resto del sitio sigue sin color de acento.
+3. `RoseWindow withLight` (activa): el rosetón a la derecha y la luz que deja pasar. Cinco haces de colores (ámbar, rosa, menta, azul) salen del centro del vitral y se abren en abanico hacia el centro y la izquierda, inclinados hacia abajo; cada uno se mece un poco y respira desfasado. El color va mezclado con blanco para que se lea como luz sobre la pared y no como pintura, y se desvanece antes de llegar al texto.
+
+| Token | Hex | Vidrio |
+|---|---|---|
+| `--glass-blue` | #3F6FE0 | Azul cobalto de las lancetas |
+| `--glass-amber` | #E8B54A | Luz ámbar/amarilla sobre los muros |
+| `--glass-rose` | #C46AA8 | Rosa-púrpura de los paños |
+| `--glass-mint` | #74C69D | Verde menta de los cuadros emplomados del rosetón |
+
+- `GlassLight`: haces de luz difuminados con remate ojival, inclinados como el sol bajo; GSAP los desplaza y hace "respirar" su opacidad en ciclos largos (19–37 s) desfasados, así el color cambia donde se cruzan sin animar colores (solo transform/opacity). Se pausa fuera de pantalla; con movimiento reducido queda el cuadro fijo.
+- La luz más intensa cae a la derecha y se desvanece hacia abajo, lejos del H1 y del intro, para mantener el contraste AA.
+- Definidos en `.altar-glass` (`globals.css`), no en `@theme`: no existen utilidades Tailwind para ellos. `src/lib/glass.test.ts` falla si aparecen fuera de `GlassLight`/`RoseWindow` o si estos se usan fuera de `PageHeader`.
+
 ### Tipografía
 | Rol | Fuente | Uso |
 |---|---|---|
@@ -76,7 +93,7 @@ Secuencia continua (sello de los sitios Nodo: preloader + transición + hero de 
 - Mobile: misma secuencia con arco vertical; pin más corto.
 
 **Imágenes del hero (a generar/conseguir)**
-- Cruz con haz de luz: **luz cálida/blanca, sin neón rosa** (fuera de paleta y del tono "contracultura"). Generada con IA está bien (es simbólica). Entregar **16:9 y 9:16** o composición centrada con aire lateral.
+- Ventana del hero (revisión del cliente, 11-12-2026): fotos reales de St Stephen's en vez de la cruz de IA. Escritorio: muro de lancetas (la cruz es el parteluz y el travesaño de la lanceta central); teléfono: el rosetón (la cruz son sus parteluces centrales). Medidas en `src/lib/motion/crossAlign.ts`. Pendiente: originales en alta resolución.
 - Fondo Auckland: preferir foto real con licencia (Unsplash) sobre IA.
 - No usar IA para el edificio ni la congregación (autenticidad).
 
@@ -148,7 +165,7 @@ Modal con URL propia → `history.pushState` (integrado con el router de Next): 
 **Navegación**
 - Header: Visit Us · About · Ministries · Community · Global · Events · Resources · [Contact] · EN/ES. CTA "Plan your visit".
 - Footer: logo, dirección y horarios, Contact, Newsletter (signup), Policies, Instagram, copyright.
-- Las páginas de fase 2 no se enlazan hasta activarse (rutas sin generar, no 404 enlazados).
+- Las páginas de fase 2 no se enlazan hasta activarse: quedan `pending` en `pages.ts` (visibles en dev y test, 404 en producción) y se enlazan solas al quitar el `status` (`phase2Nav` en `lib/nav.ts`).
 
 ---
 
@@ -262,6 +279,7 @@ Principio: **peaceful**. Movimiento lento y suave que acompaña; nada que rebote
 | 8 | Contact + forms ✅ | `/api/contact` (Resend, `replyTo` del visitante, tema + contexto + idioma) y `/api/newsletter` (contacto en el segmento de Resend del idioma elegido, o aviso por correo si no hay segmentos). Schemas zod compartidos con el navegador (`lib/forms.ts`), errores en línea accesibles, honeypot y límite por IP. Sin claves: simulado en desarrollo, 503 en producción. Botones "Consulta por este equipo/evento" pasan `?about=&topic=` al formulario. Variables en `.env.example` |
 | 9 | Pulido ✅ | SEO: `sitemap.xml` bilingüe con hreflang (incluye ministerios y eventos), `robots.txt`, JSON-LD `Church` con dirección y Experiencia del domingo (`lib/jsonld.ts`), imagen para compartir por idioma (`[locale]/opengraph-image.tsx`, cruz + ALTAR en Mon Cheri) y tarjeta grande en X. Playwright + axe (`npm run test:e2e`): WCAG 2.2 AA en todas las páginas del sitemap, sin desborde en 375–1440 px, formularios, modal, idioma, skip link, 404. Arreglos: `<dl>` inválido en eventos, avisos de GSAP con placeholders, alineación de campos con error, chevron del select. Lighthouse local: páginas internas ~91–92 en rendimiento; en la Home el LCP llega con el preloader (~3.4 s, solo la primera visita de la sesión). Textos EN/ES revisados |
 | 10 | Lanzamiento (código listo) | Preparado: cabeceras de seguridad (`next.config.ts`), previews de Vercel fuera de buscadores (`robots.ts` según `VERCEL_ENV`), Vercel Analytics + Speed Insights en el layout, guía paso a paso en [LANZAMIENTO.md](./LANZAMIENTO.md). Falta (Pato): conectar Vercel, dominio altar.org.nz, variables de entorno, Resend, Search Console |
+| 11 | Fase 2: estructura | Give, Opportunities, Bookshop, Our churches y Supporters con rutas traducidas, schemas (`opportunities`, `global.churches`, `global.supporters`) y `<Placeholder>` donde falta material. Páginas `pending` (`isPageLive`): se ven en dev y en test, en producción dan 404 y no están en el sitemap ni enlazadas. Al activarse se enlazan solas: Give, Opportunities y Bookshop en el footer; Our churches y Supporters desde Global. Give ya muestra Kids Presents (referencia KIDS-EOY). Bookshop sin schema hasta definir el modelo |
 
 ---
 

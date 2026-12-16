@@ -8,9 +8,9 @@ import { cn } from "@/lib/cn";
  */
 export const heroLettersLayout = "pointer-events-none absolute inset-0 flex justify-center items-center portrait:pt-[14svh]";
 
-export function HeroLetters({ className, children }: { className?: string; children?: React.ReactNode }) {
+export function HeroLetters({ className, children, "data-testid": testId }: { className?: string; children?: React.ReactNode; "data-testid"?: string }) {
   return (
-    <div aria-hidden className={cn(heroLettersLayout, className)}>
+    <div aria-hidden data-testid={testId} className={cn(heroLettersLayout, className)}>
       <div className="relative">
         <span className="flex pt-[0.2em] font-display text-[clamp(5rem,17vw,17rem)] leading-none portrait:text-[21vw]">
           {["A", "L", "T", "A", "R"].map((letter, index) => (

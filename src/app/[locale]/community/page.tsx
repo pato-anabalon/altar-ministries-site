@@ -28,25 +28,34 @@ export default async function CommunityPage({ params }: PageProps<"/[locale]/com
     <>
       <PageHeader title={page.title} intro={page.intro} />
 
-      <Section surface="white" aria-label={page.title}>
+      <Section surface="white" aria-label={page.title} data-testid="community-programmes">
         <Container>
           <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
             <dl className="border-b border-rule lg:col-span-7">
               {programmes.map((programme) => (
-                <Reveal key={programme.id} className="grid gap-3 border-t border-rule py-8 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] sm:gap-8">
+                <Reveal
+                  key={programme.id}
+                  data-testid={`community-programmes-item--${programme.id}`}
+                  className="grid gap-3 border-t border-rule py-8 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] sm:gap-8"
+                >
                   <dt className="type-h3">{programme.title}</dt>
                   <dd className="type-body text-muted">{programme.body}</dd>
                 </Reveal>
               ))}
             </dl>
             <Reveal variant="photo" className="max-w-md lg:col-span-4 lg:col-start-9 lg:max-w-none lg:self-start lg:sticky lg:top-28">
-              <Photo src={photo.src} alt={photo.alt} sizes="(min-width: 1024px) 30vw, (min-width: 448px) 448px, 100vw" />
+              <Photo
+                data-testid="community-programmes-photo"
+                src={photo.src}
+                alt={photo.alt}
+                sizes="(min-width: 1024px) 30vw, (min-width: 448px) 448px, 100vw"
+              />
             </Reveal>
           </div>
         </Container>
       </Section>
 
-      <Section surface="green" spacing="compact" aria-labelledby="community-help">
+      <Section surface="green" spacing="compact" aria-labelledby="community-help" data-testid="community-help">
         <Container>
           <Reveal className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-16">
             <div>
@@ -55,7 +64,7 @@ export default async function CommunityPage({ params }: PageProps<"/[locale]/com
               </h2>
               <p className="mt-4 type-lead measure text-muted">{t("helpText")}</p>
             </div>
-            <Button href="/contact" arrow>
+            <Button href="/contact" arrow data-testid="community-help-cta">
               {t("helpCta")}
             </Button>
           </Reveal>

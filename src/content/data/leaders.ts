@@ -33,6 +33,6 @@ export const leaders = {
       photo: null,
     },
   ],
-  elders: ["Moisés Molina", "Rosita Jaque"],
-  pastorsInTraining: ["Mónica Díaz", "Ricardo Salas"],
+  // Client's first review (11 Dec 2026): the elders line was removed; ministers in training only.
+  ministersInTraining: ["Ricardo Salas", "Mónica Díaz"],
 };

@@ -29,7 +29,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
   return (
     <>
       <PageHeader title={page.title} intro={page.intro} />
-      <Section surface="white" aria-labelledby="contact-form-title">
+      <Section surface="white" aria-labelledby="contact-form-title" data-testid="contact-main">
         <Container>
           <div className="grid gap-16 lg:grid-cols-12 lg:gap-10">
             <Reveal className="lg:col-span-7">
@@ -45,8 +45,8 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
             </Reveal>
 
             <Reveal delay={0.1} className="lg:col-span-4 lg:col-start-9">
-              <dl className="grid gap-8">
-                <div className="grid gap-2 border-t border-rule pt-5">
+              <dl data-testid="contact-details" className="grid gap-8">
+                <div data-testid="contact-details-item--sunday" className="grid gap-2 border-t border-rule pt-5">
                   <dt className="type-h3">{t("sunday")}</dt>
                   <dd className="grid justify-items-start gap-2 type-body text-muted">
                     <span>{tFooter("sundayTimes")}</span>
@@ -60,7 +60,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                     </TextLink>
                   </dd>
                 </div>
-                <div className="grid gap-2 border-t border-rule pt-5">
+                <div data-testid="contact-details-item--call" className="grid gap-2 border-t border-rule pt-5">
                   <dt className="type-h3">{t("call")}</dt>
                   <dd className="flex flex-wrap gap-x-6 gap-y-2 type-ui">
                     {site.phones.map((phone) => (
@@ -70,13 +70,13 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                     ))}
                   </dd>
                 </div>
-                <div className="grid gap-2 border-t border-rule pt-5">
+                <div data-testid="contact-details-item--write" className="grid gap-2 border-t border-rule pt-5">
                   <dt className="type-h3">{t("write")}</dt>
                   <dd className="type-ui">
                     <TextLink externalHref={`mailto:${site.email}`}>{site.email}</TextLink>
                   </dd>
                 </div>
-                <div className="grid gap-2 border-t border-rule pt-5">
+                <div data-testid="contact-details-item--follow" className="grid gap-2 border-t border-rule pt-5">
                   <dt className="type-h3">{t("follow")}</dt>
                   <dd className="type-ui">
                     <TextLink externalHref={site.instagram}>Instagram</TextLink>

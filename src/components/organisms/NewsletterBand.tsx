@@ -16,20 +16,20 @@ export async function NewsletterBand({ locale }: { locale: Locale }) {
   const t = await getTranslations("home");
 
   return (
-    <Section surface="green" spacing="compact" aria-labelledby="newsletter-title" className="border-b border-rule">
+    <Section surface="green" spacing="compact" aria-labelledby="newsletter-title" data-testid="newsletter-band" className="border-b border-rule">
       <Container>
         <Reveal className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-16">
           <div>
-            <h2 id="newsletter-title" className="type-h2">
+            <h2 id="newsletter-title" data-testid="newsletter-band-title" className="type-h2">
               {page.title}
             </h2>
             {page.intro && <p className="mt-4 type-lead measure text-muted">{page.intro}</p>}
           </div>
           <div className="flex flex-wrap gap-3">
-            <Button href="/resources/newsletters" arrow>
+            <Button href="/resources/newsletters" arrow data-testid="newsletter-band-cta">
               {t("newsletterCta")}
             </Button>
-            <Button externalHref={site.instagram} variant="secondary" arrow>
+            <Button externalHref={site.instagram} variant="secondary" arrow data-testid="newsletter-band-instagram">
               Instagram
             </Button>
           </div>

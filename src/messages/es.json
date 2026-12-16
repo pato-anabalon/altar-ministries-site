@@ -6,7 +6,7 @@
     "getInTouch": "Conversemos"
   },
   "metadata": {
-    "title": "Altar Ministries · Una iglesia en Ponsonby, Auckland",
+    "title": "Altar Ministries · Una iglesia en el corazón de Auckland",
     "description": "Altar Ministries es una comunidad cristiana joven en Ponsonby, Auckland. Ven tal como eres y descubre cómo vivimos una Experiencia."
   },
   "home": {
@@ -37,7 +37,12 @@
     "resources": "Recursos",
     "contact": "Contacto",
     "newsletters": "Boletín",
-    "policies": "Políticas"
+    "policies": "Políticas",
+    "give": "Donar",
+    "opportunities": "Oportunidades",
+    "bookshop": "Librería",
+    "churches": "Nuestras iglesias",
+    "supporters": "Patrocinadores"
   },
   "header": {
     "planVisit": "Planifica tu visita",
@@ -50,7 +55,7 @@
     "home": "Altar Ministries, inicio"
   },
   "footer": {
-    "tagline": "Una iglesia en Ponsonby, Auckland",
+    "tagline": "Una iglesia en el corazón de Auckland",
     "gatherings": "Experiencia del domingo",
     "sundayTimes": "Todos los domingos · Café al mediodía y Experiencia a las 13 h",
     "explore": "Explora",
@@ -91,8 +96,7 @@
   },
   "leadership": {
     "senior": "Líderes principales",
-    "elders": "Ancianos",
-    "pastorsInTraining": "Pastores en formación"
+    "ministersInTraining": "Ministros en formación"
   },
   "community": {
     "helpTitle": "¿Quieres recibir o ayudar?",
@@ -102,7 +106,8 @@
   "global": {
     "partners": "Aliados en la fe",
     "stayConnected": "Sigamos conectados",
-    "stayConnectedText": "Las noticias de Altar llegan a personas en muchos países. Suscríbete al boletín o escríbenos."
+    "stayConnectedText": "Las noticias de Altar llegan a personas en muchos países. Suscríbete al boletín o escríbenos.",
+    "moreTitle": "Más de Global"
   },
   "ministries": {
     "people": "Para cada etapa de la vida",
@@ -118,7 +123,8 @@
     "all": "Todos los eventos",
     "when": "Cuándo",
     "where": "Dónde",
-    "askCta": "Consulta por este evento"
+    "askCta": "Consulta por este evento",
+    "posterSoon": "Afiche próximamente"
   },
   "resources": {
     "filesSoon": "Archivos muy pronto.",
@@ -126,7 +132,12 @@
     "moreTitle": "También en Recursos"
   },
   "policies": {
-    "documentSoon": "Documento muy pronto"
+    "read": "Leer la política",
+    "documentSoon": "Documento muy pronto",
+    "document": "Documento",
+    "version": "Versión",
+    "effective": "Vigencia",
+    "effectivePending": "Se fija al aprobarse"
   },
   "forms": {
     "name": "Nombre",
@@ -170,5 +181,24 @@
     "call": "Llámanos",
     "write": "Correo",
     "follow": "Síguenos"
+  },
+  "give": {
+    "waysTitle": "Formas de donar",
+    "waysPending": "Formas de donar: método de donación por aprobar",
+    "towardsTitle": "Puedes donar para",
+    "seeCommunity": "Ver apoyo a la comunidad"
+  },
+  "opportunities": {
+    "pending": "Oportunidades: avisos aprobados y cómo postular"
+  },
+  "bookshop": {
+    "pending": "Librería: modelo, catálogo y pagos"
+  },
+  "churches": {
+    "pending": "Directorio de iglesias: perfil y enlace de cada iglesia",
+    "visit": "Visitar sitio web"
+  },
+  "supporters": {
+    "pending": "Patrocinadores: nombres, logos y permiso para mostrarlos"
   }
 }

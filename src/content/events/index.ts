@@ -9,8 +9,9 @@ import type { MDXContent } from "mdx/types";
 type Body = () => Promise<{ default: MDXContent }>;
 
 export const eventBodies: Record<string, { en: Body; es: Body }> = {
-  // "todo-por-amor-2026": {
-  //   en: () => import("./todo-por-amor-2026.en.mdx"),
-  //   es: () => import("./todo-por-amor-2026.es.mdx"),
-  // },
+  // The invitation's own text, in both languages as printed on the flyer.
+  "church-opening-2026": {
+    en: () => import("./church-opening-2026.en.mdx"),
+    es: () => import("./church-opening-2026.es.mdx"),
+  },
 };

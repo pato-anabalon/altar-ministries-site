@@ -31,7 +31,7 @@ export default async function EventsPage({ params }: PageProps<"/[locale]/events
     <>
       <PageHeader title={page.title} intro={page.intro} />
 
-      <Section surface="white" aria-labelledby="events-upcoming">
+      <Section surface="white" aria-labelledby="events-upcoming" data-testid="events-upcoming">
         <Container>
           <Reveal>
             <h2 id="events-upcoming" className="type-h2">
@@ -39,7 +39,7 @@ export default async function EventsPage({ params }: PageProps<"/[locale]/events
             </h2>
           </Reveal>
           {upcoming.length === 0 ? (
-            <Reveal className="mt-10 border-t border-rule pt-8">
+            <Reveal data-testid="events-upcoming-empty" className="mt-10 border-t border-rule pt-8">
               <p className="type-lead text-muted">{tHome("noEvents")}</p>
             </Reveal>
           ) : (
@@ -53,7 +53,7 @@ export default async function EventsPage({ params }: PageProps<"/[locale]/events
       </Section>
 
       {past.length > 0 && (
-        <Section spacing="compact" aria-labelledby="events-past">
+        <Section spacing="compact" aria-labelledby="events-past" data-testid="events-past">
           <Container>
             <Reveal>
               <h2 id="events-past" className="type-h2">

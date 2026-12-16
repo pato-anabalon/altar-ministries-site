@@ -56,6 +56,7 @@ export function Header() {
     <>
       <header
         ref={header}
+        data-testid="header"
         data-surface={overlay ? "green" : "cream"}
         className={cn(
           "fixed inset-x-0 top-0 z-40 transition-[background-color,color,border-color,backdrop-filter] duration-500 ease-out-expo",
@@ -64,11 +65,11 @@ export function Header() {
         )}
       >
         <Container className="flex h-20 items-center justify-between gap-6">
-          <Link href="/" aria-label={t("home")} className="shrink-0">
+          <Link href="/" aria-label={t("home")} data-testid="header-logo" className="shrink-0">
             <Logo tone={overlay ? "cream" : "green"} width={118} eager />
           </Link>
 
-          <nav aria-label={t("mainNav")} className="hidden xl:block">
+          <nav aria-label={t("mainNav")} data-testid="header-nav" className="hidden xl:block">
             <ul className="flex items-center gap-8">
               {mainNav.map((item) => {
                 const active = isActive(pathname, item.href);
@@ -77,8 +78,9 @@ export function Header() {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
+                      data-testid={`header-nav-link--${item.key}`}
                       className={cn(
-                        "relative inline-flex min-h-11 items-center type-ui",
+                        "relative inline-flex min-h-11 items-center type-ui text-[0.875rem]",
                         "after:absolute after:inset-x-0 after:bottom-2.5 after:h-px after:bg-current after:transition-transform after:duration-500 after:ease-out-expo",
                         active
                           ? "after:scale-x-100"
@@ -98,6 +100,7 @@ export function Header() {
               href={site.streamUrl}
               target="_blank"
               rel="noopener noreferrer"
+              data-testid="header-watch-online"
               className="group hidden min-h-11 items-center gap-1.5 type-ui xl:inline-flex"
             >
               {t("watchOnline")}
@@ -105,15 +108,18 @@ export function Header() {
             </a>
             {/* Visibility lives on wrappers: a display utility on the component would fight its own flex class. */}
             <div className="hidden xl:block">
-              <LocaleSwitcher />
+              <LocaleSwitcher data-testid="header-locale-switcher" />
             </div>
             <div className="hidden sm:block">
-              <Button href="/visit">{t("planVisit")}</Button>
+              <Button href="/visit" data-testid="header-plan-visit">
+                {t("planVisit")}
+              </Button>
             </div>
             <button
               type="button"
               aria-expanded={menuOpen}
               aria-controls={menuId}
+              data-testid="header-menu-open"
               onClick={() => setMenuOpen(true)}
               className="-mr-2 inline-flex min-h-11 items-center gap-3 px-2 type-ui xl:hidden"
             >

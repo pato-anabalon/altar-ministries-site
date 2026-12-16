@@ -10,7 +10,7 @@ export const experiences = [
       en: "We worship, share the Word, build community and put our faith into practice.",
       es: "Adoramos, compartimos la Palabra, cultivamos comunidad y ponemos la fe en práctica.",
     },
-    schedule: { en: "Every Sunday · 12–4 pm", es: "Todos los domingos · 12–16 h" },
+    schedule: { en: "Every Sunday · 1–3 pm", es: "Todos los domingos · 13–15 h" },
     location: {
       en: "St Stephen’s Presbyterian Church, 65 Jervois Road, Ponsonby",
       es: "St Stephen’s Presbyterian Church, 65 Jervois Road, Ponsonby",
@@ -28,25 +28,25 @@ export const experiences = [
       es: "Oramos, adoramos y practicamos el discipulado juntos. Los participantes pueden preparar una reflexión, compartirla y recibir retroalimentación mientras crecen en el anuncio del evangelio, el ejercicio de los dones y el fruto del Espíritu.",
     },
     schedule: { en: "Every Friday · 7 pm", es: "Todos los viernes · 19 h" },
-    // The prototype lists a street address that looks like a private home: suburb only until confirmed.
-    location: { en: "Remuera · contact us for the address", es: "Remuera · consúltanos por la dirección" },
+    // A private home: the area only; the address is given on request.
+    location: { en: "Remuera–Parnell area · contact us for the address", es: "Zona de Remuera–Parnell · consúltanos por la dirección" },
     details: {
-      en: "We share some food together, then spend time in the Word, sharing testimonies and praying.",
-      es: "Compartimos algo para comer y luego un tiempo de Palabra, testimonios y oración.",
+      en: "If you want to grow, connect and share something to eat, get in touch.",
+      es: "Si quieres crecer, conectarte y compartir algo para comer, escríbenos.",
     },
   },
   {
     id: "prayer",
     name: { en: "Prayer Experience", es: "Experiencia de oración" },
     summary: {
-      en: "We make time for intercession, prophetic direction and seeking the Holy Spirit.",
-      es: "Dedicamos tiempo a la intercesión, la dirección profética y la búsqueda del Espíritu Santo.",
+      en: "We make time for intercession and prophetic direction, and we seek the Holy Spirit.",
+      es: "Dedicamos tiempo a la intercesión y la dirección profética, y buscamos al Espíritu Santo.",
     },
     schedule: { en: "Every Wednesday · 8 pm", es: "Todos los miércoles · 20 h" },
     location: { en: "Online · contact us for the Zoom link", es: "En línea · consúltanos por el enlace de Zoom" },
     details: {
-      en: "On Wednesdays in the first and third weeks of each month, we also fast throughout the day.",
-      es: "Los miércoles de la primera y tercera semana de cada mes también ayunamos durante todo el día.",
+      en: "We also dedicate one day to fasting every fortnight.",
+      es: "También dedicamos un día de ayuno cada dos semanas.",
     },
   },
   {

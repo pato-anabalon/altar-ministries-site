@@ -6,7 +6,7 @@
     "getInTouch": "Get in touch"
   },
   "metadata": {
-    "title": "Altar Ministries · A church in Ponsonby, Auckland",
+    "title": "Altar Ministries · A church in the heart of Auckland",
     "description": "Altar Ministries is a young church community in Ponsonby, Auckland. Come as you are and discover what an Experience is like."
   },
   "home": {
@@ -37,7 +37,12 @@
     "resources": "Resources",
     "contact": "Contact",
     "newsletters": "Newsletter",
-    "policies": "Policies"
+    "policies": "Policies",
+    "give": "Give",
+    "opportunities": "Opportunities",
+    "bookshop": "Bookshop",
+    "churches": "Our churches",
+    "supporters": "Supporters"
   },
   "header": {
     "planVisit": "Plan your visit",
@@ -50,7 +55,7 @@
     "home": "Altar Ministries, home"
   },
   "footer": {
-    "tagline": "A church in Ponsonby, Auckland",
+    "tagline": "A church in the heart of Auckland",
     "gatherings": "Sunday Experience",
     "sundayTimes": "Every Sunday · Coffee at noon, Experience at 1 pm",
     "explore": "Explore",
@@ -91,8 +96,7 @@
   },
   "leadership": {
     "senior": "Senior Leaders",
-    "elders": "Elders",
-    "pastorsInTraining": "Pastors in training"
+    "ministersInTraining": "Ministers in training"
   },
   "community": {
     "helpTitle": "Want to receive or help?",
@@ -102,7 +106,8 @@
   "global": {
     "partners": "Partners in Faith",
     "stayConnected": "Stay connected",
-    "stayConnectedText": "News from Altar reaches people in many countries. Subscribe to the newsletter or get in touch."
+    "stayConnectedText": "News from Altar reaches people in many countries. Subscribe to the newsletter or get in touch.",
+    "moreTitle": "More from Global"
   },
   "ministries": {
     "people": "Every stage of life",
@@ -118,7 +123,8 @@
     "all": "All events",
     "when": "When",
     "where": "Where",
-    "askCta": "Ask about this event"
+    "askCta": "Ask about this event",
+    "posterSoon": "Poster coming soon"
   },
   "resources": {
     "filesSoon": "Files coming soon.",
@@ -126,7 +132,12 @@
     "moreTitle": "Also in Resources"
   },
   "policies": {
-    "documentSoon": "Document coming soon"
+    "read": "Read the policy",
+    "documentSoon": "Document coming soon",
+    "document": "Document",
+    "version": "Version",
+    "effective": "Effective date",
+    "effectivePending": "To be set on approval"
   },
   "forms": {
     "name": "Name",
@@ -170,5 +181,24 @@
     "call": "Call us",
     "write": "Email",
     "follow": "Follow us"
+  },
+  "give": {
+    "waysTitle": "Ways to give",
+    "waysPending": "Ways to give: donation method awaiting approval",
+    "towardsTitle": "Give towards",
+    "seeCommunity": "See community support"
+  },
+  "opportunities": {
+    "pending": "Openings: approved roles and how to apply"
+  },
+  "bookshop": {
+    "pending": "Bookshop: model, catalogue and payments"
+  },
+  "churches": {
+    "pending": "Church directory: profile and link for each church",
+    "visit": "Visit website"
+  },
+  "supporters": {
+    "pending": "Supporters: names, logos and permission to show them"
   }
 }

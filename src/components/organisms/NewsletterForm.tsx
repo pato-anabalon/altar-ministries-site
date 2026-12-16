@@ -63,7 +63,7 @@ export function NewsletterForm() {
 
   if (status === "sent") {
     return (
-      <div role="status" className="grid gap-3">
+      <div role="status" data-testid="newsletter-form-sent" className="grid gap-3">
         <p className="type-h2">{t("subscribedTitle")}</p>
         <p className="type-lead text-muted">{t("subscribedText")}</p>
       </div>
@@ -71,13 +71,14 @@ export function NewsletterForm() {
   }
 
   return (
-    <form ref={form} noValidate onSubmit={submit} onChange={onChange} className="grid gap-6">
+    <form ref={form} noValidate data-testid="newsletter-form" onSubmit={submit} onChange={onChange} className="grid gap-6">
       <div className="grid gap-6 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <FormField id={`${id}-email`} label={t("email")} error={errors.email ? t(`errors.${errors.email}`) : undefined}>
+        <FormField id={`${id}-email`} label={t("email")} error={errors.email ? t(`errors.${errors.email}`) : undefined} data-testid="newsletter-form-email">
           {(describedBy) => (
             <input
               id={`${id}-email`}
               name="email"
+              data-testid="newsletter-form-email-input"
               type="email"
               autoComplete="email"
               inputMode="email"
@@ -87,9 +88,9 @@ export function NewsletterForm() {
             />
           )}
         </FormField>
-        <FormField id={`${id}-language`} label={t("language")}>
+        <FormField id={`${id}-language`} label={t("language")} data-testid="newsletter-form-language">
           {() => (
-            <Select id={`${id}-language`} name="language" defaultValue={locale}>
+            <Select id={`${id}-language`} name="language" defaultValue={locale} data-testid="newsletter-form-language-input">
               <option value="en">English</option>
               <option value="es">Español</option>
             </Select>
@@ -106,6 +107,7 @@ export function NewsletterForm() {
         <label className="flex items-start gap-3 type-body">
           <input
             name="consent"
+            data-testid="newsletter-form-consent-input"
             type="checkbox"
             className="mt-1.5 size-4 shrink-0 accent-[var(--s-accent)]"
             aria-invalid={Boolean(errors.consent)}
@@ -114,16 +116,20 @@ export function NewsletterForm() {
           <span>{t("consentNewsletter")}</span>
         </label>
         {errors.consent && (
-          <p id={`${id}-consent-error`} className="type-small">
+          <p id={`${id}-consent-error`} data-testid="newsletter-form-consent-error" className="type-small">
             {t(`errors.${errors.consent}`)}
           </p>
         )}
       </div>
 
       <div aria-live="polite" className="grid gap-4">
-        {status === "error" && <p className="type-body">{failure}</p>}
+        {status === "error" && (
+          <p data-testid="newsletter-form-failure" className="type-body">
+            {failure}
+          </p>
+        )}
         <div>
-          <Button type="submit" disabled={status === "sending"} arrow>
+          <Button type="submit" disabled={status === "sending"} arrow data-testid="newsletter-form-submit">
             {status === "sending" ? t("subscribing") : t("subscribe")}
           </Button>
         </div>

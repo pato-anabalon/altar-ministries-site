@@ -2,15 +2,15 @@ import { describe, expect, it } from "vitest";
 import { alignCrossToGlyph, coverScale, crossOnScreen, finalCrossTransform, mixTransforms, withCover } from "./crossAlign";
 
 describe("crossOnScreen", () => {
-  it("finds the cross near the centre of a 16:9 frame", () => {
+  it("finds the centre lancet's cross in a 16:9 frame", () => {
     const cross = crossOnScreen(1600, 900);
-    expect(cross.x).toBeCloseTo(800, -1);
-    expect(cross.y).toBeCloseTo(459, -1);
+    expect(cross.x).toBeCloseTo(782, -1);
+    expect(cross.y).toBeCloseTo(276, -1);
   });
 
   it("uses the portrait source on tall screens", () => {
     const cross = crossOnScreen(390, 844);
-    expect(cross.x).toBeCloseTo(195, -1);
+    expect(cross.x).toBeCloseTo(229, -1);
     expect(cross.barWidth).toBeGreaterThan(100);
   });
 });

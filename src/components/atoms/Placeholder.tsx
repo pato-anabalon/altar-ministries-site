@@ -9,16 +9,19 @@ export function Placeholder({
   label,
   ratio = "4/5",
   className,
+  "data-testid": testId = "placeholder",
 }: {
   /** What belongs here, e.g. "Photo: Senior Leaders". */
   label: string;
   /** CSS aspect-ratio, e.g. "16/9", "4/5", "1/1". */
   ratio?: string;
   className?: string;
+  "data-testid"?: string;
 }) {
   return (
     <div
       role="img"
+      data-testid={testId}
       aria-label={label}
       style={{ aspectRatio: ratio }}
       className={cn(

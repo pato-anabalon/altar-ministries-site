@@ -7,6 +7,16 @@ const id = slugText;
 
 const titledText = z.object({ title: localizedText, body: localizedText }).strict();
 
+/** An image under /public with its alt text in both languages. */
+const imageSchema = z
+  .object({ src: z.string().regex(/^\/images\/[\w/.-]+\.(avif|webp|jpe?g|png)$/), alt: localizedText })
+  .strict();
+
+/** An outbound link: a web URL, or tel:/mailto:. */
+const linkSchema = z
+  .object({ label: localizedText, url: z.string().regex(/^(https:\/\/|tel:\+?\d|mailto:)\S+$/, "url must be https://, tel: or mailto:") })
+  .strict();
+
 export const experienceSchema = z
   .object({
     id,
@@ -36,8 +46,7 @@ export const leadersSchema = z
         })
         .strict(),
     ),
-    elders: z.array(text),
-    pastorsInTraining: z.array(text),
+    ministersInTraining: z.array(text),
   })
   .strict();
 
@@ -62,7 +71,16 @@ export const ministrySchema = z
     name: localizedText,
     /** null = description not supplied yet (shown as "coming soon", never invented). */
     summary: localizedText.nullable(),
-    sections: z.array(titledText).default([]),
+    /** A 16:9 picture for the ministry's modal and page; without one it shows a placeholder. */
+    photo: imageSchema.optional(),
+    /** Further blocks (e.g. the missionaries under Missions & Outreach), each optionally with a photo and links. */
+    sections: z
+      .array(
+        z
+          .object({ title: localizedText, body: localizedText, photo: imageSchema.optional(), links: z.array(linkSchema).default([]), status })
+          .strict(),
+      )
+      .default([]),
     status,
   })
   .strict();
@@ -74,12 +92,34 @@ export const globalSchema = z
     community: titledText,
     altarGlobal: titledText,
     missions: titledText,
+    /** Our Churches (phase 2): formally established churches, once their details are approved. */
+    churches: z.array(
+      z.object({ id, name: text, location: localizedText, summary: localizedText.optional(), url: z.url().optional(), status }).strict(),
+    ),
+    /** Supporters (phase 2): names and logos the client has permission to show. */
+    supporters: z.array(
+      z
+        .object({
+          id,
+          name: text,
+          /** Path under /public; null shows the name alone. */
+          logo: text.nullable(),
+          url: z.url().optional(),
+          status,
+        })
+        .strict(),
+    ),
     partners: z.array(
       z
         .object({ id, name: text, description: localizedText.optional(), url: z.url().optional(), status })
         .strict(),
     ),
   })
+  .strict();
+
+/** An approved opening (phase 2): what it is and how to apply. */
+export const opportunitySchema = z
+  .object({ id, title: localizedText, summary: localizedText, applyUrl: z.url().optional(), status })
   .strict();
 
 export const eventSchema = z
@@ -94,24 +134,45 @@ export const eventSchema = z
     precision: z.enum(["datetime", "day", "month"]),
     summary: localizedText.optional(),
     location: localizedText.optional(),
+    /** Poster or photo at its own ratio (posters are never cropped), shown in lists and on the event's page. */
+    image: imageSchema.extend({ width: z.number().int().positive(), height: z.number().int().positive() }).optional(),
     status,
   })
   .strict();
 
-/** A downloadable or playable file (Vercel Blob URL), in one language. */
-const fileSchema = z.object({ language: z.enum(["en", "es"]), label: localizedText, url: z.url() }).strict();
+/** A downloadable or playable file in one language: served from public/ (a site path) or Vercel Blob (a URL). */
+const fileSchema = z.object({ language: z.enum(["en", "es"]), label: localizedText, url: z.union([z.url(), z.string().regex(/^\/[\w./-]+$/)]) }).strict();
 
 export const resourceCategorySchema = z
-  .object({ id, name: localizedText, description: localizedText, files: z.array(fileSchema) })
+  .object({
+    id,
+    name: localizedText,
+    description: localizedText,
+    files: z.array(fileSchema),
+    /** An external home for the category (e.g. the YouTube channel for sermons). */
+    link: linkSchema.optional(),
+    status,
+  })
   .strict();
 
-export const policySchema = z.object({ id, name: localizedText, files: z.array(fileSchema) }).strict();
-
-export const photoSchema = z
-  .object({ id, src: z.string().regex(/^\/images\/[\w/.-]+\.(avif|webp|jpe?g|png)$/), alt: localizedText })
+export const policySchema = z
+  .object({
+    id,
+    /** Set when the policy has its own page (text in src/content/policies/<id>.<locale>.mdx). */
+    slug: localized(slugText).optional(),
+    name: localizedText,
+    /** A short notice shown in the list instead of a page (e.g. the annual report's due date). */
+    summary: localizedText.optional(),
+    /** The client's document reference; `effective` is null while no date is set. */
+    document: z.object({ code: z.string().regex(/^AM-WEB-\d{2}$/), version: z.string(), effective: z.iso.date().nullable() }).strict().optional(),
+    files: z.array(fileSchema),
+    status,
+  })
   .strict();
 
-const pageCopy = z.object({ title: localizedText, intro: localizedText.optional() }).catchall(localizedText);
+export const photoSchema = imageSchema.extend({ id });
+
+const pageCopy = z.object({ title: localizedText, intro: localizedText.optional(), status }).catchall(localizedText);
 
 export const pagesSchema = z
   .object({
@@ -129,5 +190,10 @@ export const pagesSchema = z
     newsletters: pageCopy,
     policies: pageCopy,
     contact: pageCopy,
+    give: pageCopy,
+    opportunities: pageCopy,
+    bookshop: pageCopy,
+    churches: pageCopy,
+    supporters: pageCopy,
   })
   .strict();

@@ -24,7 +24,7 @@ export default async function NewslettersPage({ params }: PageProps<"/[locale]/r
   return (
     <>
       <PageHeader title={page.title} intro={page.intro} parent={{ href: "/resources", label: tNav("resources") }} />
-      <Section surface="white" spacing="compact" aria-label={page.title}>
+      <Section surface="white" spacing="compact" aria-label={page.title} data-testid="newsletters-main">
         <Container width="narrow">
           <Reveal className="relative">
             <NewsletterForm />

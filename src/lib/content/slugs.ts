@@ -1,5 +1,6 @@
 import { events } from "@/content/data/events";
 import { ministries } from "@/content/data/ministries";
+import { policies } from "@/content/data/resources";
 import type { AppPathname, Locale } from "@/i18n/routing";
 
 /**
@@ -10,6 +11,7 @@ import type { AppPathname, Locale } from "@/i18n/routing";
 const slugSets: Partial<Record<AppPathname, ReadonlyArray<{ slug: Record<Locale, string> }>>> = {
   "/ministries/[slug]": ministries,
   "/events/[slug]": events,
+  "/resources/policies/[slug]": policies.flatMap(({ slug }) => (slug ? [{ slug }] : [])),
 };
 
 export function translateSlug(pathname: AppPathname, slug: string, to: Locale): string {

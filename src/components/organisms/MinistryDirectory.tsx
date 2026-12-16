@@ -4,6 +4,7 @@ import { useState, type MouseEvent } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/atoms/Container";
+import { PhotoBackdrop } from "@/components/atoms/PhotoBackdrop";
 import { Section } from "@/components/atoms/Section";
 import { Modal } from "@/components/molecules/Modal";
 import { Reveal } from "@/components/molecules/Reveal";
@@ -11,7 +12,7 @@ import { MinistryDetail, type Ministry, type MinistryLabels } from "@/components
 import { keepScrollOnNextRoute } from "@/lib/motion/lenis";
 
 type Entry = { ministry: Ministry; href: string; labels: MinistryLabels };
-type Group = { id: string; title: string; entries: Entry[] };
+type Group = { id: string; title: string; entries: Entry[]; /** Photo of the church laid softly behind the group, in greyscale with a slow parallax. */ backdrop?: string };
 
 /**
  * The ministries grid. Each name is a real link to the ministry's page (works without JS, in a new
@@ -40,22 +41,34 @@ export function MinistryDirectory({ groups, closeLabel }: { groups: Group[]; clo
   return (
     <>
       {groups.map((group, groupIndex) => (
-        <Section key={group.id} surface={groupIndex % 2 === 0 ? "white" : "cream"} aria-labelledby={`ministries-${group.id}`}>
+        <Section
+          key={group.id}
+          surface={groupIndex % 2 === 0 ? "white" : "cream"}
+          aria-labelledby={`ministries-${group.id}`}
+          data-testid={`ministry-directory-group--${group.id}`}
+          className={group.backdrop ? "relative isolate overflow-hidden" : undefined}
+        >
+          {group.backdrop && <PhotoBackdrop src={group.backdrop} grayscale parallax data-testid="ministry-directory-group-backdrop" />}
           <Container>
             <Reveal>
-              <h2 id={`ministries-${group.id}`} className="type-h2">
+              <h2 id={`ministries-${group.id}`} data-testid="ministry-directory-group-title" className="type-h2">
                 {group.title}
               </h2>
             </Reveal>
             <ul className="mt-10 grid border-b border-rule md:grid-cols-2 md:gap-x-10">
               {group.entries.map(({ ministry, href, labels }) => (
-                <li key={ministry.id} className="border-t border-rule">
+                <li key={ministry.id} data-testid={`ministry-directory-item--${ministry.id}`} className="border-t border-rule">
                   <Reveal>
-                    <a href={href} onClick={(event) => open(event, href)} className="group grid gap-2 py-7 pr-12 relative">
-                      <span className="font-serif text-[clamp(1.5rem,1.2rem+1.1vw,2.25rem)] leading-tight transition-colors duration-300 group-hover:text-accent">
+                    <a
+                      href={href}
+                      onClick={(event) => open(event, href)}
+                      data-testid="ministry-directory-item-link"
+                      className="group relative grid gap-2.5 py-7 pr-12"
+                    >
+                      <span className="font-serif text-[clamp(1.25rem,1.1rem+0.8vw,1.75rem)] leading-snug transition-colors duration-300 group-hover:text-accent">
                         {ministry.name}
                       </span>
-                      <span className="type-small line-clamp-2 text-muted">{ministry.summary ?? labels.pending}</span>
+                      <span className="type-small line-clamp-2 leading-relaxed text-muted">{ministry.summary ?? labels.pending}</span>
                       <ArrowRight
                         aria-hidden
                         strokeWidth={1.25}
@@ -70,7 +83,13 @@ export function MinistryDirectory({ groups, closeLabel }: { groups: Group[]; clo
         </Section>
       ))}
 
-      <Modal open={Boolean(active)} onClose={() => window.history.back()} title={content?.ministry.name ?? ""} closeLabel={closeLabel}>
+      <Modal
+        open={Boolean(active)}
+        onClose={() => window.history.back()}
+        title={content?.ministry.name ?? ""}
+        closeLabel={closeLabel}
+        data-testid="ministry-modal"
+      >
         {content && <MinistryDetail ministry={content.ministry} labels={content.labels} />}
       </Modal>
     </>

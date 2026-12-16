@@ -14,15 +14,29 @@ import { ALTAR_MOTION_OK, gsap, registerAltarMotion, ScrollTrigger, useGSAP } fr
 registerAltarMotion();
 
 /** Art-directed pair: landscape source on wide screens, portrait source on phones. */
-function artDirected(desktop: string, mobile: string, mobileSize: { width: number; height: number }) {
+type Size = { width: number; height: number };
+
+function artDirected(desktop: string, desktopSize: Size, mobile: string, mobileSize: Size) {
   const common = { alt: "", sizes: "100vw", fetchPriority: "high" as const, loading: "eager" as const };
-  const { srcSet } = getImageProps({ ...common, src: desktop, width: 2752, height: 1536 }).props;
+  const { srcSet } = getImageProps({ ...common, src: desktop, ...desktopSize }).props;
   const { srcSet: mobileSrcSet, ...img } = getImageProps({ ...common, src: mobile, ...mobileSize }).props;
   return { desktopSrcSet: srcSet, img: { ...img, srcSet: mobileSrcSet } };
 }
 
-const cross = artDirected("/images/hero/cross-desktop.jpg", "/images/hero/cross-mobile.jpg", { width: 864, height: 1536 });
-const auckland = artDirected("/images/hero/auckland-desktop.jpg", "/images/hero/auckland-mobile.jpg", { width: 1536, height: 2752 });
+// St Stephen's, Ponsonby (client's first review): the lancet wall on wide screens, the rose window on
+// phones. Each holds a cross of mullions that lines up with the T (lib/motion/crossAlign.ts).
+const cross = artDirected(
+  "/images/hero/window-desktop.jpg",
+  { width: 2046, height: 1475 },
+  "/images/hero/window-mobile.jpg",
+  { width: 1535, height: 2047 },
+);
+const auckland = artDirected(
+  "/images/hero/auckland-desktop.jpg",
+  { width: 2752, height: 1536 },
+  "/images/hero/auckland-mobile.jpg",
+  { width: 1536, height: 2752 },
+);
 
 // Kept alive so the browser holds them decoded until the hero mounts.
 const warmed: HTMLImageElement[] = [];
@@ -80,10 +94,11 @@ export type HomeHeroCopy = {
 
 /**
  * Home hero, the second half of the Nodo signature (after AltarPreloader).
- * Layers: Auckland at dusk · ALTAR · an arch window onto the cross. Pinned while scrolling, the
+ * Layers: Auckland at dusk · ALTAR · a window onto St Stephen's own windows, whose mullions form a
+ * cross aligned to the T. Pinned while scrolling, the
  * letters part, the window (arch or cross, lib/motion/windowShape.ts) opens into a full-screen frame, Auckland fades and the
  * title with its calls to action rises. Without motion (reduced motion or no JS) the final frame
- * renders statically: full cross image, title and buttons (see .motion rules in globals.css).
+ * renders statically: the full church photo, title and buttons (see .motion rules in globals.css).
  */
 export function HomeHero({ copy }: { copy: HomeHeroCopy }) {
   const root = useRef<HTMLElement>(null);
@@ -170,7 +185,7 @@ export function HomeHero({ copy }: { copy: HomeHeroCopy }) {
     // Large viewport height: when a phone's browser bars collapse on scroll the pinned hero still
     // fills the screen (with svh a strip of the next section showed below it). Bottom-anchored
     // content is lifted by the bars' height so it stays visible while they are shown.
-    <section ref={root} data-surface="ink" data-header-overlay aria-labelledby="home-title" className="relative h-lvh overflow-hidden">
+    <section ref={root} data-testid="home-hero" data-surface="ink" data-header-overlay aria-labelledby="home-title" className="relative h-lvh overflow-hidden">
       <div data-hero-bg className="absolute inset-0 will-change-transform">
         <HeroPicture image={auckland} className="size-full object-cover" />
       </div>
@@ -179,12 +194,12 @@ export function HomeHero({ copy }: { copy: HomeHeroCopy }) {
         <HeroPicture image={cross} data-hero-cross className="size-full object-cover will-change-transform" />
         <div
           data-hero-scrim
-          className="altar-hero-scrim absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.72),rgb(0_0_0/0.35)_45%,transparent_75%)]"
+          className="altar-hero-scrim absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.75),rgb(0_0_0/0.45)_45%,rgb(0_0_0/0.1)_80%),linear-gradient(to_right,rgb(0_0_0/0.55),rgb(0_0_0/0.25)_45%,transparent_70%),linear-gradient(rgb(0_0_0/0.3),rgb(0_0_0/0.3))]"
         />
       </div>
 
       {/* In front of the arch window: the cross behind is aligned to the T. */}
-      <HeroLetters className="altar-hero-letters text-cream" />
+      <HeroLetters data-testid="home-hero-letters" className="altar-hero-letters text-cream" />
 
       <svg aria-hidden className="absolute size-0">
         <defs>
@@ -197,16 +212,22 @@ export function HomeHero({ copy }: { copy: HomeHeroCopy }) {
       <div className="absolute inset-x-0 bottom-[calc(100lvh-100svh)] pb-14 sm:pb-20">
         <Container>
           {/* Kept to the left column so the cross at the centre of the frame stays clear. */}
-          <div data-hero-copy className="altar-hero-copy grid justify-items-start gap-6 portrait:max-w-xl landscape:max-w-[min(40rem,44vw)]">
-            <h1 id="home-title" className="type-h1">
+          <div
+            data-hero-copy
+            data-testid="home-hero-copy"
+            className="altar-hero-copy grid justify-items-start gap-6 portrait:max-w-xl landscape:max-w-[min(40rem,44vw)]"
+          >
+            <h1 id="home-title" data-testid="home-hero-title" className="type-h1">
               {copy.title}
             </h1>
-            <p className="type-lead measure text-muted">{copy.intro}</p>
+            <p data-testid="home-hero-intro" className="type-lead measure text-muted">
+              {copy.intro}
+            </p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <Button href="/visit" size="lg" arrow>
+              <Button href="/visit" size="lg" arrow data-testid="home-hero-plan-visit">
                 {copy.planVisit}
               </Button>
-              <Button variant="secondary" size="lg" externalHref={copy.streamUrl} arrow>
+              <Button variant="secondary" size="lg" externalHref={copy.streamUrl} arrow data-testid="home-hero-watch-online">
                 {copy.watchOnline}
               </Button>
             </div>
@@ -214,7 +235,12 @@ export function HomeHero({ copy }: { copy: HomeHeroCopy }) {
         </Container>
       </div>
 
-      <div data-hero-cue aria-hidden className="altar-hero-cue absolute inset-x-0 bottom-[calc(100lvh-100svh+1.5rem)] flex flex-col items-center gap-3 type-small text-cream">
+      <div
+        data-hero-cue
+        aria-hidden
+        data-testid="home-hero-scroll-cue"
+        className="altar-hero-cue absolute inset-x-0 bottom-[calc(100lvh-100svh+1.5rem)] flex flex-col items-center gap-3 type-small text-cream"
+      >
         <span>{copy.scrollCue}</span>
         <span className="altar-scroll-line h-10 w-px bg-current" />
       </div>
