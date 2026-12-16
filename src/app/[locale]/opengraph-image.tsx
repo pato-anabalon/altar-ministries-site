@@ -5,7 +5,10 @@ import { getTranslations } from "next-intl/server";
 import { locales, type Locale } from "@/i18n/routing";
 import { site } from "@/lib/site";
 
-/** Share image for every page in a language: the cross on the hill at night, with the wordmark. */
+/**
+ * Share image for every page in a language: St Stephen’s facade at dusk, with the wordmark. The
+ * previous background (the cross on the hill) is kept as _og/background-cross.jpg.
+ */
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = `${site.name} · Ponsonby, Auckland`;
@@ -42,7 +45,9 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
             padding: "0 64px 60px",
             color: "#EFEBD2",
             fontFamily: "Mon Cheri",
-            backgroundImage: "linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,0.7) 100%)",
+            // The facade is white: darken the left and the bottom (as the hero's scrim does) so the cream type reads.
+            backgroundImage:
+              "linear-gradient(to right, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0) 80%), linear-gradient(to bottom, rgba(0,0,0,0.1) 30%, rgba(0,0,0,0.75) 100%)",
           }}
         >
           <div style={{ fontSize: 104, lineHeight: 1, letterSpacing: 4 }}>ALTAR</div>
