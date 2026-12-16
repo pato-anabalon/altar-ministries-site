@@ -23,6 +23,7 @@ export function Section({
   className,
   "aria-labelledby": labelledBy,
   "aria-label": label,
+  "data-testid": testId,
 }: {
   children: ReactNode;
   surface?: SurfaceName;
@@ -33,9 +34,10 @@ export function Section({
   "aria-labelledby"?: string;
   /** For a band without a visible heading of its own. */
   "aria-label"?: string;
+  "data-testid"?: string;
 }) {
   return (
-    <Tag id={id} data-surface={surface} aria-labelledby={labelledBy} aria-label={label} className={cn(spacingClasses[spacing], className)}>
+    <Tag id={id} data-testid={testId} data-surface={surface} aria-labelledby={labelledBy} aria-label={label} className={cn(spacingClasses[spacing], className)}>
       {children}
     </Tag>
   );

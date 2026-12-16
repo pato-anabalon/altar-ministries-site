@@ -100,7 +100,13 @@ export function AltarPreloader() {
 
   return (
     // Same frame as the hero (h-lvh) so ALTAR hands over without a jump on phones with browser bars.
-    <div ref={root} aria-hidden data-surface="green" className="altar-preloader fixed inset-x-0 top-0 h-lvh z-[60] bg-transparent text-cream">
+    <div
+      ref={root}
+      aria-hidden
+      data-testid="altar-preloader"
+      data-surface="green"
+      className="altar-preloader fixed inset-x-0 top-0 h-lvh z-[60] bg-transparent text-cream"
+    >
       <svg className="absolute inset-0 size-full" aria-hidden>
         <defs>
           <mask id="altar-preloader-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">

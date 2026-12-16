@@ -1,6 +1,6 @@
 /**
- * Global: the Altar network beyond Ponsonby (client prototype). Partners other than Nexus
- * Initiative Trust are "listed for review" by the client, so they stay pending.
+ * Global: the Altar network beyond Auckland (client prototype). Partners in Faith as confirmed in
+ * the client's first review (11 Dec 2026).
  */
 export const global = {
   community: {
@@ -37,14 +37,27 @@ export const global = {
       },
     },
     {
-      id: "lapet",
-      name: "LAPET",
-      status: "pending",
-    },
-    {
       id: "pcanz",
       name: "Presbyterian Church of Aotearoa New Zealand",
-      status: "pending",
+      description: {
+        en: "St Stephen’s Presbyterian Church, Jervois Road, Ponsonby. Services: Sundays at 10 am.",
+        es: "St Stephen’s Presbyterian Church, Jervois Road, Ponsonby. Cultos: domingos a las 10 h.",
+      },
+      url: "https://ststephensponsonby.org.nz",
+    },
+    {
+      id: "lapet-pacific",
+      name: "LAPET Pacific",
+      url: "https://www.instagram.com/lapetpacific/",
+    },
+    {
+      id: "agua-viva",
+      name: "Iglesia Bautista Agua Viva",
+      description: {
+        en: "Eldorado, Misiones, Argentina. Senior pastor: Anatole Sobogo.",
+        es: "Eldorado, Misiones, Argentina. Pastor principal: Anatole Sobogo.",
+      },
+      url: "https://www.instagram.com/anatolesobogo/",
     },
   ],
 };

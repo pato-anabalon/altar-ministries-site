@@ -31,6 +31,7 @@ export const routing = defineRouting({
     "/resources": { en: "/resources", es: "/recursos" },
     "/resources/newsletters": { en: "/resources/newsletters", es: "/recursos/boletines" },
     "/resources/policies": { en: "/resources/policies", es: "/recursos/politicas" },
+    "/resources/policies/[slug]": { en: "/resources/policies/[slug]", es: "/recursos/politicas/[slug]" },
     "/contact": { en: "/contact", es: "/contacto" },
     "/give": { en: "/give", es: "/donar" },
     "/opportunities": { en: "/opportunities", es: "/oportunidades" },

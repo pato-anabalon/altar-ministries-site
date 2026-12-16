@@ -14,7 +14,19 @@ type Variant = "rise" | "photo";
  * - photo: the picture is uncovered upward like a curtain and settles from a slight zoom.
  * Plays once when 15% into view; reduced motion leaves everything in place.
  */
-export function Reveal({ children, variant = "rise", delay = 0, className }: { children: ReactNode; variant?: Variant; delay?: number; className?: string }) {
+export function Reveal({
+  children,
+  variant = "rise",
+  delay = 0,
+  className,
+  "data-testid": testId,
+}: {
+  children: ReactNode;
+  variant?: Variant;
+  delay?: number;
+  className?: string;
+  "data-testid"?: string;
+}) {
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -39,7 +51,7 @@ export function Reveal({ children, variant = "rise", delay = 0, className }: { c
   );
 
   return (
-    <div ref={root} className={cn(variant === "photo" && "overflow-hidden", className)}>
+    <div ref={root} data-testid={testId} className={cn(variant === "photo" && "overflow-hidden", className)}>
       {children}
     </div>
   );

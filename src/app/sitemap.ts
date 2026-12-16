@@ -17,12 +17,13 @@ function entry(href: (locale: Locale) => Href): MetadataRoute.Sitemap[number] {
   };
 }
 
-/** Bilingual sitemap: every static route (phase 2 pages once live) plus each published ministry and event. */
+/** Bilingual sitemap: every static route (phase 2 pages once live) plus each published ministry, event and policy. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const pending = new Set<AppPathname>(phase2Nav.filter((item) => !isPageLive(item.key)).map((item) => item.href));
   const staticPaths = (Object.keys(routing.pathnames) as AppPathname[]).filter((pathname) => !pathname.includes("[") && !pending.has(pathname));
-  const dynamic = (["ministries", "events"] as const).flatMap((collection) => {
-    const pathname = `/${collection}/[slug]` as const;
+  const collections = { ministries: "/ministries/[slug]", events: "/events/[slug]", policies: "/resources/policies/[slug]" } as const;
+  const dynamic = (Object.keys(collections) as (keyof typeof collections)[]).flatMap((collection) => {
+    const pathname = collections[collection];
     return getStaticSlugs(collection, "en").map((slug) =>
       entry((locale) => ({ pathname, params: { slug: translateSlug(pathname, slug, locale) } })),
     );

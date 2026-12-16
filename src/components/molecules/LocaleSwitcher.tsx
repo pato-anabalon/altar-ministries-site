@@ -9,7 +9,15 @@ import { cn } from "@/lib/cn";
 import { translateSlug } from "@/lib/content/slugs";
 
 /** EN · ES. Keeps the visitor on the same page in the other language, translated slug included. */
-export function LocaleSwitcher({ className, onNavigate }: { className?: string; onNavigate?: () => void }) {
+export function LocaleSwitcher({
+  className,
+  onNavigate,
+  "data-testid": testId = "locale-switcher",
+}: {
+  className?: string;
+  onNavigate?: () => void;
+  "data-testid"?: string;
+}) {
   const t = useTranslations("header");
   const current = useLocale();
   const pathname = usePathname();
@@ -24,7 +32,7 @@ export function LocaleSwitcher({ className, onNavigate }: { className?: string; 
   };
 
   return (
-    <nav aria-label={t("language")} className={cn("flex items-center gap-1 type-ui", className)}>
+    <nav aria-label={t("language")} data-testid={testId} className={cn("flex items-center gap-1 type-ui", className)}>
       {locales.map((locale, index) => (
         <span key={locale} className="flex items-center gap-1">
           {index > 0 && (
@@ -36,6 +44,7 @@ export function LocaleSwitcher({ className, onNavigate }: { className?: string; 
             href={hrefFor(locale)}
             locale={locale}
             hrefLang={locale}
+            data-testid={`${testId}-${locale}`}
             lang={locale}
             aria-current={locale === current ? "true" : undefined}
             onClick={onNavigate}

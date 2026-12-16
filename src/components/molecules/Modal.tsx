@@ -19,6 +19,7 @@ export function Modal({
   surface = "cream",
   children,
   className,
+  "data-testid": testId = "modal",
 }: {
   open: boolean;
   onClose: () => void;
@@ -29,6 +30,7 @@ export function Modal({
   surface?: SurfaceName;
   children: ReactNode;
   className?: string;
+  "data-testid"?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -45,6 +47,7 @@ export function Modal({
     <dialog
       ref={ref}
       aria-labelledby={titleId}
+      data-testid={testId}
       data-surface={surface}
       onCancel={(event) => {
         event.preventDefault();
@@ -69,14 +72,17 @@ export function Modal({
           type="button"
           onClick={onClose}
           aria-label={closeLabel}
+          data-testid={`${testId}-close`}
           className="absolute top-3 right-3 grid size-11 place-items-center rounded-full text-fg transition-colors duration-300 hover:bg-[color-mix(in_oklab,var(--s-accent)_10%,transparent)] sm:top-5 sm:right-5"
         >
           <X aria-hidden strokeWidth={1.5} className="size-5" />
         </button>
-        <h2 id={titleId} className="pr-12 type-h2">
+        <h2 id={titleId} data-testid={`${testId}-title`} className="pr-12 type-h2">
           {title}
         </h2>
-        <div className="mt-6">{children}</div>
+        <div data-testid={`${testId}-body`} className="mt-6">
+          {children}
+        </div>
       </div>
     </dialog>
   );

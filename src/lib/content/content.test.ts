@@ -41,7 +41,7 @@ describe("resolve", () => {
 
 describe("ministries", () => {
   it("resolves to plain strings in the type system too", () => {
-    const ministry = getMinistry("youth", "en");
+    const ministry = getMinistry("missions-outreach", "en");
     const name: string | undefined = ministry?.name;
     const sectionTitle: string | undefined = ministry?.sections[0]?.title;
     const summary: string | null | undefined = ministry?.summary;

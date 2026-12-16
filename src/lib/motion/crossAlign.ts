@@ -17,10 +17,14 @@ type CrossSpec = {
   barWidth: number;
 };
 
-/** cross-mobile.jpg is a centred 864px-wide crop of cross-desktop.jpg (same pixels). */
+/**
+ * St Stephen's photos (measured on public/images/hero). Landscape: the centre lancet of the window
+ * wall, its mullion as the stem and its upper transom as the bar. Portrait: the rose window, whose
+ * central mullions form a cross the full width of the window.
+ */
 export const CROSS_IN_IMAGE: Record<"landscape" | "portrait", CrossSpec> = {
-  landscape: { width: 2752, height: 1536, x: 0.4996, y: 0.5104, barWidth: 0.089 },
-  portrait: { width: 864, height: 1536, x: 0.4988, y: 0.5104, barWidth: 0.2836 },
+  landscape: { width: 2046, height: 1475, x: 0.4885, y: 0.3491, barWidth: 0.0733 },
+  portrait: { width: 1535, height: 2047, x: 0.5538, y: 0.21, barWidth: 0.407 },
 };
 
 export type Point = { x: number; y: number };

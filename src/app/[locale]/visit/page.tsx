@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
+import { Photo } from "@/components/atoms/Photo";
 import { Section } from "@/components/atoms/Section";
 import { TextLink } from "@/components/atoms/TextLink";
 import { Reveal } from "@/components/molecules/Reveal";
@@ -9,7 +10,7 @@ import { ContactForm } from "@/components/organisms/ContactForm";
 import { ExperiencesList } from "@/components/organisms/ExperiencesList";
 import { PageHeader } from "@/components/organisms/PageHeader";
 import type { Locale } from "@/i18n/routing";
-import { getExperiences, getPage } from "@/lib/content";
+import { getExperiences, getPage, getPhoto } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -25,6 +26,7 @@ export default async function VisitPage({ params }: PageProps<"/[locale]/visit">
   setRequestLocale(locale);
   const page = getPage("visit", locale);
   const sunday = getExperiences(locale).find((experience) => experience.id === "sunday");
+  const venue = getPhoto("st-stephens-exterior", locale);
   const t = await getTranslations("visit");
   const tHeader = await getTranslations("header");
 
@@ -32,12 +34,12 @@ export default async function VisitPage({ params }: PageProps<"/[locale]/visit">
     <>
       <PageHeader title={page.title} intro={page.intro} />
 
-      <Section surface="green" aria-labelledby="visit-sunday">
+      <Section surface="green" aria-labelledby="visit-sunday" data-testid="visit-sunday">
         <Container>
           <h2 id="visit-sunday" className="sr-only">
             {t("sundayTitle")}
           </h2>
-          <dl className="grid gap-10 sm:grid-cols-2 sm:gap-6">
+          <dl data-testid="visit-sunday-times" className="grid gap-10 sm:grid-cols-2 sm:gap-6">
             {[
               [page.coffeeTime, page.coffeeLabel],
               [page.startTime, page.startLabel],
@@ -48,7 +50,7 @@ export default async function VisitPage({ params }: PageProps<"/[locale]/visit">
               </Reveal>
             ))}
           </dl>
-          <Reveal className="mt-16 grid gap-10 lg:grid-cols-2 lg:gap-16">
+          <Reveal className="mt-16 grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,3fr)_minmax(0,4fr)] lg:gap-12">
             {sunday?.details && <p className="type-lead measure">{sunday.details}</p>}
             <div className="grid content-start justify-items-start gap-4">
               <p className="type-body text-muted">
@@ -56,17 +58,18 @@ export default async function VisitPage({ params }: PageProps<"/[locale]/visit">
                 <br />
                 {site.venue.streetAddress}, {site.venue.suburb}
               </p>
-              <Button externalHref={site.venue.mapsUrl} arrow>
+              <Button externalHref={site.venue.mapsUrl} arrow data-testid="visit-sunday-directions">
                 {t("directions")}
               </Button>
             </div>
+            <Photo src={venue.src} alt={venue.alt} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 24rem, 100vw" className="max-w-sm lg:max-w-none" data-testid="visit-sunday-photo" />
           </Reveal>
         </Container>
       </Section>
 
       <ExperiencesList locale={locale} showCta={false} />
 
-      <Section spacing="compact" aria-labelledby="visit-online">
+      <Section spacing="compact" aria-labelledby="visit-online" data-testid="visit-online">
         <Container>
           <Reveal className="grid gap-4 md:grid-cols-2 md:gap-16">
             <h2 id="visit-online" className="type-h2">
@@ -74,7 +77,7 @@ export default async function VisitPage({ params }: PageProps<"/[locale]/visit">
             </h2>
             <div className="grid content-start justify-items-start gap-4">
               <p className="type-body measure text-muted">{t("onlineText")}</p>
-              <TextLink externalHref={site.streamUrl} className="type-ui">
+              <TextLink externalHref={site.streamUrl} data-testid="visit-online-watch" className="type-ui">
                 {tHeader("watchOnline")}
               </TextLink>
             </div>
@@ -82,7 +85,7 @@ export default async function VisitPage({ params }: PageProps<"/[locale]/visit">
         </Container>
       </Section>
 
-      <Section surface="white" aria-labelledby="visit-questions">
+      <Section surface="white" aria-labelledby="visit-questions" data-testid="visit-questions">
         <Container>
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
             <Reveal className="grid content-start justify-items-start gap-4 lg:col-span-4">

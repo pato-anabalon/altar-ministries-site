@@ -41,7 +41,7 @@ export default async function MinistryPage({ params }: PageProps<"/[locale]/mini
   return (
     <>
       <PageHeader title={ministry.name} parent={{ href: "/ministries", label: t("all") }} />
-      <Section surface="white" spacing="compact">
+      <Section surface="white" spacing="compact" data-testid="ministry-page">
         <Container width="narrow">
           <MinistryDetail ministry={ministry} labels={{ pending: t("pending"), askCta: t("askCta"), photo: t("photo", { name: ministry.name }) }} />
         </Container>

@@ -4,10 +4,11 @@
  */
 export const pages = {
   home: {
-    title: { en: "A church in Ponsonby, Auckland", es: "Una iglesia en Ponsonby, Auckland" },
+    // Client's first review (11 Dec 2026): title, welcome and statement body.
+    title: { en: "A church in the heart of Auckland", es: "Una iglesia en el corazón de Auckland" },
     intro: {
-      en: "Welcome to Altar Ministries. We are a young church community in Ponsonby. Come as you are and discover what an Experience is like.",
-      es: "Te damos la bienvenida a Altar Ministries, una comunidad cristiana joven en Ponsonby. Ven tal como eres y descubre cómo vivimos una Experiencia.",
+      en: "Welcome to Altar Ministries. We are a young church community in the Ponsonby area. Come and join us on Sundays to experience the life of Christ in our lovely community.",
+      es: "Te damos la bienvenida a Altar Ministries. Somos una comunidad cristiana joven en la zona de Ponsonby. Acompáñanos los domingos para experimentar la vida de Cristo en nuestra hermosa comunidad.",
     },
     // Institutional profile 2026, "Nuestras Expresiones de Iglesia".
     statement: {
@@ -15,8 +16,8 @@ export const pages = {
       es: "En Altar no hablamos de “servicios dominicales”. Hablamos de Experiencias.",
     },
     statementBody: {
-      en: "Every gathering seeks a fresh encounter, revelation and transformation. Each Experience is lived, not just heard: we worship, learn, listen, practise and are transformed together.",
-      es: "Cada reunión busca un encuentro, una revelación y una transformación frescos. Cada Experiencia es vivencial, no solo informativa: creemos en adorar, aprender, escuchar, practicar y transformar en cada encuentro.",
+      en: "Every gathering is a fresh encounter that brings revelation and transformation. Each experience is lived, not just heard. We worship, we connect, we love, and we learn to listen to the voice of God as we are transformed and changed together.",
+      es: "Cada reunión es un encuentro fresco que trae revelación y transformación. Cada Experiencia se vive, no solo se escucha. Adoramos, nos conectamos, amamos y aprendemos a escuchar la voz de Dios mientras somos transformados y cambiados juntos.",
     },
     messages: {
       en: "Catch up on our latest message, or join us online from wherever you are.",
@@ -31,8 +32,8 @@ export const pages = {
     startTime: { en: "1 pm", es: "13 h" },
     startLabel: { en: "Sunday Experience", es: "Experiencia del domingo" },
     intro: {
-      en: "We call our gatherings Experiences because we seek a personal encounter with God. You are welcome to observe, take part and respond freely. Join us on Sundays in Ponsonby, Fridays in Remuera or Wednesdays on Zoom. If you are looking for a Spanish-speaking church in Auckland, ask us about language arrangements for your visit.",
-      es: "Llamamos Experiencias a nuestras reuniones porque buscamos un encuentro personal con Dios. Puedes observar, participar y responder con libertad. Nos reunimos los domingos en Ponsonby, los viernes en Remuera y los miércoles por Zoom. Si buscas una iglesia cristiana en español en Auckland, consúltanos por los idiomas disponibles para tu visita.",
+      en: "We call our gatherings Experiences because we seek a personal encounter with God. You are welcome to observe, take part and respond freely. Join us on Sundays in Ponsonby, Fridays in the Remuera–Parnell area or Wednesdays on Zoom. If you are looking for a Spanish-speaking church in Auckland, ask us about language arrangements for your visit.",
+      es: "Llamamos Experiencias a nuestras reuniones porque buscamos un encuentro personal con Dios. Puedes observar, participar y responder con libertad. Nos reunimos los domingos en Ponsonby, los viernes en la zona de Remuera–Parnell y los miércoles por Zoom. Si buscas una iglesia cristiana en español en Auckland, consúltanos por los idiomas disponibles para tu visita.",
     },
   },
   about: {
@@ -93,8 +94,8 @@ export const pages = {
   global: {
     title: { en: "Connected across borders", es: "Seguimos conectados" },
     intro: {
-      en: "Altar reaches beyond Ponsonby: a community that stays connected across countries, a heart for missions and church planting, and partners who walk with us.",
-      es: "Altar va más allá de Ponsonby: una comunidad que sigue conectada entre países, un corazón por las misiones y la plantación de iglesias, y aliados que caminan con nosotros.",
+      en: "Altar Ministries reaches beyond Auckland. We are a community that stays connected across countries, with a heart for missions and church planting, and partners who work alongside us.",
+      es: "Altar Ministries va más allá de Auckland. Somos una comunidad que sigue conectada entre países, con un corazón por las misiones y la plantación de iglesias, y aliados que trabajan junto a nosotros.",
     },
   },
   events: {
@@ -104,8 +105,8 @@ export const pages = {
   resources: {
     title: { en: "Listen, read and share", es: "Escucha, lee y comparte" },
     intro: {
-      en: "Find sermons, audio, audiobooks and free PDFs. Documents will show English and Spanish downloads side by side.",
-      es: "Encuentra predicaciones, audios, audiolibros y PDFs gratuitos. Los documentos mostrarán juntas las descargas en inglés y español.",
+      en: "Find free PDFs to read and share. More resources will be added over time.",
+      es: "Encuentra PDFs gratuitos para leer y compartir. Iremos sumando más recursos con el tiempo.",
     },
   },
   newsletters: {

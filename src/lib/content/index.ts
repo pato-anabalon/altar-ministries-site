@@ -110,13 +110,18 @@ export function getHistory(locale: Locale) {
   return resolve(sorted, locale);
 }
 
+/** A ministry with only its published sections (e.g. missionaries awaiting confirmation). */
+function publishedMinistry(ministry: (typeof content.ministries)[number]) {
+  return { ...ministry, sections: ministry.sections.filter(isPublished) };
+}
+
 export function getMinistries(locale: Locale) {
-  return resolve(content.ministries.filter(isPublished), locale);
+  return resolve(content.ministries.filter(isPublished).map(publishedMinistry), locale);
 }
 
 export function getMinistry(slug: string, locale: Locale) {
   const ministry = content.ministries.find((item) => isPublished(item) && item.slug[locale] === slug);
-  return ministry ? resolve(ministry, locale) : null;
+  return ministry ? resolve(publishedMinistry(ministry), locale) : null;
 }
 
 export function getCommunity(locale: Locale) {
@@ -151,14 +156,23 @@ export function getOpportunities(locale: Locale) {
 }
 
 export function getResourceCategories(locale: Locale) {
-  return resolve(content.resourceCategories, locale);
+  return resolve(content.resourceCategories.filter(isPublished), locale);
 }
 
+/** Every policy, with `live` set when its page is published (drafts are listed as coming soon in production). */
 export function getPolicies(locale: Locale) {
-  return resolve(content.policies, locale);
+  return resolve(
+    content.policies.map((policy) => ({ ...policy, live: Boolean(policy.slug) && isPublished(policy) })),
+    locale,
+  );
+}
+
+export function getPolicy(slug: string, locale: Locale) {
+  const policy = content.policies.find((item) => isPublished(item) && item.slug?.[locale] === slug);
+  return policy ? resolve(policy, locale) : null;
 }
 
 /** Slugs to prerender per locale for the dynamic routes. */
-export function getStaticSlugs(collection: "ministries" | "events", locale: Locale) {
-  return content[collection].filter(isPublished).map((item) => item.slug[locale]);
+export function getStaticSlugs(collection: "ministries" | "events" | "policies", locale: Locale) {
+  return content[collection].filter(isPublished).flatMap((item) => (item.slug ? [item.slug[locale]] : []));
 }

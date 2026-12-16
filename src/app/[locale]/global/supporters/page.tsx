@@ -30,7 +30,7 @@ export default async function SupportersPage({ params }: PageProps<"/[locale]/gl
     <>
       <PageHeader title={page.title} intro={page.intro} parent={{ href: "/global", label: tNav("global") }} />
 
-      <Section surface="white" spacing="compact" aria-labelledby="supporters-title">
+      <Section surface="white" spacing="compact" aria-labelledby="supporters-title" data-testid="supporters-main">
         <Container>
           <h2 id="supporters-title" className="sr-only">
             {page.title}
@@ -48,7 +48,7 @@ export default async function SupportersPage({ params }: PageProps<"/[locale]/gl
                   <span className="type-h3 text-center">{supporter.name}</span>
                 );
                 return (
-                  <li key={supporter.id} className="flex min-h-40 items-center justify-center bg-surface p-8">
+                  <li key={supporter.id} data-testid={`supporters-item--${supporter.id}`} className="flex min-h-40 items-center justify-center bg-surface p-8">
                     {supporter.url ? (
                       <a href={supporter.url} target="_blank" rel="noopener noreferrer" className="transition-opacity hover:opacity-70">
                         {mark}

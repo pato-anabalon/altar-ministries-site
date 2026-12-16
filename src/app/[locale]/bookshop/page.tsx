@@ -31,12 +31,12 @@ export default async function BookshopPage({ params }: PageProps<"/[locale]/book
   return (
     <>
       <PageHeader title={page.title} intro={page.intro}>
-        <Button href="/contact" variant="secondary">
+        <Button href="/contact" variant="secondary" data-testid="page-header-contact">
           {tCommon("getInTouch")}
         </Button>
       </PageHeader>
 
-      <Section surface="white" spacing="compact" aria-labelledby="bookshop-title">
+      <Section surface="white" spacing="compact" aria-labelledby="bookshop-title" data-testid="bookshop-main">
         <Container>
           <h2 id="bookshop-title" className="sr-only">
             {page.title}

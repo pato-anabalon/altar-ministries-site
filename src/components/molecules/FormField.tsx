@@ -31,17 +31,20 @@ export function FormField({
   hint,
   error,
   children,
+  "data-testid": testId,
 }: {
   id: string;
   label: ReactNode;
   hint?: string;
   error?: string;
   children: (describedBy: string | undefined) => ReactNode;
+  /** Prefix for the field's parts: `<id>-error` marks its error message. */
+  "data-testid"?: string;
 }) {
   const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
   return (
     // content-start: a field beside a taller one (with an error) keeps its label and control together.
-    <div className="grid content-start gap-2">
+    <div data-testid={testId} className="grid content-start gap-2">
       <label htmlFor={id} className="type-ui">
         {label}
       </label>
@@ -52,7 +55,7 @@ export function FormField({
       )}
       {children(describedBy)}
       {error && (
-        <p id={`${id}-error`} className="flex items-start gap-2 type-small">
+        <p id={`${id}-error`} data-testid={testId && `${testId}-error`} className="flex items-start gap-2 type-small">
           <CircleAlert aria-hidden strokeWidth={1.5} className="mt-0.5 size-4 shrink-0" />
           {error}
         </p>

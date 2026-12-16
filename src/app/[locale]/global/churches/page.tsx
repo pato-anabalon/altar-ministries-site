@@ -30,7 +30,7 @@ export default async function ChurchesPage({ params }: PageProps<"/[locale]/glob
     <>
       <PageHeader title={page.title} intro={page.intro} parent={{ href: "/global", label: tNav("global") }} />
 
-      <Section surface="white" spacing="compact" aria-labelledby="churches-title">
+      <Section surface="white" spacing="compact" aria-labelledby="churches-title" data-testid="churches-main">
         <Container>
           <h2 id="churches-title" className="sr-only">
             {page.title}
@@ -42,7 +42,7 @@ export default async function ChurchesPage({ params }: PageProps<"/[locale]/glob
           ) : (
             <ul className="border-b border-rule">
               {churches.map((church) => (
-                <li key={church.id} className="border-t border-rule">
+                <li key={church.id} data-testid={`churches-item--${church.id}`} className="border-t border-rule">
                   <Reveal className="grid gap-4 py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10">
                     <div className="grid content-start gap-2">
                       <h3 className="font-serif text-[clamp(1.625rem,1.2rem+1.4vw,2.5rem)] leading-tight">{church.name}</h3>

@@ -16,27 +16,27 @@ export async function UpcomingEvents({ locale }: { locale: Locale }) {
   const format = await getFormatter({ locale: formatLocales[locale] });
 
   return (
-    <Section aria-labelledby="events-title">
+    <Section aria-labelledby="events-title" data-testid="upcoming-events">
       <Container>
         <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <Reveal>
-            <h2 id="events-title" className="type-h2">
+            <h2 id="events-title" data-testid="upcoming-events-title" className="type-h2">
               {page.title}
             </h2>
           </Reveal>
           <Reveal>
-            <TextLink href="/events" className="type-ui">
+            <TextLink href="/events" data-testid="upcoming-events-cta" className="type-ui">
               {t("eventsCta")}
             </TextLink>
           </Reveal>
         </div>
 
         {events.length === 0 ? (
-          <Reveal className="mt-12 border-t border-rule pt-8">
+          <Reveal data-testid="upcoming-events-empty" className="mt-12 border-t border-rule pt-8">
             <p className="type-lead text-muted">{t("noEvents")}</p>
           </Reveal>
         ) : (
-          <ul className="mt-12 border-b border-rule sm:mt-16">
+          <ul data-testid="upcoming-events-list" className="mt-12 border-b border-rule sm:mt-16">
             {events.map((event) => (
               <EventRow key={event.id} event={event} format={format} />
             ))}

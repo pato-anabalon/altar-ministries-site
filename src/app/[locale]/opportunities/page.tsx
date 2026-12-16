@@ -29,12 +29,12 @@ export default async function OpportunitiesPage({ params }: PageProps<"/[locale]
   return (
     <>
       <PageHeader title={page.title} intro={page.intro}>
-        <Button href="/contact" variant="secondary">
+        <Button href="/contact" variant="secondary" data-testid="page-header-contact">
           {tCommon("getInTouch")}
         </Button>
       </PageHeader>
 
-      <Section surface="white" spacing="compact" aria-labelledby="opportunities-title">
+      <Section surface="white" spacing="compact" aria-labelledby="opportunities-title" data-testid="opportunities-main">
         <Container>
           <h2 id="opportunities-title" className="sr-only">
             {page.title}
@@ -46,7 +46,7 @@ export default async function OpportunitiesPage({ params }: PageProps<"/[locale]
           ) : (
             <ul className="border-b border-rule">
               {opportunities.map((opportunity) => (
-                <li key={opportunity.id} className="border-t border-rule">
+                <li key={opportunity.id} data-testid={`opportunities-item--${opportunity.id}`} className="border-t border-rule">
                   <Reveal className="grid gap-4 py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10">
                     <h3 className="font-serif text-[clamp(1.625rem,1.2rem+1.4vw,2.5rem)] leading-tight">{opportunity.title}</h3>
                     <div className="grid content-start justify-items-start gap-5">

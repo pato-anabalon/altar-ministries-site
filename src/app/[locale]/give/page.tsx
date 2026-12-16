@@ -33,12 +33,12 @@ export default async function GivePage({ params }: PageProps<"/[locale]/give">) 
   return (
     <>
       <PageHeader title={page.title} intro={page.intro}>
-        <Button href="/contact" variant="secondary">
+        <Button href="/contact" variant="secondary" data-testid="page-header-contact">
           {tCommon("getInTouch")}
         </Button>
       </PageHeader>
 
-      <Section surface="white" spacing="compact" aria-labelledby="give-ways">
+      <Section surface="white" spacing="compact" aria-labelledby="give-ways" data-testid="give-ways">
         <Container>
           <Reveal>
             <h2 id="give-ways" className="type-h2">
@@ -52,7 +52,7 @@ export default async function GivePage({ params }: PageProps<"/[locale]/give">) 
       </Section>
 
       {towards.length > 0 && (
-        <Section spacing="compact" aria-labelledby="give-towards">
+        <Section spacing="compact" aria-labelledby="give-towards" data-testid="give-towards">
           <Container>
             <Reveal>
               <h2 id="give-towards" className="type-h2">
@@ -61,7 +61,7 @@ export default async function GivePage({ params }: PageProps<"/[locale]/give">) 
             </Reveal>
             <ul className="mt-10 border-b border-rule">
               {towards.map((programme) => (
-                <li key={programme.id} className="border-t border-rule">
+                <li key={programme.id} data-testid={`give-towards-item--${programme.id}`} className="border-t border-rule">
                   <Reveal className="grid gap-3 py-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10">
                     <h3 className="type-h3">{programme.title}</h3>
                     <div className="grid content-start justify-items-start gap-4">

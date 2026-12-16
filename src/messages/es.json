@@ -6,7 +6,7 @@
     "getInTouch": "Conversemos"
   },
   "metadata": {
-    "title": "Altar Ministries · Una iglesia en Ponsonby, Auckland",
+    "title": "Altar Ministries · Una iglesia en el corazón de Auckland",
     "description": "Altar Ministries es una comunidad cristiana joven en Ponsonby, Auckland. Ven tal como eres y descubre cómo vivimos una Experiencia."
   },
   "home": {
@@ -55,7 +55,7 @@
     "home": "Altar Ministries, inicio"
   },
   "footer": {
-    "tagline": "Una iglesia en Ponsonby, Auckland",
+    "tagline": "Una iglesia en el corazón de Auckland",
     "gatherings": "Experiencia del domingo",
     "sundayTimes": "Todos los domingos · Café al mediodía y Experiencia a las 13 h",
     "explore": "Explora",
@@ -96,8 +96,7 @@
   },
   "leadership": {
     "senior": "Líderes principales",
-    "elders": "Ancianos",
-    "pastorsInTraining": "Pastores en formación"
+    "ministersInTraining": "Ministros en formación"
   },
   "community": {
     "helpTitle": "¿Quieres recibir o ayudar?",
@@ -124,7 +123,8 @@
     "all": "Todos los eventos",
     "when": "Cuándo",
     "where": "Dónde",
-    "askCta": "Consulta por este evento"
+    "askCta": "Consulta por este evento",
+    "posterSoon": "Afiche próximamente"
   },
   "resources": {
     "filesSoon": "Archivos muy pronto.",
@@ -132,7 +132,12 @@
     "moreTitle": "También en Recursos"
   },
   "policies": {
-    "documentSoon": "Documento muy pronto"
+    "read": "Leer la política",
+    "documentSoon": "Documento muy pronto",
+    "document": "Documento",
+    "version": "Versión",
+    "effective": "Vigencia",
+    "effectivePending": "Se fija al aprobarse"
   },
   "forms": {
     "name": "Nombre",

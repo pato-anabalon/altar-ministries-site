@@ -280,6 +280,60 @@ html:not(.motion) .altar-hero-cue {
   }
 }
 
+/*
+ * Stained glass (components/molecules/GlassLight.tsx and RoseWindow.tsx), the only place these
+ * colours exist. Sampled from the church's windows (cobalt, amber, rose-purple, and the mint of the
+ * rose window's quarries) and used ONLY behind the inner pages' PageHeader: never as text, UI or
+ * surface colours (no accent colour elsewhere, docs/PLAN-IMPLEMENTACION.md §1). Scoped here on
+ * purpose, not in @theme, so no Tailwind utility exists for them; src/lib/glass.test.ts enforces it.
+ * GlassLight's shafts: the outer element is blurred and moved by GSAP; the inner one is a lancet (pointed
+ * arch) leaning like low sun through a window. Default = the static frame (reduced motion, no JS).
+ */
+.altar-glass {
+  --glass-blue: #3f6fe0;
+  --glass-amber: #e8b54a;
+  --glass-rose: #c46aa8;
+  --glass-mint: #74c69d;
+}
+
+.altar-glass-shaft {
+  position: absolute;
+  top: -20%;
+  height: 140%;
+  filter: blur(clamp(12px, 2vw, 32px));
+  will-change: transform, opacity;
+}
+
+.altar-glass-shaft > span {
+  display: block;
+  height: 100%;
+  transform: skewX(-18deg);
+  clip-path: polygon(50% 0, 72% 7%, 88% 18%, 97% 32%, 100% 44%, 100% 100%, 0 100%, 0 44%, 3% 32%, 12% 18%, 28% 7%);
+}
+
+/*
+ * RoseWindow's cast light (withLight): beams pinned at the window's centre and tilted from there
+ * (CSS `rotate` holds the resting tilt; GSAP sways them with transform on the same origin). Each is
+ * a cone, narrow at the glass and widening across the band; long enough to reach the left edge,
+ * which the band's overflow clips.
+ */
+.altar-glass-beam {
+  position: absolute;
+  top: 25%;
+  right: 50%;
+  width: 260%;
+  height: 50%;
+  transform-origin: 100% 50%;
+  filter: blur(clamp(14px, 2.2vw, 36px));
+  will-change: transform, opacity;
+}
+
+.altar-glass-beam > span {
+  display: block;
+  height: 100%;
+  clip-path: polygon(0 0, 100% 32%, 100% 68%, 0 100%);
+}
+
 /* Mobile menu (components/organisms/MobileMenu.tsx): the green sheet fades in, items rise in turn. */
 .altar-menu {
   opacity: 0;

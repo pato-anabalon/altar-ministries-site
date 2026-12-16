@@ -18,25 +18,25 @@ export async function MessagesSection({ locale }: { locale: Locale }) {
   const tHeader = await getTranslations("header");
 
   return (
-    <Section surface="ink" aria-labelledby="messages-title">
+    <Section surface="ink" aria-labelledby="messages-title" data-testid="messages-section">
       <Container>
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
           <Reveal className="lg:col-span-4">
-            <h2 id="messages-title" className="type-h2">
+            <h2 id="messages-title" data-testid="messages-section-title" className="type-h2">
               {t("messagesTitle")}
             </h2>
             <p className="mt-4 type-lead text-muted">{page.messages}</p>
             <div className="mt-10 flex flex-wrap gap-3">
-              <Button externalHref={site.streamUrl} arrow>
+              <Button externalHref={site.streamUrl} arrow data-testid="messages-section-watch-online">
                 {tHeader("watchOnline")}
               </Button>
-              <Button href="/resources" variant="secondary">
+              <Button href="/resources" variant="secondary" data-testid="messages-section-all">
                 {t("messagesAll")}
               </Button>
             </div>
           </Reveal>
           <Reveal variant="photo" className="lg:col-span-7 lg:col-start-6">
-            <Placeholder label={t("messagesVideo")} ratio="16/9" />
+            <Placeholder label={t("messagesVideo")} ratio="16/9" data-testid="messages-section-video" />
           </Reveal>
         </div>
       </Container>

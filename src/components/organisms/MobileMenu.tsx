@@ -38,6 +38,7 @@ export function MobileMenu({ id, open, onClose }: { id: string; open: boolean; o
       ref={ref}
       id={id}
       aria-label={t("mainNav")}
+      data-testid="mobile-menu"
       data-surface="green"
       onCancel={(event) => {
         event.preventDefault();
@@ -50,18 +51,24 @@ export function MobileMenu({ id, open, onClose }: { id: string; open: boolean; o
     >
       <Container className="flex min-h-full flex-col">
         <div className="flex h-20 shrink-0 items-center justify-between">
-          <Link href="/" aria-label={t("home")} onClick={onClose}>
+          <Link href="/" aria-label={t("home")} onClick={onClose} data-testid="mobile-menu-logo">
             <Logo tone="cream" width={118} />
           </Link>
           {/* Initial focus inside the modal dialog belongs on its close control. */}
-          <button type="button" autoFocus onClick={onClose} className="-mr-2 inline-flex min-h-11 items-center gap-3 px-2 type-ui">
+          <button
+            type="button"
+            autoFocus
+            onClick={onClose}
+            data-testid="mobile-menu-close"
+            className="-mr-2 inline-flex min-h-11 items-center gap-3 px-2 type-ui"
+          >
             {t("closeMenu")}
             <X aria-hidden strokeWidth={1.5} className="size-5" />
           </button>
         </div>
 
-        <nav aria-label={t("mainNav")} className="flex-1 py-8 sm:py-12">
-          <ul className="grid gap-1">
+        <nav aria-label={t("mainNav")} data-testid="mobile-menu-nav" className="flex-1 py-8 sm:py-12">
+          <ul className="grid gap-2.5">
             {mainNav.map((item, index) => {
               const active = isActive(pathname, item.href);
               return (
@@ -70,8 +77,9 @@ export function MobileMenu({ id, open, onClose }: { id: string; open: boolean; o
                     href={item.href}
                     onClick={onClose}
                     aria-current={active ? "page" : undefined}
+                    data-testid={`mobile-menu-link--${item.key}`}
                     className={cn(
-                      "inline-flex min-h-12 items-center font-display text-[clamp(2.25rem,9vw,4rem)] leading-none uppercase transition-colors duration-300",
+                      "inline-flex min-h-12 items-center pt-[0.2em] pb-1 font-display text-[clamp(1.75rem,7vw,2.75rem)] leading-tight uppercase transition-colors duration-300",
                       active ? "text-fg" : "text-muted hover:text-fg",
                     )}
                   >
@@ -85,10 +93,10 @@ export function MobileMenu({ id, open, onClose }: { id: string; open: boolean; o
 
         <div className="altar-menu-item grid gap-8 border-t border-rule py-8" style={{ "--i": mainNav.length } as CSSProperties}>
           <div className="flex flex-wrap gap-3">
-            <Button href="/visit" onClick={onClose} arrow>
+            <Button href="/visit" onClick={onClose} arrow data-testid="mobile-menu-plan-visit">
               {t("planVisit")}
             </Button>
-            <Button variant="secondary" externalHref={site.streamUrl} arrow>
+            <Button variant="secondary" externalHref={site.streamUrl} arrow data-testid="mobile-menu-watch-online">
               {t("watchOnline")}
             </Button>
           </div>
@@ -96,16 +104,18 @@ export function MobileMenu({ id, open, onClose }: { id: string; open: boolean; o
             <ul className="flex flex-wrap gap-x-6 gap-y-2 type-ui">
               {connectNav.map((item) => (
                 <li key={item.key}>
-                  <TextLink href={item.href} onClick={onClose}>
+                  <TextLink href={item.href} onClick={onClose} data-testid={`mobile-menu-link--${item.key}`}>
                     {tNav(item.key)}
                   </TextLink>
                 </li>
               ))}
               <li>
-                <TextLink externalHref={site.instagram}>{tFooter("instagram")}</TextLink>
+                <TextLink externalHref={site.instagram} data-testid="mobile-menu-link--instagram">
+                  {tFooter("instagram")}
+                </TextLink>
               </li>
             </ul>
-            <LocaleSwitcher onNavigate={onClose} />
+            <LocaleSwitcher onNavigate={onClose} data-testid="mobile-menu-locale-switcher" />
           </div>
         </div>
       </Container>

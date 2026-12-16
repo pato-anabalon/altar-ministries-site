@@ -12,7 +12,10 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/ministri
   return pageMetadata({ locale, href: "/ministries", title: page.title, description: page.intro });
 }
 
-/** Ministries: the teams grouped by stage of life and by service; each opens in a modal. */
+/**
+ * Ministries: the teams grouped by service, then by stage of life (client's order); each opens in a
+ * modal. Each group sits on a soft photograph of St Stephen's.
+ */
 export default async function MinistriesPage({ params }: PageProps<"/[locale]/ministries">) {
   const locale = (await params).locale as Locale;
   setRequestLocale(locale);
@@ -36,8 +39,8 @@ export default async function MinistriesPage({ params }: PageProps<"/[locale]/mi
       <MinistryDirectory
         closeLabel={tCommon("close")}
         groups={[
+          { id: "serve", title: t("serve"), entries: entriesFor("serve"), backdrop: "/images/church/st-stephens-lancets.avif" },
           { id: "people", title: t("people"), entries: entriesFor("people") },
-          { id: "serve", title: t("serve"), entries: entriesFor("serve") },
         ]}
       />
     </>

@@ -15,26 +15,38 @@ export async function ExperiencesList({ locale, showCta = true }: { locale: Loca
   const t = await getTranslations("home");
 
   return (
-    <Section surface="white" aria-labelledby="experiences-title">
+    <Section surface="white" aria-labelledby="experiences-title" data-testid="experiences-list">
       <Container>
         <Reveal>
-          <h2 id="experiences-title" className="type-h2">
+          <h2 id="experiences-title" data-testid="experiences-list-title" className="type-h2">
             {t("experiencesTitle")}
           </h2>
         </Reveal>
-        <ul className="mt-12 border-b border-rule sm:mt-16">
+        <ul data-testid="experiences-list-items" className="mt-12 border-b border-rule sm:mt-16">
           {experiences.map((experience) => (
-            <li key={experience.id} className="border-t border-rule">
+            <li key={experience.id} data-testid={`experiences-list-item--${experience.id}`} className="border-t border-rule">
               <Reveal className="grid gap-4 py-8 sm:py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12">
-                <h3 className="font-serif text-[clamp(1.5rem,1.2rem+1.2vw,2.25rem)] leading-tight">{experience.name}</h3>
+                <h3 data-testid="experiences-list-item-name" className="font-serif text-[clamp(1.5rem,1.2rem+1.2vw,2.25rem)] leading-tight">
+                  {experience.name}
+                </h3>
                 <div className="grid gap-3">
                   {(experience.schedule || experience.location) && (
                     <p className="grid gap-1">
-                      {experience.schedule && <span className="type-ui">{experience.schedule}</span>}
-                      {experience.location && <span className="type-small text-muted">{experience.location}</span>}
+                      {experience.schedule && (
+                        <span data-testid="experiences-list-item-schedule" className="type-ui">
+                          {experience.schedule}
+                        </span>
+                      )}
+                      {experience.location && (
+                        <span data-testid="experiences-list-item-location" className="type-small text-muted">
+                          {experience.location}
+                        </span>
+                      )}
                     </p>
                   )}
-                  <p className="type-body measure text-muted">{experience.summary}</p>
+                  <p data-testid="experiences-list-item-summary" className="type-body measure text-muted">
+                    {experience.summary}
+                  </p>
                 </div>
               </Reveal>
             </li>
@@ -42,7 +54,7 @@ export async function ExperiencesList({ locale, showCta = true }: { locale: Loca
         </ul>
         {showCta && (
           <Reveal className="mt-12">
-            <Button href="/visit" variant="secondary" arrow>
+            <Button href="/visit" variant="secondary" arrow data-testid="experiences-list-cta">
               {t("experiencesCta")}
             </Button>
           </Reveal>

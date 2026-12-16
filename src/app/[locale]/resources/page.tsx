@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
 import { Section } from "@/components/atoms/Section";
+import { TextLink } from "@/components/atoms/TextLink";
 import { Reveal } from "@/components/molecules/Reveal";
 import { PageHeader } from "@/components/organisms/PageHeader";
 import { Link } from "@/i18n/navigation";
@@ -18,8 +19,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/resource
 }
 
 /**
- * Resources: sermons, audio, audiobooks and PDFs, each listing its files (paired EN/ES) once the
- * client supplies them; until then each kind says so. Links on to the newsletter and policies.
+ * Resources: each kind lists its files (paired EN/ES) and/or links to its external home (e.g. the
+ * YouTube channel); until files arrive it says so. Links on to the newsletter and policies.
  */
 export default async function ResourcesPage({ params }: PageProps<"/[locale]/resources">) {
   const locale = (await params).locale as Locale;
@@ -35,22 +36,27 @@ export default async function ResourcesPage({ params }: PageProps<"/[locale]/res
   return (
     <>
       <PageHeader title={page.title} intro={page.intro}>
-        <Button externalHref={site.streamUrl} arrow>
+        <Button externalHref={site.streamUrl} arrow data-testid="page-header-watch">
           {t("watchCta")}
         </Button>
       </PageHeader>
 
-      <Section surface="white" aria-label={page.title}>
+      <Section surface="white" aria-label={page.title} data-testid="resources-categories">
         <Container>
           <ul className="border-b border-rule">
             {categories.map((category) => (
-              <li key={category.id} className="border-t border-rule">
+              <li key={category.id} data-testid={`resources-categories-item--${category.id}`} className="border-t border-rule">
                 <Reveal className="grid gap-4 py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10">
                   <h2 className="font-serif text-[clamp(1.625rem,1.2rem+1.4vw,2.5rem)] leading-tight">{category.name}</h2>
                   <div className="grid content-start gap-3">
                     <p className="type-lead measure">{category.description}</p>
+                    {category.link && (
+                      <TextLink externalHref={category.link.url} data-testid="resources-categories-item-link" className="justify-self-start type-ui">
+                        {category.link.label}
+                      </TextLink>
+                    )}
                     {category.files.length === 0 ? (
-                      <p className="type-small text-muted">{t("filesSoon")}</p>
+                      !category.link && <p className="type-small text-muted">{t("filesSoon")}</p>
                     ) : (
                       <ul className="grid gap-2 type-ui">
                         {category.files.map((file) => (
@@ -70,7 +76,7 @@ export default async function ResourcesPage({ params }: PageProps<"/[locale]/res
         </Container>
       </Section>
 
-      <Section spacing="compact" aria-labelledby="resources-more">
+      <Section spacing="compact" aria-labelledby="resources-more" data-testid="resources-more">
         <Container>
           <Reveal>
             <h2 id="resources-more" className="type-h2">
@@ -80,7 +86,7 @@ export default async function ResourcesPage({ params }: PageProps<"/[locale]/res
           <ul className="mt-10 border-b border-rule">
             {more.map((item) => (
               <li key={item.href} className="border-t border-rule">
-                <Link href={item.href} className="group flex items-center justify-between gap-6 py-7">
+                <Link href={item.href} data-testid="resources-more-link" className="group flex items-center justify-between gap-6 py-7">
                   <span className="grid gap-1">
                     <span className="font-serif text-[clamp(1.5rem,1.2rem+1.1vw,2.25rem)] leading-tight">{item.title}</span>
                     {item.intro && <span className="type-small measure text-muted">{item.intro}</span>}

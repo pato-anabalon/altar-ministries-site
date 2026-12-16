@@ -27,9 +27,9 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
   const t = await getTranslations("about");
 
   const explore = [
-    { href: "/about/history", label: t("history"), detail: getPage("history", locale).title },
-    { href: "/about/dna", label: t("dna"), detail: getPage("dna", locale).title },
-    { href: "/about/leadership", label: t("leadership"), detail: getPage("leadership", locale).title },
+    { id: "history", href: "/about/history", label: t("history"), detail: getPage("history", locale).title },
+    { id: "dna", href: "/about/dna", label: t("dna"), detail: getPage("dna", locale).title },
+    { id: "leadership", href: "/about/leadership", label: t("leadership"), detail: getPage("leadership", locale).title },
   ] as const;
   const exploreSize = capToLongestWord("clamp(1.75rem, 1.2rem + 2vw, 3rem)", explore.map((item) => item.label));
 
@@ -37,7 +37,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
     <>
       <PageHeader title={page.title} intro={page.intro} />
 
-      <Section surface="white" aria-labelledby="about-who">
+      <Section surface="white" aria-labelledby="about-who" data-testid="about-who">
         <Container>
           <div className="grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-10">
             <Reveal className="lg:col-span-6">
@@ -47,20 +47,20 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
               <p className="mt-6 type-lead measure text-muted">{page.whoWeAre}</p>
             </Reveal>
             <Reveal variant="photo" className="max-w-md lg:col-span-5 lg:col-start-8 lg:max-w-none">
-              <Photo src={photo.src} alt={photo.alt} sizes="(min-width: 1024px) 36vw, (min-width: 448px) 448px, 100vw" />
+              <Photo data-testid="about-who-photo" src={photo.src} alt={photo.alt} sizes="(min-width: 1024px) 36vw, (min-width: 448px) 448px, 100vw" />
             </Reveal>
           </div>
         </Container>
       </Section>
 
-      <Section surface="green" aria-label={`${t("mission")} · ${t("vision")}`}>
+      <Section surface="green" aria-label={`${t("mission")} · ${t("vision")}`} data-testid="about-mission-vision">
         <Container>
           <div className="grid gap-14 md:grid-cols-2 md:gap-16">
             {[
-              [t("mission"), page.mission],
-              [t("vision"), page.vision],
-            ].map(([title, body], index) => (
-              <Reveal key={title} delay={index * 0.1} className="border-t border-rule pt-6">
+              ["mission", t("mission"), page.mission],
+              ["vision", t("vision"), page.vision],
+            ].map(([key, title, body], index) => (
+              <Reveal key={key} delay={index * 0.1} data-testid={`about-mission-vision-item--${key}`} className="border-t border-rule pt-6">
                 <h2 className="type-h3">{title}</h2>
                 <p className="mt-6 font-serif text-[clamp(1.5rem,1.1rem+1.4vw,2.25rem)] leading-[1.25] text-balance">{body}</p>
               </Reveal>
@@ -69,7 +69,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         </Container>
       </Section>
 
-      <Section aria-labelledby="about-beliefs">
+      <Section aria-labelledby="about-beliefs" data-testid="about-beliefs">
         <Container>
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
             <Reveal className="lg:col-span-4">
@@ -80,7 +80,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
             <Reveal className="lg:col-span-8">
               <ul className="border-b border-rule">
                 {beliefs.map((belief) => (
-                  <li key={belief.id} className="border-t border-rule">
+                  <li key={belief.id} data-testid={`about-beliefs-item--${belief.id}`} className="border-t border-rule">
                     <details className="group">
                       <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 font-serif text-[clamp(1.25rem,1.1rem+0.6vw,1.625rem)] [&::-webkit-details-marker]:hidden">
                         {belief.name}
@@ -96,7 +96,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         </Container>
       </Section>
 
-      <Section surface="white" aria-labelledby="about-aspiration">
+      <Section surface="white" aria-labelledby="about-aspiration" data-testid="about-aspiration">
         <Container>
           <Reveal>
             <h2 id="about-aspiration" className="type-h3">
@@ -104,14 +104,14 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
             </h2>
             <p className="mt-6 max-w-5xl font-serif text-[clamp(1.75rem,1.2rem+2vw,3rem)] leading-[1.18] text-balance">{page.aspiration}</p>
           </Reveal>
-          <Reveal className="mt-16 grid gap-4 border-t border-rule pt-8 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-10">
+          <Reveal data-testid="about-governance" className="mt-16 grid gap-4 border-t border-rule pt-8 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-10">
             <h2 className="type-h3">{t("governance")}</h2>
             <p className="type-body measure text-muted">{page.governance}</p>
           </Reveal>
         </Container>
       </Section>
 
-      <Section spacing="compact" aria-labelledby="about-explore">
+      <Section spacing="compact" aria-labelledby="about-explore" data-testid="about-explore">
         <Container>
           <Reveal>
             <h2 id="about-explore" className="type-h2">
@@ -121,7 +121,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
           <ul className="mt-10 border-b border-rule">
             {explore.map((item) => (
               <li key={item.href} className="border-t border-rule">
-                <Link href={item.href} className="group flex items-center justify-between gap-6 py-7">
+                <Link href={item.href} data-testid={`about-explore-link--${item.id}`} className="group flex items-center justify-between gap-6 py-7">
                   <span className="grid gap-1">
                     <span className="pt-[0.2em] font-display leading-[1.2] uppercase" style={{ fontSize: exploreSize }}>
                       {item.label}

@@ -41,6 +41,7 @@ export function churchJsonLd(locale: Locale, description: string) {
         repeatFrequency: "P1W",
         byDay: "https://schema.org/Sunday",
         startTime: site.sunday.start,
+        endTime: site.sunday.end,
         scheduleTimezone: "Pacific/Auckland",
       },
     },

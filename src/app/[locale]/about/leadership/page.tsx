@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/about/le
 
 /**
  * Senior Leaders under the presbytery model: how decisions are made, the senior team (photo
- * placeholders until supplied; bios only once approved), elders and pastors in training.
+ * placeholders until supplied; bios only once approved) and ministers in training.
  */
 export default async function LeadershipPage({ params }: PageProps<"/[locale]/about/leadership">) {
   const locale = (await params).locale as Locale;
@@ -33,7 +33,7 @@ export default async function LeadershipPage({ params }: PageProps<"/[locale]/ab
     <>
       <PageHeader title={page.title} intro={about.governance} parent={{ href: "/about", label: tAbout("parent") }} />
 
-      <Section surface="white" aria-labelledby="leaders-senior">
+      <Section surface="white" aria-labelledby="leaders-senior" data-testid="leadership-senior">
         <Container>
           <Reveal>
             <h2 id="leaders-senior" className="type-h2">
@@ -42,7 +42,7 @@ export default async function LeadershipPage({ params }: PageProps<"/[locale]/ab
           </Reveal>
           <ul className="mt-12 grid gap-14 md:grid-cols-2 md:gap-10">
             {leaders.senior.map((leader, index) => (
-              <li key={leader.id}>
+              <li key={leader.id} data-testid={`leadership-senior-item--${leader.id}`}>
                 <Reveal delay={index * 0.1} className="grid gap-6">
                   {leader.photo ? (
                     <Photo src={leader.photo} alt={leader.name} sizes="(min-width: 768px) 44vw, 100vw" />
@@ -61,23 +61,18 @@ export default async function LeadershipPage({ params }: PageProps<"/[locale]/ab
         </Container>
       </Section>
 
-      <Section spacing="compact" aria-label={`${t("elders")} · ${t("pastorsInTraining")}`}>
+      <Section spacing="compact" aria-labelledby="leaders-in-training" data-testid="leadership-teams">
         <Container>
-          <div className="grid gap-12 md:grid-cols-2 md:gap-10">
-            {[
-              { title: t("elders"), names: leaders.elders },
-              { title: t("pastorsInTraining"), names: leaders.pastorsInTraining },
-            ].map(({ title, names }, index) => (
-              <Reveal key={title} delay={index * 0.1} className="border-t border-rule pt-6">
-                <h2 className="type-h3">{title}</h2>
-                <ul className="mt-5 grid gap-2 font-serif text-[clamp(1.375rem,1.2rem+0.8vw,1.875rem)] leading-snug">
-                  {names.map((name) => (
-                    <li key={name}>{name}</li>
-                  ))}
-                </ul>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal data-testid="leadership-teams-item--ministers-in-training" className="border-t border-rule pt-6 md:max-w-[50%]">
+            <h2 id="leaders-in-training" className="type-h3">
+              {t("ministersInTraining")}
+            </h2>
+            <ul className="mt-5 grid gap-2 font-serif text-[clamp(1.375rem,1.2rem+0.8vw,1.875rem)] leading-snug">
+              {leaders.ministersInTraining.map((name) => (
+                <li key={name}>{name}</li>
+              ))}
+            </ul>
+          </Reveal>
         </Container>
       </Section>
     </>

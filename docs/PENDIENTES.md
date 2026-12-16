@@ -2,6 +2,8 @@
 
 Fuente: prototipo del cliente (`/en/review/`) + decisiones de estructura del 2026-11-20.
 
+Todo lo que hoy depende del cliente está consolidado, como preguntas listas para enviar, en [CONSULTAS-CLIENTE.md](./CONSULTAS-CLIENTE.md).
+
 ## Decisiones de estructura tomadas
 
 - [x] Nueva arquitectura: Home · Visit Us · About · Ministries · Community · Global · Events · Resources (+ Give / Contact / EN-ES en header)
@@ -35,7 +37,7 @@ Estructura lista con placeholders (hito 11). Para activar una página: cargar su
 ## Decisiones pendientes del cliente
 
 - [ ] Idiomas de cada reunión
-- [ ] Enlace de Zoom (Prayer Experience)
+- [x] Enlace de Zoom (Prayer Experience): no se publica; el sitio dice "contact us for the Zoom link" (revisión del 11-12-2026)
 - [x] Email público de contacto: contact@altar.org.nz (confirmado 2026-11-22)
 - [ ] Revisar perfil institucional 2026 y su traducción al inglés
 - [ ] Aprobar identidad visual (logo, paleta, tipografías)
@@ -64,8 +66,8 @@ Estructura lista con placeholders (hito 11). Para activar una página: cargar su
 | Visit Us | Idiomas de reunión y enlace de Zoom |
 | About Us / Our DNA | Perfil institucional 2026 |
 | Our History | Hitos adicionales y fotos |
-| Leadership | Biografías, fotos y relación institucional (Senior Leaders, Elders, Pastors in training) |
-| Ministries (10) | Descripción y contacto de cada equipo: Kids, Youth (+ horarios), Women, Men, Worship, Prophetic, Media, Hospitality, Maintenance, Special Events |
+| Leadership | Biografías y fotos (Senior Leaders; Ministers in training desde la revisión del 11-12-2026) |
+| Ministries (9) | Descripciones recibidas el 11-12-2026; faltan fotos de cada ministerio (Kids: permiso de cuidadores) |
 | Community | Acceso a la despensa (Pantry) y detalles de Christmas Dinner |
 | Global — Altar Global / Missions | Detalles del equipo y contacto |
 | Global — Global Community | Formato del newsletter y primeras noticias |
@@ -77,26 +79,49 @@ Estructura lista con placeholders (hito 11). Para activar una página: cargar su
 | Contact | Email público y destino del formulario |
 | Institutional Profile (PDF) | Perfil institucional 2026 en EN y ES |
 
+## Primera revisión del cliente (11-12-2026)
+
+Aplicada en EN y ES. Los textos en español de los ministerios, el home y Global son traducción de Nodo: **revisar con el cliente**.
+
+- [x] Fotos de St Stephen's en mayor resolución: el documento de correcciones las traía a ~2047 px (mismo encuadre). Hero y fondo de Serve Together actualizados (Every Stage of Life ya no lleva foto, 17-12-2026) (`design-source/st-stephens/hd/`). Siguen sin ser los originales de cámara; pedirlos si se ven suaves en pantallas 4K
+- [x] Todo por Amor: afiche recibido (`design-source/events/all-for-love.jpg` → `public/images/events/todo-por-amor.avif`); fecha, hora y lugar tomados del afiche
+- [ ] Todo por Amor: confirmar hora de término y si la Cena de Navidad (misma fecha, 16 h hasta tarde) es parte del mismo evento
+- [x] PDFs de los 21 días de ayuno 2025 y 2026 en Resources → PDFs (`public/resources/`, comprimidos). Ambos están en español (la portada de 2026 es bilingüe)
+- [ ] URL del canal oficial de YouTube: activa la categoría Sermons (`status: "pending"` en `src/content/data/resources.ts`)
+- [x] Políticas recibidas (AM-WEB-01…08, 16-12-2026): cada una tiene su página en `/resources/policies/<slug>` con el texto del cliente en EN y ES (`src/content/policies/`). Son borradores v0.1: `pending` hasta que los trustees las aprueben (en producción la lista dice "Documento muy pronto"). El Annual Report es solo un aviso ("disponible a mediados de 2027")
+- [ ] Políticas: completar antes de publicar. Reporting a Concern trae `[confidential reporting contact]` y `[alternate contact]`; Privacy pide correo de privacidad y dirección postal; Child Safety pide publicar el contacto del Safeguarding Lead y su suplente
+- [ ] Políticas: confirmar las correcciones de Nodo a palabras dañadas en los .docx. Child Safety EN: "exualized agency" → "authorised agency", "exualized pick-up" → "authorised pick-up", "exualize transport" → "organised transport", "exualized conduct" → "sexualised conduct". Financial Charter EN: "onerize" → "authorised/authorise" (5 veces), "Inland Revenue one approval" → "donee approval", "tax and one obligations" → "tax and donee obligations"
+- [ ] Políticas: fechas de vigencia. Los .docx dicen 12-12-2026, pero Gobierno corporativo ES dice "fecha a fijar al aprobarse"; Reporting a Concern y Wills and Bequests no traen fecha. Fijarlas al aprobar
+- [ ] Cookie Policy: promete un aviso de consentimiento y un enlace "Cookie Settings" para cookies opcionales. Hoy el sitio no tiene cookies opcionales ni contenido embebido (solo Vercel Analytics y Speed Insights, sin cookies; preferencia de idioma; sessionStorage del preloader). Decidir con el cliente: ajustar el texto o implementar el aviso (sus notas internas piden aviso bilingüe con Aceptar, Rechazar y Preferencias)
+- [ ] Fotos de Altar Kids con niños identificables (`design-source/client-2026-12/Kids/`): no publicar sin permiso específico de los cuidadores (Child Safety Policy §5). Hoy Altar Kids muestra solo la tarjeta "Thank you for telling me about God"
+- [ ] Afiche "Outdoor Experience" (Wenderholm Regional Park, domingo 18/01, 8 am): confirmar el año (¿2026?) para sumarlo como evento pasado
+- [ ] Afiche de Prayer Experience (miércoles 20 h, Zoom): uso opcional; muestra caras de adultos en la captura de Zoom, confirmar permiso
+- [ ] Confirmar la escritura de los nombres de los misioneros (Anatole Sobogo, René y Gladis Crivello, David y Denise Firman): sus fichas están `pending` en Missions & Outreach (se ven en el sitio de prueba, no en producción)
+- [ ] Foto de Anatole Sobogo: hoy es un recorte del afiche de cumpleaños; pedir una foto propia
+- [ ] Confirmar que la foto del púlpito corresponde a David y Denise Firman
+- [ ] Confirmar enlaces de Instagram de LAPET Pacific, St Stephen's (hoy enlaza a ststephensponsonby.org.nz) y David Firman
+- [ ] Prophetic Ministry no aparece en la nueva lista y se quitó: confirmar
+
 ## Material provisional (reemplazar cuando llegue)
 
 - [ ] Fotos originales sin marca de agua, alta resolución, algunas horizontales (hoy: 13 fotos de Instagram 1080×1350 con logo incrustado)
 - [ ] Fotos y biografías de líderes (hoy: placeholder)
 - [ ] Logo en SVG con la "A" con onda (hoy: PNG 6–9 en header/footer; "ALTAR" grande con TAN Mon Cheri)
 - [x] Email de contacto definitivo: contact@altar.org.nz
-- [x] Imágenes del hero (IA): `cross.png` (16:9; la 9:16 se recorta centrada), `auckland-desktop.png` (16:9, Sky Tower a la izquierda + Harbour Bridge a la derecha), `auckland-mobile.png` (9:16)
-- [ ] Opcional: escalar ×1.5 el recorte 9:16 de la cruz (hoy 864×1536)
+- [x] Imágenes del hero: la cruz de IA se reemplazó por fotos de St Stephen's (revisión del 11-12-2026): muro de lancetas en escritorio, rosetón en teléfonos; Auckland (IA) sigue de fondo
+  - Para volver a la cruz de IA: las fotos siguen en `public/images/hero/cross-{desktop,mobile}.jpg`. En `HomeHero.tsx`, `cross` vuelve a esas rutas (escritorio 2752×1536, móvil 864×1536). En `src/lib/motion/crossAlign.ts`, `CROSS_IN_IMAGE` vuelve a `landscape: { width: 2752, height: 1536, x: 0.4996, y: 0.5104, barWidth: 0.089 }` y `portrait: { width: 864, height: 1536, x: 0.4988, y: 0.5104, barWidth: 0.2836 }`, y se restauran las expectativas de `crossAlign.test.ts` (ver el commit anterior a 0a6c50e)
 - [ ] Opcional: reemplazar Auckland por foto real equivalente (North Shore → CBD + Harbour Bridge, hora azul)
 - [ ] Plataforma y URL de la transmisión online (hoy: "Watch online" apunta a Instagram; cambiar `streamUrl` en `src/lib/site.ts`)
 - [x] Dirección y horario de la Sunday Experience: St Stephen's Presbyterian Church, 65 Jervois Road, Ponsonby · domingos, café 12 h, Experience 13 h (tomado del prototipo, `src/lib/site.ts`)
-- [ ] Confirmar si se publica la dirección del Friday Home Experience (83A Seaview Road, Remuera): parece un domicilio particular
-- [ ] Partners in Faith: LAPET y la Iglesia Presbiteriana de Aotearoa NZ aparecen "para revisión" en el prototipo; confirmar antes de publicarlos
-- [ ] Christmas Dinner: detalles pendientes ("Pending confirmation" en el prototipo)
-- [ ] Altar Kids, Prophetic, Women, Men, Media, Maintenance, Hospitality: descripción del equipo pendiente
+- [x] Friday Home Experience: se publica solo la zona (Remuera–Parnell), la dirección se da al consultar (revisión del cliente, 11-12-2026)
+- [x] Partners in Faith confirmados en la revisión del 11-12-2026: Nexus, PCANZ (St Stephen's), LAPET Pacific e Iglesia Bautista Agua Viva
+- [x] Christmas Dinner: sábado 19 de diciembre de 2026, desde las 16 h (revisión del 11-12-2026)
+- [x] Ministerios reordenados y descritos por el cliente (11-12-2026); se quitaron Maintenance y Prophetic (no está en la nueva lista)
 
 - [ ] Revisión del cliente de textos redactados por Nodo (no venían en el prototipo): intro de Comunidad, intro de Global, aspiración en ES (armada desde los puntos del perfil). Están en `src/content/data/pages.ts`.
 - [ ] Biografías de Juan Pablo y Natalie: marcadas `pending` (el prototipo pide aprobar la redacción); se ven en desarrollo, no en producción.
-- [ ] Archivos de Resources (predicaciones, audios, audiolibros, PDFs) y documentos de Policies (EN/ES), para subir a Vercel Blob
-- [ ] Política de privacidad y de cookies: necesarias antes de lanzar los formularios (contacto y boletín)
+- [x] Archivos de Resources (PDFs del ayuno) y textos de Policies recibidos; predicaciones solo como enlace a YouTube, audio y audiolibros no van por ahora
+- [ ] Política de privacidad y de cookies: recibidas como borrador; los formularios (contacto y boletín) pueden enlazarlas cuando estén aprobadas
 - [ ] Descripción larga, lugar e imagen de cada evento (hoy solo título, fecha y resumen)
 - [ ] Perfil institucional en PDF (EN y ES) para la descarga desde About (pendiente: hoy solo existe el .md en ES)
 - [ ] Preguntas frecuentes para Visit us (no venían en el material; no se inventaron)
