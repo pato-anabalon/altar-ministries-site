@@ -60,8 +60,7 @@ Tomados de los vitrales de la iglesia (visita del 29-11-2026). **Uso exclusivo:*
 | Rol | Fuente | Uso |
 |---|---|---|
 | Display | **TAN Mon Cheri** (`src/app/fonts/tan-mon-cheri-regular.woff2`) | Wordmark "ALTAR" en grande, H1, horarios gigantes. **Siempre en mayúsculas**: su "t" minúscula es una "i" con destello y sin travesaño ("Christ" se lee "Chrisi"); no hay glifo alternativo |
-| Secundaria | **TAN Tangkiwood** (`src/app/fonts/tan-tangkiwood-regular.woff2`) | Acentos cortos: H3, números. Es muy gruesa: usar con moderación. Sin eyebrows (etiquetas sobre títulos) |
-| Terciaria | **Playfair Display** (Google Fonts) | H2, citas, entradillas |
+| Secundaria | **Playfair Display** (Google Fonts) | H2, H3, citas, entradillas. Sin eyebrows (etiquetas sobre títulos). TAN Tangkiwood se descartó en diciembre de 2026: se veía demasiado rara en los H3 |
 | Cuerpo/UI | **Inter** (Google Fonts, variable; usar peso 300 light para párrafos) | Párrafos, navegación, formularios |
 
 Todas cargadas con `next/font/local` / `next/font/google` (self-hosted, `display: swap`, preload solo de la display). Ambas fuentes TAN cubren tildes, ñ y ¿¡.

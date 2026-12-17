@@ -14,7 +14,6 @@
   --color-stone: #4b4943;
 
   --font-display: var(--font-mon-cheri), "Playfair Display", serif;
-  --font-accent: var(--font-tangkiwood), "Playfair Display", serif;
   --font-serif: var(--font-playfair), Georgia, serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
@@ -81,7 +80,7 @@
 
 /*
  * Type scale. Display (Mon Cheri) carries majesty through size, never bold. Playfair speaks for
- * H2 and leads; Tangkiwood is reserved for short accents; Inter light for reading.
+ * H2, H3 and leads; Inter light for reading.
  * Mon Cheri is set in capitals: its lowercase "t" is an "i" with a sparkle and no crossbar
  * (no alternate glyph), so "Christ" reads "Chrisi". Capitals match the ALTAR logo.
  * Its capitals are a full 1em tall and rise ~0.19em above a tight line box, so display styles
@@ -129,7 +128,7 @@
 }
 
 @utility type-h3 {
-  font-family: var(--font-accent);
+  font-family: var(--font-serif);
   font-weight: 400;
   font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
   line-height: 1.2;

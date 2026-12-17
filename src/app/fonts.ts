@@ -8,15 +8,7 @@ export const monCheri = localFont({
   display: "swap",
 });
 
-/** Secondary: short accents only (H3, numbers). Very heavy, use sparingly. */
-export const tangkiwood = localFont({
-  src: "./fonts/tan-tangkiwood-regular.woff2",
-  variable: "--font-tangkiwood",
-  display: "swap",
-  preload: false,
-});
-
-/** Tertiary: H2, quotes, lead paragraphs. */
+/** Secondary: H2, H3, quotes, lead paragraphs. */
 export const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-playfair",
@@ -31,4 +23,4 @@ export const inter = Inter({
   display: "swap",
 });
 
-export const fontVariables = [monCheri, tangkiwood, playfair, inter].map((f) => f.variable).join(" ");
+export const fontVariables = [monCheri, playfair, inter].map((f) => f.variable).join(" ");

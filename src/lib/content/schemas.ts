@@ -73,6 +73,8 @@ export const ministrySchema = z
     summary: localizedText.nullable(),
     /** A 16:9 picture for the ministry's modal and page; without one it shows a placeholder. */
     photo: imageSchema.optional(),
+    /** More pictures at 4:5, shown as a strip below the main photo. */
+    gallery: z.array(imageSchema).default([]),
     /** Further blocks (e.g. the missionaries under Missions & Outreach), each optionally with a photo and links. */
     sections: z
       .array(

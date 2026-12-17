@@ -111,15 +111,38 @@ export const ministries = [
       en: "We have a lovely group of children who are eager to learn the Word of God. We are currently looking for more teachers and working towards establishing a dedicated children’s church. If you have a heart for children and a desire to serve in this ministry, we would love to welcome you to our team.",
       es: "Tenemos un hermoso grupo de niños con muchas ganas de aprender la Palabra de Dios. Estamos buscando más maestros y trabajando para formar una iglesia infantil propia. Si tienes un corazón por los niños y deseas servir en este ministerio, nos encantará recibirte en el equipo.",
     },
-    // A card from one of the children (client material, Dec 2026). Photos showing the children wait for
-    // their caregivers' permission (Child Safety Policy, section 5).
+    // Client material, Dec 2026. Altar confirmed on 17 Dec 2026 that it holds the caregivers' permission
+    // to publish these photos of the children (Child Safety Policy, section 5).
     photo: {
-      src: "/images/ministries/kids-thank-you-card.avif",
+      src: "/images/ministries/kids-christmas-tree.avif",
       alt: {
-        en: "A child’s hand-drawn card: “Thank you for telling me about God”, with flowers and a star sticker saying “You are a star”",
-        es: "Una tarjeta dibujada por un niño: “Thank you for telling me about God” (Gracias por hablarme de Dios), con flores y una estrella que dice “You are a star”",
+        en: "Seven smiling children sitting on the floor in front of a Christmas tree",
+        es: "Siete niños sonrientes sentados en el suelo frente a un árbol de Navidad",
       },
     },
+    gallery: [
+      {
+        src: "/images/ministries/kids-st-stephens.avif",
+        alt: {
+          en: "Two girls in party dresses standing outside St Stephen’s",
+          es: "Dos niñas con vestidos de fiesta frente a St Stephen’s",
+        },
+      },
+      {
+        src: "/images/ministries/kids-sanctuary.avif",
+        alt: {
+          en: "Children gathered with a leader at the front of the church",
+          es: "Niños reunidos con una líder al frente de la iglesia",
+        },
+      },
+      {
+        src: "/images/ministries/kids-thank-you-card-4x5.avif",
+        alt: {
+          en: "A child’s hand-drawn card: “Thank you for telling me about God”, with flowers and a star sticker saying “You are a star”",
+          es: "Una tarjeta dibujada por un niño: “Thank you for telling me about God” (Gracias por hablarme de Dios), con flores y una estrella que dice “You are a star”",
+        },
+      },
+    ],
   },
   {
     id: "youth",

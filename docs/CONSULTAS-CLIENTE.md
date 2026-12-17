@@ -23,7 +23,7 @@ Lo marcado como *pending* se ve en el sitio de prueba y no en producción.
 
 ## 2. Fotos y permisos
 
-- [ ] **Fotos de Altar Kids con niños.** La Child Safety Policy (§5) exige el permiso específico de los cuidadores antes de publicar imágenes identificables de niños. Preguntar si lo tienen para las 5 fotos de la carpeta Kids. Hoy Altar Kids solo muestra la tarjeta "Thank you for telling me about God".
+- [x] **Fotos de Altar Kids con niños.** Confirmado el 17-12-2026: Altar tiene el permiso de los cuidadores (Child Safety Policy §5) para publicar las fotos de la carpeta Kids.
 - [ ] **Afiche de Prayer Experience** (miércoles 20 h, Zoom). ¿Se puede usar? Muestra caras de adultos en la captura de Zoom.
 - [ ] **Fotos originales.** Pedir los archivos originales, en alta resolución y sin el logo incrustado, de las fotos de la congregación y de la fachada de St Stephen's (la fachada ahora se ve en Visit us). Hoy son 13 recortes de Instagram de 1080×1350 con marca de agua. Pedir también algunas horizontales.
 - [ ] **Fotos de St Stephen's (hero y fondo de Serve Together en Ministries).** Las del documento llegaron a ~2000 px y se ven bien. Si tienen los originales de cámara, mejor para pantallas grandes.
