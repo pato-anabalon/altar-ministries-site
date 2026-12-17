@@ -40,6 +40,8 @@ export function MobileMenu({ id, open, onClose }: { id: string; open: boolean; o
       aria-label={t("mainNav")}
       data-testid="mobile-menu"
       data-surface="green"
+      // Lets the menu scroll while Lenis is stopped (see lockScroll).
+      data-lenis-prevent
       onCancel={(event) => {
         event.preventDefault();
         onClose();

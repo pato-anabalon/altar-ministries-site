@@ -32,7 +32,7 @@ A relational church that calls itself "contracultura": the opposite of a megachu
 ## Brand Commitments
 - Name: Altar Ministries. Logo wordmark "ALTAR / MINISTRIES" with a modified "A" (wave). PNG variants in `public/images/logo/` (6–9 transparent).
 - Concept board words (binding): Majestic, Intimate, Peaceful, Minimalist, Dynamic & Alive, Contracultura. "Majesty is one of our guiding concepts." "Balance of white, black and green."
-- Brand fonts: TAN Mon Cheri (logo/main), TAN Tangkiwood (secondary), Playfair Display (third). Palette: #000000, #4B4943, #FFFFFF, #EFEBD2, #1B3D2D.
+- Brand fonts: TAN Mon Cheri (logo/main), TAN Tangkiwood (secondary; dropped from the site in Dec 2026, H3 use Playfair), Playfair Display (third). Palette: #000000, #4B4943, #FFFFFF, #EFEBD2, #1B3D2D.
 - Nodo signature: preloader, preloader→hero transition, high-impact hero, footer credit "Built with 💚 by Nodo.co.nz".
 
 ## Evidence on Hand

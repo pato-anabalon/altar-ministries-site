@@ -10,8 +10,9 @@ export type MinistryLabels = { pending: string; askCta: string; photo: string };
 
 /**
  * A ministry's content, shared by the modal (grid) and the full page (direct link) so both always
- * show the same thing. Without a supplied description it says so instead of inventing one. Sections
- * (e.g. the missionaries under Missions & Outreach) may carry a photo and links.
+ * show the same thing. Without a supplied description it says so instead of inventing one. An optional
+ * gallery of 4:5 pictures follows the main photo. Sections (e.g. the missionaries under Missions &
+ * Outreach) may carry a photo and links.
  */
 export function MinistryDetail({ ministry, labels }: { ministry: Ministry; labels: MinistryLabels }) {
   return (
@@ -22,6 +23,15 @@ export function MinistryDetail({ ministry, labels }: { ministry: Ministry; label
         </div>
       ) : (
         <Placeholder label={labels.photo} ratio="16/9" data-testid="ministry-detail-photo" />
+      )}
+      {ministry.gallery.length > 0 && (
+        <ul data-testid="ministry-detail-gallery" className="-mt-4 grid grid-cols-3 gap-3 sm:gap-4">
+          {ministry.gallery.map((image) => (
+            <li key={image.src}>
+              <Photo src={image.src} alt={image.alt} sizes="(min-width: 768px) 13rem, 30vw" data-testid="ministry-detail-gallery-item" />
+            </li>
+          ))}
+        </ul>
       )}
       <p data-testid="ministry-detail-summary" className="type-lead measure text-muted">
         {ministry.summary ?? labels.pending}

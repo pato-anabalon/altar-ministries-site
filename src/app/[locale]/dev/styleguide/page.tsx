@@ -77,7 +77,7 @@ function Typography() {
     { name: "type-display", spec: "TAN Mon Cheri, capitals · 36–96px", node: <p className="type-display">Experience Christ</p> },
     { name: "type-h1", spec: "TAN Mon Cheri, capitals · 36–68px", node: <p className="type-h1">A church in Ponsonby, Auckland</p> },
     { name: "type-h2", spec: "Playfair Display · 30–48px", node: <p className="type-h2">We don&apos;t talk about Sunday services. We talk about Experiences.</p> },
-    { name: "type-h3", spec: "TAN Tangkiwood · 20–24px", node: <p className="type-h3">Friday Home Experience</p> },
+    { name: "type-h3", spec: "Playfair Display · 20–24px", node: <p className="type-h3">Friday Home Experience</p> },
     {
       name: "type-lead",
       spec: "Playfair Display · 19–23px",

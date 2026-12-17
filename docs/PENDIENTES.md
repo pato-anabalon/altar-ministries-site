@@ -67,7 +67,7 @@ Estructura lista con placeholders (hito 11). Para activar una página: cargar su
 | About Us / Our DNA | Perfil institucional 2026 |
 | Our History | Hitos adicionales y fotos |
 | Leadership | Biografías y fotos (Senior Leaders; Ministers in training desde la revisión del 11-12-2026) |
-| Ministries (9) | Descripciones recibidas el 11-12-2026; faltan fotos de cada ministerio (Kids: permiso de cuidadores) |
+| Ministries (9) | Descripciones recibidas el 11-12-2026; faltan fotos de cada ministerio (Kids ya tiene) |
 | Community | Acceso a la despensa (Pantry) y detalles de Christmas Dinner |
 | Global — Altar Global / Missions | Detalles del equipo y contacto |
 | Global — Global Community | Formato del newsletter y primeras noticias |
@@ -93,7 +93,7 @@ Aplicada en EN y ES. Los textos en español de los ministerios, el home y Global
 - [ ] Políticas: confirmar las correcciones de Nodo a palabras dañadas en los .docx. Child Safety EN: "exualized agency" → "authorised agency", "exualized pick-up" → "authorised pick-up", "exualize transport" → "organised transport", "exualized conduct" → "sexualised conduct". Financial Charter EN: "onerize" → "authorised/authorise" (5 veces), "Inland Revenue one approval" → "donee approval", "tax and one obligations" → "tax and donee obligations"
 - [ ] Políticas: fechas de vigencia. Los .docx dicen 12-12-2026, pero Gobierno corporativo ES dice "fecha a fijar al aprobarse"; Reporting a Concern y Wills and Bequests no traen fecha. Fijarlas al aprobar
 - [ ] Cookie Policy: promete un aviso de consentimiento y un enlace "Cookie Settings" para cookies opcionales. Hoy el sitio no tiene cookies opcionales ni contenido embebido (solo Vercel Analytics y Speed Insights, sin cookies; preferencia de idioma; sessionStorage del preloader). Decidir con el cliente: ajustar el texto o implementar el aviso (sus notas internas piden aviso bilingüe con Aceptar, Rechazar y Preferencias)
-- [ ] Fotos de Altar Kids con niños identificables (`design-source/client-2026-12/Kids/`): no publicar sin permiso específico de los cuidadores (Child Safety Policy §5). Hoy Altar Kids muestra solo la tarjeta "Thank you for telling me about God"
+- [x] Fotos de Altar Kids con niños identificables (`design-source/client-2026-12/Kids/`): permiso de los cuidadores confirmado el 17-12-2026 (Child Safety Policy §5). Publicadas en el modal de Altar Kids: foto principal (árbol de Navidad) y galería (St Stephen's, santuario, tarjeta)
 - [ ] Afiche "Outdoor Experience" (Wenderholm Regional Park, domingo 18/01, 8 am): confirmar el año (¿2026?) para sumarlo como evento pasado
 - [ ] Afiche de Prayer Experience (miércoles 20 h, Zoom): uso opcional; muestra caras de adultos en la captura de Zoom, confirmar permiso
 - [ ] Confirmar la escritura de los nombres de los misioneros (Anatole Sobogo, René y Gladis Crivello, David y Denise Firman): sus fichas están `pending` en Missions & Outreach (se ven en el sitio de prueba, no en producción)
@@ -136,7 +136,7 @@ Todo el contenido del prototipo (EN + ES) quedó en `design-source/prototype/con
 - Dominio: https://altar.org.nz
 - Repo: https://github.com/pato-anabalon/altar-ministries-site
 - Instagram: https://www.instagram.com/altar.ministries/
-- Fuentes: TAN Mon Cheri + TAN Tangkiwood (`public/fonts`, uso web libre) + Playfair Display + Inter (cuerpo/UI)
+- Fuentes: TAN Mon Cheri (`src/app/fonts`, uso web libre) + Playfair Display + Inter (cuerpo/UI). TAN Tangkiwood se descartó (dic. 2026)
 
 ## Siguiente etapa
 

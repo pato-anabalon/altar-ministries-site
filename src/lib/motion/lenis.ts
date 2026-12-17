@@ -10,7 +10,10 @@ export function setLenis(lenis: Lenis | null) {
   instance = lenis;
 }
 
-/** Pauses smooth scroll while an overlay is open; returns the function that resumes it. */
+/**
+ * Pauses smooth scroll while an overlay is open; returns the function that resumes it.
+ * A stopped Lenis cancels all wheel/touch input, so the overlay must carry `data-lenis-prevent` to scroll.
+ */
 export function lockScroll(): () => void {
   instance?.stop();
   return () => instance?.start();

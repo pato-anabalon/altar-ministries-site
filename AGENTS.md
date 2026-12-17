@@ -20,7 +20,7 @@ Every organism, page section and meaningful control carries a `data-testid` (keb
 ## Brand
 Palette tokens: `green` #1B3D2D, `cream` #EFEBD2 (page background), `white`, `ink` #000, `stone` #4B4943. No accent colour.
 Stained-glass light: `--glass-blue` #3F6FE0, `--glass-amber` #E8B54A, `--glass-rose` #C46AA8, `--glass-mint` #74C69D, sampled from the church's windows. Reserved for the `page-header` background (`PageHeader` renders one of three proposals: `GlassLight`, coloured light on the wall; `RoseWindow`, the church's rose window; or `RoseWindow withLight`, the window casting its light across the band (active); switch with `GLASS` in `PageHeader.tsx`), never text, UI, borders, surfaces or any other section. They live in `.altar-glass` in `globals.css`, not in `@theme` (no utilities); `src/lib/glass.test.ts` fails if they appear outside those two components. Keep the strongest light away from the title so text contrast stays AA.
-Fonts: `font-display` TAN Mon Cheri (wordmark, H1), `font-accent` TAN Tangkiwood (short accents only), `font-serif` Playfair Display (H2, quotes), `font-sans` Inter (body at weight 300, UI).
+Fonts: `font-display` TAN Mon Cheri (wordmark, H1), `font-serif` Playfair Display (H2, H3, quotes), `font-sans` Inter (body at weight 300, UI).
 Logo: PNG `public/images/logo/6–9-logo.png` (black, white, cream, green; transparent) in header/footer; large "ALTAR" is live text in `font-display`.
 Tone: majestic, intimate, peaceful, minimalist. Not a megachurch look.
 

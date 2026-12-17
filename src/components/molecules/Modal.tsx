@@ -49,6 +49,8 @@ export function Modal({
       aria-labelledby={titleId}
       data-testid={testId}
       data-surface={surface}
+      // A stopped Lenis cancels every wheel/touch move outside this attribute, the dialog's own scroll included.
+      data-lenis-prevent
       onCancel={(event) => {
         event.preventDefault();
         onClose();
