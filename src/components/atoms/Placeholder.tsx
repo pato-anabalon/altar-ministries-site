@@ -25,7 +25,7 @@ export function Placeholder({
       aria-label={label}
       style={{ aspectRatio: ratio }}
       className={cn(
-        "relative flex w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-[2px] border border-dashed border-rule",
+        "relative flex w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-photo border border-dashed border-rule",
         "bg-[color-mix(in_oklab,var(--s-accent)_7%,var(--s-bg))] text-muted",
         className,
       )}

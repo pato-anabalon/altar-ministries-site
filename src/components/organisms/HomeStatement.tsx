@@ -38,10 +38,10 @@ export async function HomeStatement({ locale }: { locale: Locale }) {
             </Reveal>
           </div>
           <div className="grid grid-cols-12 items-start gap-3 sm:gap-4 lg:col-span-6">
-            <Reveal variant="photo" className="col-span-7">
+            <Reveal variant="window" className="col-span-7">
               <Photo data-testid="home-statement-photo-wide" src={wide.src} alt={wide.alt} sizes="(min-width: 1024px) 26vw, 58vw" />
             </Reveal>
-            <Reveal variant="photo" delay={0.15} className="col-span-5 mt-[38%]">
+            <Reveal variant="photo" delay={1.3} className="col-span-5 mt-[38%]">
               <Photo data-testid="home-statement-photo-close" src={close.src} alt={close.alt} sizes="(min-width: 1024px) 18vw, 42vw" />
             </Reveal>
           </div>

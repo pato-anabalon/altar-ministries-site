@@ -242,7 +242,7 @@ Principio: **peaceful**. Movimiento lento y suave que acompaña; nada que rebote
 
 - Lenis global, ScrollTrigger sincronizado.
 - Títulos display: revelado por líneas con SplitText (máscara, `power3.out`, ~0.9s).
-- Fotos: revelado con máscara en forma de **arco** (clip-path) + leve parallax.
+- Fotos (`Reveal`, 18-12-2026): esquinas de 16 px y sombra verde suave (`--radius-photo`, `--shadow-photo`). Entrada **"posarse"** en todas: la foto sube y crece a su lugar y luego se abre su sombra (`--photo-lift`, solo opacidad). Entrada **"ventana"** para una foto destacada por página (hoy la grande de HomeStatement): se ve primero por un **arco ojival** angosto (lanceta, como las ventanas de St Stephen’s) que se abre al marco completo, y luego se eleva.
 - Secciones: fade/translate sutil en stagger.
 - Preloader → hero: secuencia de la sección 1 ("Firma Nodo").
 - Hero: pin + scrub, ventana en cruz que se expande a pantalla completa, letras que se separan, T que baja con la cruz.

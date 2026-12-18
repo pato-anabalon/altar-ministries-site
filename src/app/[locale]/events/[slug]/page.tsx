@@ -95,7 +95,7 @@ export default async function EventPage({ params }: PageProps<"/[locale]/events/
                   height={event.image.height}
                   sizes={portrait ? "(min-width: 448px) 28rem, 100vw" : "(min-width: 1024px) 55vw, 100vw"}
                   data-testid="event-detail-image"
-                  className={`h-auto w-full rounded-[2px] border border-rule ${portrait ? "max-w-md" : ""}`}
+                  className={`h-auto w-full rounded-photo shadow-photo ${portrait ? "max-w-md" : ""}`}
                 />
               ) : (
                 // An upcoming event's poster is expected: say it is on its way instead of leaving a gap.

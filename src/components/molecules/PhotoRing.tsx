@@ -86,7 +86,9 @@ export function PhotoRing({
       if (!visible || pointer) return;
       const target = pausedRef.current || !motion.matches ? 0 : AUTO_SPEED;
       velocity = target + (velocity - target) * Math.pow(SETTLE, deltaMs / (1000 / 60));
-      if (Math.abs(velocity) < 0.01) return;
+      // Below this the drift is invisible: settle exactly, so a paused ring stands still.
+      if (Math.abs(velocity - target) < 0.05) velocity = target;
+      if (velocity === 0) return;
       angle += (velocity * deltaMs) / 1000;
       render();
     };
