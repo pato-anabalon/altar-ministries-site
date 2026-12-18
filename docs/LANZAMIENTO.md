@@ -23,7 +23,7 @@ Diferencias de test respecto a producción (automáticas en previews según `VER
 
 ## 0. Antes de lanzar (bloqueantes)
 
-- [ ] Política de privacidad publicada (los formularios de contacto y boletín la enlazan desde `/resources/policies`)
+- [x] Política de privacidad publicada (aprobada el 12-12-2026; los formularios de contacto y boletín la enlazan desde `/resources/policies`)
 - [x] Correo de destino confirmado: `CONTACT_TO_EMAIL` = contact@altar.org.nz
 - [ ] Revisión del cliente de los textos EN (y de los redactados por Nodo, ver `PENDIENTES.md`)
 - [ ] Sin contenido `pending` que deba verse: en producción se oculta solo, revisar que no falte nada importante

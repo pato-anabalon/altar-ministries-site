@@ -22,6 +22,10 @@ export const site = {
     // Client's first review (11 Dec 2026): the freephone only, with its digits.
     { id: "freephone", label: "0800 ALTAR NZ (0800 258 2769)", href: "tel:+648002582769" },
   ],
+  /** The message shown on the Home (client, 18 Dec 2026); thumbnail saved locally from YouTube. */
+  latestMessage: { youtubeId: "_rLeIIEVhVk", title: "Altar Experience - Fasting closure", thumbnail: "/images/messages/fasting-closure.avif" },
+  /** Donations and offerings by bank deposit (client, 18 Dec 2026). */
+  giving: { accountName: "Nexus Initiative Trust", accountNumber: "06-0878-0929408-00" },
   /** Footer credit link; the surrounding words ("Built with 💚 by") are translated in messages. */
   credit: { label: "Nodo.co.nz", href: "https://nodo.co.nz" },
 } as const;

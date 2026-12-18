@@ -11,6 +11,10 @@ import { getGlobal, getPage, isPageLive } from "@/lib/content";
 import { phase2Nav } from "@/lib/nav";
 import { pageMetadata } from "@/lib/seo";
 
+/** "More from Global" (links to Our churches and Supporters): hidden for launch at the client's
+ * request (18 Dec 2026), to be reworked; set to true to bring it back. */
+const SHOW_MORE = false;
+
 export async function generateMetadata({ params }: PageProps<"/[locale]/global">) {
   const locale = (await params).locale as Locale;
   const page = getPage("global", locale);
@@ -84,7 +88,7 @@ export default async function GlobalPage({ params }: PageProps<"/[locale]/global
         </Section>
       )}
 
-      {more.length > 0 && (
+      {SHOW_MORE && more.length > 0 && (
         <Section surface="white" spacing="compact" aria-labelledby="global-more" data-testid="global-more">
           <Container>
             <Reveal>

@@ -30,6 +30,24 @@ export const photos = [
     },
   },
   {
+    // The client's "Ways to Give" picture (December 2026), beside Kids Presents on the Give page.
+    id: "kids-present-girl",
+    src: "/images/give/ways-to-give.avif",
+    alt: {
+      en: "A girl in a Christmas hat smiles as she opens a wrapped present",
+      es: "Una niña con gorro navideño sonríe mientras abre un regalo envuelto",
+    },
+  },
+  {
+    // Client's December 2026 photos ("altar fotos/IMG_4959"), beside the bank account on the Give page.
+    id: "st-stephens-pews",
+    src: "/images/give/st-stephens-pews.avif",
+    alt: {
+      en: "The wooden pews of St Stephen’s, with a Christmas tree under the arched window at the front",
+      es: "Las bancas de madera de St Stephen’s, con un árbol de Navidad bajo la ventana de arco al frente",
+    },
+  },
+  {
     // Client's December 2026 photos; replaces a photo the client had no permission to publish.
     id: "pantry",
     src: "/images/church/pantry.avif",

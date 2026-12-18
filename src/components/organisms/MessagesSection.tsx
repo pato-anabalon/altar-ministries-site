@@ -1,9 +1,9 @@
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
-import { Placeholder } from "@/components/atoms/Placeholder";
 import { Section } from "@/components/atoms/Section";
 import { Reveal } from "@/components/molecules/Reveal";
+import { YouTubeFacade } from "@/components/molecules/YouTubeFacade";
 import type { Locale } from "@/i18n/routing";
 import { getPage } from "@/lib/content";
 import { site } from "@/lib/site";
@@ -36,7 +36,13 @@ export async function MessagesSection({ locale }: { locale: Locale }) {
             </div>
           </Reveal>
           <Reveal variant="photo" className="lg:col-span-7 lg:col-start-6">
-            <Placeholder label={t("messagesVideo")} ratio="16/9" data-testid="messages-section-video" />
+            <YouTubeFacade
+              id={site.latestMessage.youtubeId}
+              title={site.latestMessage.title}
+              thumbnail={site.latestMessage.thumbnail}
+              playLabel={t("messagesPlay", { title: site.latestMessage.title })}
+              data-testid="messages-section-video"
+            />
           </Reveal>
         </div>
       </Container>

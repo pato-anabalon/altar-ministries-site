@@ -136,11 +136,12 @@ export const ministries = [
     ],
   },
   {
-    // Re-added at the client's request (17 Dec 2026), with their description.
+    // Re-added at the client's request (17 Dec 2026), with their description; renamed Teaching &
+    // Prophetic Ministry on 18 Dec 2026.
     id: "prophetic",
     group: "serve",
-    slug: { en: "prophetic", es: "profetico" },
-    name: { en: "Prophetic Ministry", es: "Ministerio Profético" },
+    slug: { en: "teaching-prophetic", es: "ensenanza-profecia" },
+    name: { en: "Teaching & Prophetic Ministry", es: "Ministerio de Enseñanza y Profecía" },
     summary: {
       en: "Our focus is on learning to use the gifts of the Holy Spirit effectively and appropriately. Our community has many spiritual gifts, and we want to help people develop and exercise them alongside Christlike character and the fruit of the Spirit.",
       es: "Nuestro enfoque es aprender a usar los dones del Espíritu Santo de manera eficaz y apropiada. Nuestra comunidad tiene muchos dones espirituales, y queremos ayudar a las personas a desarrollarlos y ejercerlos junto con un carácter semejante al de Cristo y el fruto del Espíritu.",

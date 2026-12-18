@@ -25,7 +25,10 @@ export const global = {
     },
   },
   // Phase 2: filled in as the client approves each church and supporter.
-  churches: [],
+  churches: [
+    // Client's request (18 Dec 2026).
+    { id: "viento-recio", name: "Viento Recio", location: { en: "Nouméa, New Caledonia", es: "Numea, Nueva Caledonia" } },
+  ],
   supporters: [],
   partners: [
     {
@@ -48,6 +51,11 @@ export const global = {
     {
       id: "lapet-pacific",
       name: "LAPET Pacific",
+      // Client's text (18 Dec 2026); Spanish by Nodo.
+      description: {
+        en: "We pray together from homes, congregations, and nations—united in a global cry.",
+        es: "Oramos juntos desde hogares, congregaciones y naciones, unidos en un clamor global.",
+      },
       url: "https://www.instagram.com/lapetpacific/",
     },
     {
