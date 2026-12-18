@@ -43,17 +43,17 @@ export default async function LeadershipPage({ params }: PageProps<"/[locale]/ab
           <ul className="mt-12 grid gap-14 md:grid-cols-2 md:gap-10">
             {leaders.senior.map((leader, index) => (
               <li key={leader.id} data-testid={`leadership-senior-item--${leader.id}`}>
-                <Reveal delay={index * 0.1} className="grid gap-6">
+                <Reveal variant="photo" delay={index * 0.12}>
                   {leader.photo ? (
                     <Photo src={leader.photo} alt={leader.name} sizes="(min-width: 768px) 44vw, 100vw" />
                   ) : (
                     <Placeholder label={tCommon("photoOf", { name: leader.name })} ratio="4/5" />
                   )}
-                  <div className="grid gap-3">
-                    <h3 className="font-serif text-[clamp(1.5rem,1.2rem+1.2vw,2.25rem)] leading-tight">{leader.name}</h3>
-                    <p className="type-ui">{leader.roles}</p>
-                    {leader.bio && <p className="type-body measure text-muted">{leader.bio}</p>}
-                  </div>
+                </Reveal>
+                <Reveal delay={0.2 + index * 0.12} className="mt-6 grid gap-3">
+                  <h3 className="font-serif text-[clamp(1.5rem,1.2rem+1.2vw,2.25rem)] leading-tight">{leader.name}</h3>
+                  <p className="type-ui">{leader.roles}</p>
+                  {leader.bio && <p className="type-body measure text-muted">{leader.bio}</p>}
                 </Reveal>
               </li>
             ))}
@@ -68,9 +68,13 @@ export default async function LeadershipPage({ params }: PageProps<"/[locale]/ab
               {t("ministersInTraining")}
             </h2>
             <ul className="mt-6 grid grid-cols-2 gap-6 font-serif text-[clamp(1.375rem,1.2rem+0.8vw,1.875rem)] leading-snug">
-              {leaders.ministersInTraining.map((minister) => (
+              {leaders.ministersInTraining.map((minister, index) => (
                 <li key={minister.name} data-testid="leadership-teams-item-minister" className="grid content-start gap-4">
-                  {minister.photo && <Photo src={minister.photo} alt={minister.name} sizes="(min-width: 768px) 22vw, 45vw" />}
+                  {minister.photo && (
+                    <Reveal variant="photo" delay={0.15 + index * 0.12}>
+                      <Photo src={minister.photo} alt={minister.name} sizes="(min-width: 768px) 22vw, 45vw" />
+                    </Reveal>
+                  )}
                   {minister.name}
                 </li>
               ))}

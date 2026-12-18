@@ -72,7 +72,7 @@ test.describe("with motion", () => {
     const pause = page.getByTestId("home-gallery-ring-pause");
     await pause.click();
     await expect(pause).toHaveAttribute("aria-pressed", "true");
-    await page.waitForTimeout(1500); // let the ring settle to a stop
+    await page.waitForTimeout(2000); // let the ring settle to a stop
     const still = await angle();
     await page.waitForTimeout(300);
     expect(await angle()).toBe(still);

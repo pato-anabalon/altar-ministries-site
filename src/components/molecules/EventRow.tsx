@@ -44,7 +44,7 @@ export function EventRow({ event, format, past = false }: { event: Event; format
               height={event.image.height}
               sizes="(min-width: 640px) 10rem, 60vw"
               data-testid="event-row-image"
-              className="h-auto w-full max-w-60 self-start rounded-[2px] border border-rule"
+              className="h-auto w-full max-w-60 self-start rounded-photo shadow-photo"
             />
           )}
           <ArrowRight
