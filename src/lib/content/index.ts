@@ -3,6 +3,7 @@ import { beliefs } from "@/content/data/beliefs";
 import { community } from "@/content/data/community";
 import { events } from "@/content/data/events";
 import { experiences } from "@/content/data/experiences";
+import { gallery } from "@/content/data/gallery";
 import { global } from "@/content/data/global";
 import { history } from "@/content/data/history";
 import { leaders } from "@/content/data/leaders";
@@ -54,6 +55,7 @@ const content = {
   opportunities: parse("opportunities", z.array(opportunitySchema), opportunities),
   pages: parse("pages", pagesSchema, pages),
   photos: parse("photos", z.array(photoSchema), photos),
+  gallery: parse("gallery", z.array(photoSchema), gallery),
   resourceCategories: parse("resources", z.array(resourceCategorySchema), resourceCategories),
   policies: parse("resources", z.array(policySchema), policies),
 };
@@ -76,6 +78,11 @@ export function getPhoto(id: PhotoId, locale: Locale) {
   const photo = content.photos.find((item) => item.id === id);
   if (!photo) throw new Error(`Unknown photo "${id}" (src/content/data/photos.ts)`);
   return resolve(photo, locale);
+}
+
+/** The Home gallery photos, in display order, with alt text in `locale`. */
+export function getGallery(locale: Locale) {
+  return resolve(content.gallery, locale);
 }
 
 export function getExperiences(locale: Locale) {

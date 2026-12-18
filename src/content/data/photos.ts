@@ -30,8 +30,12 @@ export const photos = [
     },
   },
   {
-    id: "conversation",
-    src: "/images/church/3.avif",
-    alt: { en: "Members of the church in conversation", es: "Miembros de la iglesia conversando" },
+    // Client's December 2026 photos; replaces a photo the client had no permission to publish.
+    id: "pantry",
+    src: "/images/church/pantry.avif",
+    alt: {
+      en: "A volunteer at the Church Pantry cupboard, its shelves stocked with bags of donated bread",
+      es: "Una voluntaria junto al mueble de la despensa de la iglesia, con bolsas de pan donado en las repisas",
+    },
   },
 ];

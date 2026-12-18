@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { HomeHero } from "@/components/organisms/HomeHero";
 import { CommunityBand } from "@/components/organisms/CommunityBand";
 import { ExperiencesList } from "@/components/organisms/ExperiencesList";
+import { HomeGallery } from "@/components/organisms/HomeGallery";
 import { HomeStatement } from "@/components/organisms/HomeStatement";
 import { InfoBar } from "@/components/organisms/InfoBar";
 import { MessagesSection } from "@/components/organisms/MessagesSection";
@@ -18,7 +19,7 @@ export const revalidate = 86400;
 
 /**
  * Home: hero → when/where → what an Experience is → the Experiences → our DNA → ministries →
- * community → messages → upcoming events → stay in touch. Surfaces alternate to pace the scroll.
+ * community → gallery → messages → upcoming events → stay in touch. Surfaces alternate to pace the scroll.
  */
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
@@ -45,6 +46,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <ValuesBand locale={locale as Locale} />
       <MinistriesTeaser locale={locale as Locale} />
       <CommunityBand locale={locale as Locale} />
+      <HomeGallery locale={locale as Locale} />
       <MessagesSection locale={locale as Locale} />
       <UpcomingEvents locale={locale as Locale} />
       <NewsletterBand locale={locale as Locale} />

@@ -92,7 +92,7 @@ function Typography() {
       spec: "Inter Light 300 · 17px / 1.7 · 68ch",
       node: (
         <p className="type-body measure">
-          Altar Ministries is a church that began on 1 April 2023 with weekly gatherings at Juan Pablo and Natalie&apos;s
+          Altar Ministries is a church that began on 1 April 2024 with regular gatherings at Juan Pablo and Natalie&apos;s
           home, and was later formalised as the first initiative of the Nexus Initiative Trust. We are a home for migrants,
           local families and new generations, with a strong devotion to Aotearoa New Zealand, the place we now call home.
         </p>

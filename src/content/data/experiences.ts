@@ -1,6 +1,7 @@
 /**
  * The church's gatherings, called Experiences (institutional profile 2026 + client prototype).
- * Order is the order shown on Visit us and the Home grid.
+ * Order is the order shown on Visit us and the Home grid. Languages from the client (17 Dec 2026):
+ * Sunday and Friday are occasionally all in Spanish or English, or in English with Spanish translation.
  */
 export const experiences = [
   {
@@ -15,6 +16,7 @@ export const experiences = [
       en: "St Stephen’s Presbyterian Church, 65 Jervois Road, Ponsonby",
       es: "St Stephen’s Presbyterian Church, 65 Jervois Road, Ponsonby",
     },
+    language: { en: "Usually in Spanish with English translation", es: "Normalmente en español con traducción al inglés" },
     details: {
       en: "Join us at noon for coffee. Our Sunday Experience starts at 1 pm, and afterwards we share a bite together. You’re welcome to bring something to share. We’re a lively church and you’re welcome to join in. From time to time we have a joint Sunday service at 10 am. Give us a call to check the date.",
       es: "Nos encontramos al mediodía para tomar un café. A las 13 h comienza nuestra Experiencia del domingo y al final compartimos algo para comer. Si quieres, puedes traer algo para picar. Somos una iglesia muy activa y puedes participar con libertad. De vez en cuando tenemos un culto conjunto el domingo a las 10 h. Llámanos para confirmar la fecha.",
@@ -30,6 +32,7 @@ export const experiences = [
     schedule: { en: "Every Friday · 7 pm", es: "Todos los viernes · 19 h" },
     // A private home: the area only; the address is given on request.
     location: { en: "Remuera–Parnell area · contact us for the address", es: "Zona de Remuera–Parnell · consúltanos por la dirección" },
+    language: { en: "Usually in Spanish with English translation", es: "Normalmente en español con traducción al inglés" },
     details: {
       en: "If you want to grow, connect and share something to eat, get in touch.",
       es: "Si quieres crecer, conectarte y compartir algo para comer, escríbenos.",
@@ -44,6 +47,7 @@ export const experiences = [
     },
     schedule: { en: "Every Wednesday · 8 pm", es: "Todos los miércoles · 20 h" },
     location: { en: "Online · contact us for the Zoom link", es: "En línea · consúltanos por el enlace de Zoom" },
+    language: { en: "In Spanish", es: "En español" },
     details: {
       en: "We also dedicate one day to fasting every fortnight.",
       es: "También dedicamos un día de ayuno cada dos semanas.",

@@ -67,9 +67,12 @@ export default async function LeadershipPage({ params }: PageProps<"/[locale]/ab
             <h2 id="leaders-in-training" className="type-h3">
               {t("ministersInTraining")}
             </h2>
-            <ul className="mt-5 grid gap-2 font-serif text-[clamp(1.375rem,1.2rem+0.8vw,1.875rem)] leading-snug">
-              {leaders.ministersInTraining.map((name) => (
-                <li key={name}>{name}</li>
+            <ul className="mt-6 grid grid-cols-2 gap-6 font-serif text-[clamp(1.375rem,1.2rem+0.8vw,1.875rem)] leading-snug">
+              {leaders.ministersInTraining.map((minister) => (
+                <li key={minister.name} data-testid="leadership-teams-item-minister" className="grid content-start gap-4">
+                  {minister.photo && <Photo src={minister.photo} alt={minister.name} sizes="(min-width: 768px) 22vw, 45vw" />}
+                  {minister.name}
+                </li>
               ))}
             </ul>
           </Reveal>

@@ -1,6 +1,6 @@
 /**
  * Resources (client's first review, 11 Dec 2026): PDFs now; sermons only as a link to the YouTube
- * channel once its URL is confirmed (pending until then); audio and audiobooks are not published
+ * channel (confirmed 17 Dec 2026); audio and audiobooks are not published
  * for now. More kinds can be added here later. A file is { language, label, url } (a path in
  * public/ for small files, a Vercel Blob URL for heavy ones), paired EN/ES where possible; an empty
  * list says "coming soon".
@@ -32,16 +32,16 @@ export const resourceCategories = [
     name: { en: "Sermons", es: "Predicaciones" },
     description: { en: "Messages from our Sunday Experience.", es: "Mensajes de nuestra Experiencia del domingo." },
     files: [],
-    // Shown once the client confirms the official YouTube channel (docs/PENDIENTES.md).
-    status: "pending",
+    link: { label: { en: "Altar Ministries on YouTube", es: "Altar Ministries en YouTube" }, url: "https://www.youtube.com/@AltarMinistriesorg" },
   },
 ];
 
 /**
  * Governance framework (client documents AM-WEB-01…08, received 16 Dec 2026). A policy with a
  * `slug` has its own page, its text in src/content/policies/<id>.<locale>.mdx; the annual report is
- * a notice only. All are drafts (v0.1) awaiting trustee approval, so they stay pending: readable on
- * the test site, listed as "coming soon" in production. Both languages are the client's text.
+ * a notice only. The trustees approved them all on 12 Dec 2026 (client's answers, 17 Dec 2026);
+ * Wills and Bequests is published without a date, as the client asked. Both languages are the
+ * client's text, without the trustees' signature sections.
  */
 export const policies = [
   {
@@ -59,7 +59,6 @@ export const policies = [
     name: { en: "Corporate Governance", es: "Gobierno corporativo" },
     document: { code: "AM-WEB-03", version: "0.1", effective: "2026-12-12" },
     files: [],
-    status: "pending",
   },
   {
     id: "child-safety",
@@ -67,7 +66,6 @@ export const policies = [
     name: { en: "Child Safety Policy", es: "Política de protección infantil" },
     document: { code: "AM-WEB-05", version: "0.1", effective: "2026-12-12" },
     files: [],
-    status: "pending",
   },
   {
     id: "cookie-policy",
@@ -75,7 +73,6 @@ export const policies = [
     name: { en: "Cookie Policy", es: "Política de cookies" },
     document: { code: "AM-WEB-01", version: "0.1", effective: "2026-12-12" },
     files: [],
-    status: "pending",
   },
   {
     id: "financial-charter",
@@ -83,7 +80,6 @@ export const policies = [
     name: { en: "Financial Charter", es: "Política de administración financiera" },
     document: { code: "AM-WEB-04", version: "0.1", effective: "2026-12-12" },
     files: [],
-    status: "pending",
   },
   {
     id: "privacy-policy",
@@ -91,15 +87,13 @@ export const policies = [
     name: { en: "Privacy Policy", es: "Política de privacidad" },
     document: { code: "AM-WEB-02", version: "0.1", effective: "2026-12-12" },
     files: [],
-    status: "pending",
   },
   {
     id: "reporting-a-concern",
     slug: { en: "reporting-a-concern", es: "comunicar-una-inquietud" },
     name: { en: "Reporting a Concern", es: "Cómo comunicar una inquietud" },
-    document: { code: "AM-WEB-06", version: "0.2", effective: null },
+    document: { code: "AM-WEB-06", version: "0.2", effective: "2026-12-12" },
     files: [],
-    status: "pending",
   },
   {
     id: "wills-and-bequests",
@@ -107,6 +101,5 @@ export const policies = [
     name: { en: "Wills and Bequests", es: "Testamentos y legados" },
     document: { code: "AM-WEB-07", version: "0.1", effective: null },
     files: [],
-    status: "pending",
   },
 ];

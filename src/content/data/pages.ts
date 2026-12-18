@@ -32,8 +32,8 @@ export const pages = {
     startTime: { en: "1 pm", es: "13 h" },
     startLabel: { en: "Sunday Experience", es: "Experiencia del domingo" },
     intro: {
-      en: "We call our gatherings Experiences because we seek a personal encounter with God. You are welcome to observe, take part and respond freely. Join us on Sundays in Ponsonby, Fridays in the Remuera–Parnell area or Wednesdays on Zoom. If you are looking for a Spanish-speaking church in Auckland, ask us about language arrangements for your visit.",
-      es: "Llamamos Experiencias a nuestras reuniones porque buscamos un encuentro personal con Dios. Puedes observar, participar y responder con libertad. Nos reunimos los domingos en Ponsonby, los viernes en la zona de Remuera–Parnell y los miércoles por Zoom. Si buscas una iglesia cristiana en español en Auckland, consúltanos por los idiomas disponibles para tu visita.",
+      en: "We call our gatherings Experiences because we seek a personal encounter with God. You are welcome to observe, take part and respond freely. Join us on Sundays in Ponsonby, Fridays in the Remuera–Parnell area or Wednesdays on Zoom. Our gatherings are usually in Spanish with English translation, so you are welcome whichever language you speak.",
+      es: "Llamamos Experiencias a nuestras reuniones porque buscamos un encuentro personal con Dios. Puedes observar, participar y responder con libertad. Nos reunimos los domingos en Ponsonby, los viernes en la zona de Remuera–Parnell y los miércoles por Zoom. Nuestras reuniones son normalmente en español con traducción al inglés, así que eres bienvenido hables el idioma que hables.",
     },
   },
   about: {
@@ -43,8 +43,8 @@ export const pages = {
       es: "Altar Ministries es una iniciativa de Nexus Initiative Trust, una entidad benéfica neozelandesa que busca dar cobertura a iglesias y empresas con fines benéficos que sostengan la plantación de iglesias, y apoyar ministerios locales en el Pacífico.",
     },
     whoWeAre: {
-      en: "Altar Ministries began on 1 April 2023 with weekly gatherings at Juan Pablo and Natalie’s home. It later became the first initiative of Nexus Initiative Trust. We are a Christ-centred church rooted in Scripture and relationships. Our congregation is predominantly Latin American and brings together migrants, local families and new generations. We value our cultural roots and embrace Aotearoa New Zealand as our home.",
-      es: "Altar Ministries nació el 1 de abril de 2023 con reuniones semanales en casa de Juan Pablo y Natalie. Luego se formalizó como la primera iniciativa de Nexus Initiative Trust. Somos una iglesia centrada en Cristo, arraigada en las Escrituras y en las relaciones. Nuestra congregación es principalmente latinoamericana y reúne a migrantes, familias locales y nuevas generaciones. Valoramos nuestras raíces culturales y abrazamos a Aotearoa Nueva Zelanda como nuestro hogar.",
+      en: "Altar Ministries was born in God’s heart in January 2024 and began gathering on 1 April 2024 at Juan Pablo and Natalie’s home. It was formally established as the first initiative of Nexus Initiative Trust. We are a Christ-centred church rooted in Scripture and relationships. Our congregation is predominantly Latin American and brings together migrants, local families and new generations. We value our cultural roots and embrace Aotearoa New Zealand as our home.",
+      es: "Altar Ministries nació en el corazón de Dios en enero de 2024 y comenzó a reunirse el 1 de abril de 2024 en casa de Juan Pablo y Natalie. Luego se estableció formalmente como la primera iniciativa de Nexus Initiative Trust. Somos una iglesia centrada en Cristo, arraigada en las Escrituras y en las relaciones. Nuestra congregación es principalmente latinoamericana y reúne a migrantes, familias locales y nuevas generaciones. Valoramos nuestras raíces culturales y abrazamos a Aotearoa Nueva Zelanda como nuestro hogar.",
     },
     mission: {
       en: "We seek the holistic transformation of lives and communities by intentionally extending the Kingdom of God, seeking His Spirit in worship and building relationships marked by love and freedom.",
@@ -66,8 +66,8 @@ export const pages = {
   history: {
     title: { en: "A timeline for the church", es: "Una cronología de la iglesia" },
     intro: {
-      en: "Altar Ministries began on 1 April 2023 with weekly gatherings at Juan Pablo and Natalie’s home.",
-      es: "Altar Ministries nació el 1 de abril de 2023 con reuniones semanales en casa de Juan Pablo y Natalie.",
+      en: "Altar Ministries was born in God’s heart in January 2024 and began gathering on 1 April 2024 at Juan Pablo and Natalie’s home.",
+      es: "Altar Ministries nació en el corazón de Dios en enero de 2024 y comenzó a reunirse el 1 de abril de 2024 en casa de Juan Pablo y Natalie.",
     },
   },
   dna: {

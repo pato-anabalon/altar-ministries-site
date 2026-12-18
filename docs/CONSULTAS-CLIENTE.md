@@ -4,85 +4,63 @@ Lista de todo lo que hoy depende del cliente, para armar el próximo mensaje. Ca
 
 Lo marcado como *pending* se ve en el sitio de prueba y no en producción.
 
-Última actualización: 16-12-2026.
+Última actualización: 17-12-2026, con las respuestas del cliente a las consultas enviadas.
 
-## 1. Políticas (recibidas el 16-12-2026, borradores v0.1)
+## Por preguntar (próximo mensaje)
 
-- [ ] **Aprobación de los trustees.** Confirmar cuándo se aprueban las 7 políticas. Hasta entonces quedan *pending* y en producción la lista dice "Documento muy pronto".
-- [ ] **Reporting a Concern.** Completar `[confidential reporting contact]` y `[alternate contact]` en EN y ES: nombre o cargo y vía de contacto confidencial, más una alternativa si esa persona está involucrada.
-- [ ] **Privacy Policy.** Indicar el correo de privacidad y la dirección postal del Privacy Officer, que el documento pide "confirmar antes de publicar".
-- [ ] **Child Safety Policy.** Indicar el contacto del Safeguarding Lead y de su suplente, que la política dice publicar una vez confirmados.
-- [ ] **Correcciones de Nodo.** Confirmar que estas palabras venían dañadas en los .docx en inglés y que la corrección es la correcta (se usó la versión en español como guía):
-  - Child Safety: "exualized agency" → "authorised agency"; "exualized pick-up" → "authorised pick-up"; "exualize transport" → "organised transport"; "exualized conduct" → "sexualised conduct".
-  - Financial Charter: "onerize" → "authorised / authorise" (5 veces); "Inland Revenue one approval" → "Inland Revenue donee approval"; "tax and one obligations" → "tax and donee obligations".
-- [ ] **Fechas de vigencia.** Los documentos dicen 12-12-2026, pero Gobierno corporativo en ES dice "fecha a fijar al aprobarse", y Reporting a Concern y Wills and Bequests no traen fecha. Confirmar la fecha de cada una al aprobarlas.
-- [ ] **Cookie Policy.** Promete un aviso de consentimiento y un enlace "Cookie Settings" para cookies opcionales. Hoy el sitio no tiene cookies opcionales ni contenido embebido: solo estadísticas de visitas sin cookies (Vercel Analytics y Speed Insights) y la preferencia de idioma. Preguntar qué prefieren:
-  - a) ajustar el texto a lo que el sitio usa hoy, o
-  - b) que implementemos el aviso con Aceptar, Rechazar y Preferencias, como piden sus notas internas.
-- [ ] **Formularios.** Confirmar que, una vez aprobadas, los formularios de contacto y boletín enlacen a la Privacy Policy.
+- [ ] **Child Safety Policy.** ¿Quién es el Safeguarding Lead y quién su suplente, y cómo se les contacta? Para Reporting a Concern indicaron contact@altar.org.nz y "Any trustee of Nexus Initiative Trust"; confirmar si sirve lo mismo aquí. Hoy la política se publica con su propio texto ("se publican una vez confirmados").
+- [ ] **Eventfinda.** Pidieron agregar el link del sitio a la ficha de Todo por Amor en Eventfinda. Lo hace quien administra la ficha: confirmar si nos dan acceso o lo hacen ellos. Desde el sitio ya enlazamos a Eventfinda.
+- [ ] **Foto de Juan Pablo** para Liderazgo. Pidieron usar una de Instagram o de las que se tomaron en su casa (recortando el logo de Innertech); no las tenemos todavía. Hoy hay un placeholder.
+- [ ] **Perfil institucional en inglés.** Lo tradujo Nodo y se publica como "en revisión": pedir que lo revisen. Al pasarlo a PDF se actualizaron la fecha de inicio (2024), los roles y el equipo (sin ancianos ni vacantes), como en el sitio.
+- [ ] **Historia.** Confirmar que el campamento de Ahipara se llama "Sacred Fire" / "Fuego Sagrado", y avisar que el hito del 21-10-2024 dice "Charities Services" (el cliente escribió "Charities Commission", que dejó de existir en 2012).
+- [ ] **Guía de ayuno en inglés (2025).** Dijeron que la envían; falta recibirla. La de 2026 en inglés sigue pendiente.
+- [ ] **René y Gladis Crivello.** El Instagram de LAPET Pacific no se confirmó; hoy su ficha enlaza solo a Facebook.
 
-## 2. Fotos y permisos
+## Resuelto con las respuestas del 17-12-2026
 
-- [x] **Fotos de Altar Kids con niños.** Confirmado el 17-12-2026: Altar tiene el permiso de los cuidadores (Child Safety Policy §5) para publicar las fotos de la carpeta Kids.
+- [x] **Todo por Amor:** recepción 16:00, musical 16:30 a ~18:00, luego cena y regalos para los niños. La Cena de Navidad es parte del mismo evento. Publicado con enlace a Eventfinda.
+- [x] **Políticas:** aprobadas el 12-12-2026 y publicadas, sin las secciones de firma. Wills and Bequests sin fecha.
+- [x] **Contactos:** contact@altar.org.nz; alternativo "any trustee of Nexus Initiative Trust"; dirección postal 55 Maple Street, Avondale, Auckland 1026.
+- [x] **Correcciones a los .docx:** Child Safety confirmado; Financial Charter: las correcciones propuestas quedan aprobadas tal cual. Revisarán todo de nuevo antes del AGM 2027.
+- [x] **Cookie Policy:** el cliente dejó la decisión a Nodo; opción A (texto ajustado a lo que el sitio usa hoy).
+- [x] **Nombres:** Natalie Molina Jaque y Juan Pablo Dadah; biografías aprobadas.
+- [x] **Anatole Sobogo:** la foto (de su Instagram) tiene permiso; se suma su cumpleaños (17 de octubre).
+- [x] **David Firman:** web, teléfono e Instagram confirmados.
+- [x] **Prophetic Ministry:** vuelve, con su descripción.
+- [x] **Outdoor Experience:** foto de enero de 2026; no se crea evento pasado.
+- [x] **YouTube:** https://www.youtube.com/@AltarMinistriesorg (Sermons y "Watch online").
+- [x] **Experiencias en línea:** YouTube o Zoom; el link se comparte en el grupo de WhatsApp "Altar Experience".
+- [x] **Textos traducidos y redactados por Nodo:** aprobados.
+- [x] **Foto de Community:** la que no tenía permiso se reemplazó por la de la despensa.
+- [x] **Historia:** hitos de 2024 recibidos. La fecha de inicio es 2024, no 2023 (corregida en todo el sitio).
+- [x] **Idiomas:** domingo y viernes, normalmente en español con traducción al inglés; miércoles solo en español.
+- [x] **FAQ:** no tienen por ahora.
+- [x] **Perfil institucional:** PDF en ES y EN (en revisión) en About. El Trust Deed se enlaza al Charities Register (CC63289).
+- [x] **Logo SVG:** solo existe el PNG; se deja para más adelante.
+- [x] **Contraste del header:** el header es verde en todas las páginas.
+- [x] **Fotos nuevas (`design-source/photos-2026-12/`):** fotos de 8 ministerios y de Prophetic, Natalie, Mónica Díaz, Ricardo Salas y la despensa. Otras 9 (Gallery, Christmas, Kids Presents, Witness of Altar Formation, Friday y Prayer Experience, consagración de instrumentos) están en la galería del Home.
+
+## Para más adelante
+
 - [ ] **Afiche de Prayer Experience** (miércoles 20 h, Zoom). ¿Se puede usar? Muestra caras de adultos en la captura de Zoom.
-- [ ] **Fotos originales.** Pedir los archivos originales, en alta resolución y sin el logo incrustado, de las fotos de la congregación y de la fachada de St Stephen's (la fachada ahora se ve en Visit us). Hoy son 13 recortes de Instagram de 1080×1350 con marca de agua. Pedir también algunas horizontales.
-- [ ] **Fotos de St Stephen's (hero y fondo de Serve Together en Ministries).** Las del documento llegaron a ~2000 px y se ven bien. Si tienen los originales de cámara, mejor para pantallas grandes.
-- [ ] **Anatole Sobogo.** Su foto es un recorte del afiche de cumpleaños. Pedir una foto propia.
+- [ ] **Fotos originales.** Los originales en alta resolución y sin logo de las 12 fotos de Instagram que siguen en el sitio, y algunas horizontales.
 - [ ] **David y Denise Firman.** Confirmar que la foto en el púlpito es de ellos.
-- [ ] **Líderes.** Fotos de Juan Pablo y Natalie (hoy hay placeholders) y aprobación de sus biografías, que están *pending*.
-- [ ] **Opcional.** Una foto real de Auckland para el fondo del hero (hoy es una imagen generada): North Shore → CBD con el Harbour Bridge, a la hora azul.
+- [ ] **Opcional.** Una foto real de Auckland para el fondo del hero (hoy es una imagen generada).
+- [ ] **Próximos eventos.** Para cada uno: afiche, descripción, lugar y dirección.
+- [ ] **Identidad visual.** Aprobar el logo, la paleta y las tipografías (Tangkiwood se descartó el 17-12-2026).
 
-## 3. Eventos
+## Lanzamiento y cuentas
 
-- [ ] **Todo por Amor.**
-  - ¿A qué hora termina?
-  - La Cena de Navidad está anunciada el mismo día y a la misma hora (sábado 19-12, desde las 16 h). ¿Es parte del mismo evento o son dos actividades?
-- [ ] **Outdoor Experience** (Wenderholm Regional Park, domingo 18/01, 8 am). Confirmar el año (¿2026?) para sumarlo como evento pasado con su afiche.
-- [ ] **Próximos eventos.** Para cada evento futuro: afiche, descripción, lugar y dirección.
-
-## 4. Ministerios y Global
-
-- [ ] **Misioneros.** Confirmar cómo se escriben los nombres: Anatole Sobogo, René y Gladis Crivello, David y Denise Firman. Sus fichas en Missions & Outreach están *pending* hasta confirmarlo.
-- [ ] **Enlaces de Instagram.** Confirmar los de LAPET Pacific, St Stephen's (hoy enlaza a ststephensponsonby.org.nz) y David Firman.
-- [ ] **Prophetic Ministry.** No aparece en la nueva lista y se quitó. Confirmar que no vuelve.
-
-## 5. Recursos y transmisión
-
-- [ ] **YouTube.** URL del canal oficial de Altar Ministries. Con ella se activa la categoría Sermons en Resources.
-- [ ] **"Watch online".** ¿Dónde se transmite? Hoy el botón apunta a Instagram.
-- [ ] **Guías de ayuno.** Las dos están solo en español (la de 2026 tiene la portada bilingüe). ¿Habrá versión en inglés?
-
-## 6. Textos para revisar
-
-- [ ] **Traducciones de Nodo.** Revisar los textos en español traducidos por Nodo: ministerios, home, Global, Brazos Abiertos, Todo por Amor, misioneros y la intro de Resources.
-- [ ] **Textos redactados por Nodo** que no venían en el material: intro de Community, intro de Global y la aspiración en ES (`src/content/data/pages.ts`).
-- [ ] **Correcciones de redacción en inglés** a textos del cliente. Por ejemplo: "many year back" → "many years ago" y "If you a musician" → "If you are a musician".
-- [ ] **Traducción ES → EN** del contenido original del prototipo.
-
-## 7. Datos que faltan
-
-- [ ] **Historia.** Fecha en que Altar se formalizó como primera iniciativa de Nexus Initiative Trust. Hoy el hito dice "Fecha por confirmar" y está *pending*.
-- [ ] **Idiomas de cada reunión.** ¿En qué idioma es cada Experience (domingo, viernes, miércoles)?
-- [ ] **Visit us.** ¿Hay preguntas frecuentes que quieran responder? No venían en el material y no se inventaron.
-- [ ] **Perfil institucional 2026** en PDF, en EN y ES, para la descarga desde About. Hoy solo existe en ES como texto.
-- [ ] **Logo en SVG** con la "A" con onda. Hoy se usa un PNG.
-- [ ] **Identidad visual.** Aprobar el logo, la paleta y las tipografías.
-
-## 8. Lanzamiento y cuentas
-
-- [ ] **Dominio altar.org.nz.** Acceso a la configuración DNS para conectar el sitio y verificar el envío de correos. El destino del formulario, contact@altar.org.nz, ya está confirmado.
-- [ ] **Newsletter.**
-  - Formato del boletín global.
-  - Texto de consentimiento.
-  - Contenido de la primera edición.
+- [ ] **Dominio altar.org.nz.** Acceso a la configuración DNS para conectar el sitio y verificar el envío de correos.
+- [ ] **Newsletter.** Formato, texto de consentimiento y contenido de la primera edición.
 - [ ] **Partners in Faith.** Confirmar cómo quieren presentar la relación con cada uno.
 - [ ] **Qué significa "On Track"** (pendiente desde el prototipo).
 
-## 9. Fase 2 (después del lanzamiento)
+## Fase 2 (después del lanzamiento)
 
 Estas páginas ya tienen su estructura y se activan cuando llegue el material:
 
-- [ ] **Give:** el método de donación aprobado.
+- [ ] **Give:** el método de donación aprobado (el cliente envió una imagen "Ways to Give" en `design-source/photos-2026-12/`).
 - [ ] **Opportunities:** los avisos y el proceso de postulación.
 - [ ] **Our Churches:** el perfil y el enlace de cada iglesia.
 - [ ] **Supporters:** nombres, logos y permiso de uso.

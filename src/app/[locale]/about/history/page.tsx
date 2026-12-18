@@ -29,14 +29,17 @@ export default async function HistoryPage({ params }: PageProps<"/[locale]/about
           <ol className="border-b border-rule">
             {milestones.map((milestone) => (
               <li key={milestone.id} data-testid={`history-timeline-item--${milestone.id}`} className="border-t border-rule">
-                <Reveal className="grid gap-3 py-10 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-10">
-                  {milestone.date ? (
-                    <time dateTime={milestone.date} className="pt-[0.2em] font-display text-[clamp(1.75rem,1.2rem+2vw,3rem)] leading-none uppercase">
-                      {milestone.dateLabel}
-                    </time>
-                  ) : (
-                    <span className="type-ui text-muted">{milestone.dateLabel}</span>
-                  )}
+                <Reveal className="grid gap-3 py-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
+                  {/* The date scales with its column so the longest label ("16 October 2024") stays on one line. */}
+                  <div className="@container">
+                    {milestone.date ? (
+                      <time dateTime={milestone.date} className="block pt-[0.2em] font-display text-[clamp(1.75rem,8cqi,3rem)] leading-none uppercase">
+                        {milestone.dateLabel}
+                      </time>
+                    ) : (
+                      <span className="type-ui text-muted">{milestone.dateLabel}</span>
+                    )}
+                  </div>
                   <p className="type-lead measure">{milestone.description}</p>
                 </Reveal>
               </li>

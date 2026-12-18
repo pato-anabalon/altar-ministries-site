@@ -224,7 +224,7 @@ src/
 
 **Visit Us**: Experiences (cuándo/dónde, idioma) · cómo unirse online (link a la transmisión) · qué esperar · mapa · horarios gigantes (estilo New Life) · FAQ · CTA contacto.
 **About**: quiénes somos · misión/visión · lo que creemos (8 fundamentos, acordeón) · gobierno espiritual · aspiración · links a History / DNA / Leadership · descarga PDF perfil institucional.
-**History**: timeline (desde 1-abr-2023, Nexus Initiative Trust).
+**History**: timeline (desde enero de 2024, Nexus Initiative Trust).
 **DNA**: 6 valores con desarrollo.
 **Leadership**: Senior Leaders, Elders, Pastors in training (placeholders de foto/bio).
 **Ministries**: intro + grilla de 10 → modal.

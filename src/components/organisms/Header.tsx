@@ -17,9 +17,10 @@ import { site } from "@/lib/site";
 const SOLID_AFTER = 24;
 
 /**
- * Fixed header. Over a dark hero (overlayHeaderPaths) it stays transparent with cream type for as
- * long as the hero (marked `data-header-overlay`, pinned or not) is behind it, then turns solid
- * cream. Elsewhere it turns solid once the page scrolls. It always stays in view.
+ * Fixed header, green with cream type on every page so it stands apart from the light page-header
+ * band below it (client's request, 17 Dec 2026). Over a dark hero (overlayHeaderPaths) it stays
+ * transparent for as long as the hero (marked `data-header-overlay`, pinned or not) is behind it,
+ * then turns solid. It always stays in view.
  */
 export function Header() {
   const t = useTranslations("header");
@@ -57,7 +58,7 @@ export function Header() {
       <header
         ref={header}
         data-testid="header"
-        data-surface={overlay ? "green" : "cream"}
+        data-surface="green"
         className={cn(
           "fixed inset-x-0 top-0 z-40 transition-[background-color,color,border-color,backdrop-filter] duration-500 ease-out-expo",
           // Over the hero a light blur and tint keep the links legible when hero type passes beneath.
@@ -66,11 +67,12 @@ export function Header() {
       >
         <Container className="flex h-20 items-center justify-between gap-6">
           <Link href="/" aria-label={t("home")} data-testid="header-logo" className="shrink-0">
-            <Logo tone={overlay ? "cream" : "green"} width={118} eager />
+            <Logo tone="cream" width={118} eager />
           </Link>
 
           <nav aria-label={t("mainNav")} data-testid="header-nav" className="hidden xl:block">
-            <ul className="flex items-center gap-8">
+            {/* Tighter below 2xl: the Spanish labels are longer and would push the actions onto two lines at 1280px. */}
+            <ul className="flex items-center gap-5 2xl:gap-8">
               {mainNav.map((item) => {
                 const active = isActive(pathname, item.href);
                 return (
@@ -101,7 +103,7 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               data-testid="header-watch-online"
-              className="group hidden min-h-11 items-center gap-1.5 type-ui xl:inline-flex"
+              className="group hidden min-h-11 items-center gap-1.5 type-ui whitespace-nowrap xl:inline-flex"
             >
               {t("watchOnline")}
               <ArrowUpRight aria-hidden strokeWidth={1.5} className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -110,7 +112,7 @@ export function Header() {
             <div className="hidden xl:block">
               <LocaleSwitcher data-testid="header-locale-switcher" />
             </div>
-            <div className="hidden sm:block">
+            <div className="hidden whitespace-nowrap sm:block">
               <Button href="/visit" data-testid="header-plan-visit">
                 {t("planVisit")}
               </Button>

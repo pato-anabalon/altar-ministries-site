@@ -12,8 +12,8 @@ export const community = [
     id: "christmas-dinner",
     title: { en: "Christmas Dinner", es: "Cena de Navidad" },
     body: {
-      en: "All welcome. Saturday, 19 December 2026, 4 pm until late.",
-      es: "Todos son bienvenidos. Sábado 19 de diciembre de 2026, desde las 16 h hasta tarde.",
+      en: "Part of Todo por Amor on Saturday, 19 December 2026: after the musical we share dinner with everyone attending and give gifts to the children. All welcome.",
+      es: "Parte de Todo por Amor, el sábado 19 de diciembre de 2026: después del musical compartimos una cena con todos los asistentes y entregamos regalos a los niños. Todos son bienvenidos.",
     },
   },
   {

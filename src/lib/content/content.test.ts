@@ -93,9 +93,11 @@ describe("pending content", () => {
     expect(isPublished({ status: "pending" })).toBe(true);
   });
 
-  it("leaves unconfirmed milestones out of production", () => {
+  it("shows the confirmed timeline in production, in date order", () => {
     vi.stubEnv("NODE_ENV", "production");
-    expect(getHistory("en").map((milestone) => milestone.id)).not.toContain("nexus-initiative");
+    const dates = getHistory("en").map((milestone) => milestone.date);
+    expect(dates).toContain("2024-10-16");
+    expect(dates).toEqual([...dates].sort());
   });
 
   it("keeps phase 2 pages out of production until their material arrives", () => {

@@ -21,7 +21,10 @@
     "messagesVideo": "Video: latest message",
     "eventsCta": "All events",
     "noEvents": "There are no upcoming events right now. Check back soon.",
-    "newsletterCta": "Subscribe"
+    "newsletterCta": "Subscribe",
+    "galleryTitle": "Life at Altar",
+    "galleryPause": "Pause the gallery",
+    "galleryPlay": "Play the gallery"
   },
   "notFound": {
     "title": "Page not found",
@@ -79,7 +82,7 @@
     "questions": "Questions?",
     "questionsText": "Call us, email us or send us a message, and we’ll help you plan your visit.",
     "online": "Join us online",
-    "onlineText": "Can’t make it in person? Watch online, or ask us for the Zoom link to pray with us on Wednesdays."
+    "onlineText": "Can’t make it in person? Our online Experiences are on YouTube or Zoom, and we share each link in our “Altar Experience” WhatsApp group. Ask us to join it."
   },
   "about": {
     "whoWeAre": "Who we are",
@@ -92,7 +95,11 @@
     "history": "Our History",
     "dna": "Our DNA",
     "leadership": "Senior Leaders",
-    "parent": "About"
+    "parent": "About",
+    "documents": "Documents",
+    "profileEs": "Institutional Profile 2026 (PDF, Spanish)",
+    "profileEn": "Institutional Profile 2026 (PDF, English · under review)",
+    "trustRegister": "Nexus Initiative Trust and its Trust Deed on the Charities Register (CC63289)"
   },
   "leadership": {
     "senior": "Senior Leaders",

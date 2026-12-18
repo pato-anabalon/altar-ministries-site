@@ -428,3 +428,42 @@ html:has(.altar-menu[open]) {
     }
   }
 }
+
+/*
+ * Home gallery (components/molecules/PhotoRing.tsx): photo cards on a ring seen from the front.
+ * Proportions measured on the reference (160px cards, 508px radius, 3000px perspective), scaled
+ * with the card width. PhotoRing turns it; these styles give the still ring before hydration.
+ */
+.altar-ring {
+  --ring-card: clamp(6.5rem, 11.1vw, 11rem);
+  --ring-radius: calc(var(--ring-card) * 3.175);
+  position: relative;
+  height: calc(var(--ring-card) * 1.5 + 2rem);
+  overflow: clip;
+  perspective: calc(var(--ring-card) * 18.75);
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.altar-ring[data-dragging] {
+  cursor: grabbing;
+}
+
+.altar-ring-track {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.altar-ring-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--ring-card);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 1rem;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
