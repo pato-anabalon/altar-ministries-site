@@ -3,12 +3,16 @@
 import { useParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import type { ComponentProps } from "react";
+import { Flag } from "@/components/atoms/Flag";
 import { Link, usePathname } from "@/i18n/navigation";
 import { locales, type Locale } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
 import { translateSlug } from "@/lib/content/slugs";
 
-/** EN · ES. Keeps the visitor on the same page in the other language, translated slug included. */
+/** Each language's name, in that language: the accessible name of its flag. */
+const NAMES: Record<Locale, string> = { en: "English", es: "Español" };
+
+/** The NZ and Spanish flags. Keeps the visitor on the same page in the other language, translated slug included. */
 export function LocaleSwitcher({
   className,
   onNavigate,
@@ -32,30 +36,28 @@ export function LocaleSwitcher({
   };
 
   return (
-    <nav aria-label={t("language")} data-testid={testId} className={cn("flex items-center gap-1 type-ui", className)}>
-      {locales.map((locale, index) => (
-        <span key={locale} className="flex items-center gap-1">
-          {index > 0 && (
-            <span aria-hidden className="text-muted">
-              ·
-            </span>
-          )}
-          <Link
-            href={hrefFor(locale)}
+    <nav aria-label={t("language")} data-testid={testId} className={cn("flex items-center gap-1", className)}>
+      {locales.map((locale) => (
+        <Link
+          key={locale}
+          href={hrefFor(locale)}
+          locale={locale}
+          hrefLang={locale}
+          data-testid={`${testId}-${locale}`}
+          lang={locale}
+          aria-current={locale === current ? "true" : undefined}
+          onClick={onNavigate}
+          className="group grid min-h-11 min-w-9 place-items-center"
+        >
+          <Flag
             locale={locale}
-            hrefLang={locale}
-            data-testid={`${testId}-${locale}`}
-            lang={locale}
-            aria-current={locale === current ? "true" : undefined}
-            onClick={onNavigate}
             className={cn(
-              "grid min-h-11 min-w-9 place-items-center uppercase transition-colors duration-300",
-              locale === current ? "text-fg" : "text-muted hover:text-fg",
+              "transition-opacity duration-300",
+              locale === current ? "ring-1 ring-fg/25 ring-offset-2 ring-offset-transparent" : "opacity-45 group-hover:opacity-100",
             )}
-          >
-            {locale}
-          </Link>
-        </span>
+          />
+          <span className="sr-only">{NAMES[locale]}</span>
+        </Link>
       ))}
     </nav>
   );
