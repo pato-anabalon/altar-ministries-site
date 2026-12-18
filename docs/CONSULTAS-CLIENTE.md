@@ -10,7 +10,6 @@ Lo marcado como *pending* se ve en el sitio de prueba y no en producción.
 
 - [ ] **Child Safety Policy.** ¿Quién es el Safeguarding Lead y quién su suplente, y cómo se les contacta? Para Reporting a Concern indicaron contact@altar.org.nz y "Any trustee of Nexus Initiative Trust"; confirmar si sirve lo mismo aquí. Hoy la política se publica con su propio texto ("se publican una vez confirmados").
 - [ ] **Eventfinda.** Pidieron agregar el link del sitio a la ficha de Todo por Amor en Eventfinda. Lo hace quien administra la ficha: confirmar si nos dan acceso o lo hacen ellos. Desde el sitio ya enlazamos a Eventfinda.
-- [ ] **Foto de Juan Pablo** para Liderazgo. Pidieron usar una de Instagram o de las que se tomaron en su casa (recortando el logo de Innertech); no las tenemos todavía. Hoy hay un placeholder.
 - [ ] **Perfil institucional en inglés.** Lo tradujo Nodo y se publica como "en revisión": pedir que lo revisen. Al pasarlo a PDF se actualizaron la fecha de inicio (2024), los roles y el equipo (sin ancianos ni vacantes), como en el sitio.
 - [ ] **Historia.** Confirmar que el campamento de Ahipara se llama "Sacred Fire" / "Fuego Sagrado", y avisar que el hito del 21-10-2024 dice "Charities Services" (el cliente escribió "Charities Commission", que dejó de existir en 2012).
 - [ ] **Guía de ayuno en inglés (2025).** Dijeron que la envían; falta recibirla. La de 2026 en inglés sigue pendiente.
@@ -37,6 +36,7 @@ Lo marcado como *pending* se ve en el sitio de prueba y no en producción.
 - [x] **FAQ:** no tienen por ahora.
 - [x] **Perfil institucional:** PDF en ES y EN (en revisión) en About. El Trust Deed se enlaza al Charities Register (CC63289).
 - [x] **Logo SVG:** solo existe el PNG; se deja para más adelante.
+- [x] **Retratos de Juan Pablo y Natalie:** recibidos el 18-12-2026; en Liderazgo.
 - [x] **Contraste del header:** el header es verde en todas las páginas.
 - [x] **Fotos nuevas (`design-source/photos-2026-12/`):** fotos de 8 ministerios y de Prophetic, Natalie, Mónica Díaz, Ricardo Salas y la despensa. Otras 9 (Gallery, Christmas, Kids Presents, Witness of Altar Formation, Friday y Prayer Experience, consagración de instrumentos) están en la galería del Home.
 

@@ -66,7 +66,7 @@ Estructura lista con placeholders (hito 11). Para activar una página: cargar su
 | Visit Us | Listo (idiomas confirmados; el Zoom se pide por contacto; sin FAQ) |
 | About Us / Our DNA | Perfil institucional 2026 |
 | Our History | Hitos de 2024 recibidos (17-12-2026); fotos opcionales |
-| Leadership | Falta la foto de Juan Pablo (bios, Natalie y ministers in training listos, 17-12-2026) |
+| Leadership | Listo: bios, retratos de Juan Pablo y Natalie (18-12-2026) y ministers in training |
 | Ministries (10) | Listo: descripciones y fotos de todos (Prophetic volvió el 17-12-2026) |
 | Community | Acceso a la despensa (Pantry); Christmas Dinner es parte de Todo por Amor |
 | Global — Altar Global / Missions | Detalles del equipo y contacto |
@@ -105,7 +105,7 @@ Aplicada en EN y ES. Los textos en español de los ministerios, el home y Global
 ## Material provisional (reemplazar cuando llegue)
 
 - [ ] Fotos originales sin marca de agua, alta resolución, algunas horizontales (hoy: 13 fotos de Instagram 1080×1350 con logo incrustado)
-- [ ] Foto de Juan Pablo (hoy: placeholder). Bios aprobadas y foto de Natalie (17-12-2026)
+- [x] Retratos de Juan Pablo y Natalie (18-12-2026). Bios aprobadas (17-12-2026)
 - [ ] Logo en SVG con la "A" con onda (hoy: PNG 6–9 en header/footer; "ALTAR" grande con TAN Mon Cheri)
 - [x] Email de contacto definitivo: contact@altar.org.nz
 - [x] Imágenes del hero: la cruz de IA se reemplazó por fotos de St Stephen's (revisión del 11-12-2026): la fachada en escritorio (desde el 16-12-2026; original en `design-source/hero/church.png`), rosetón en teléfonos; Auckland (IA) sigue de fondo
