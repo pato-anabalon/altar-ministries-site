@@ -11,7 +11,7 @@ test("skip link moves focus to the main content", async ({ page }) => {
 
 test("language switcher keeps the page and translates the slug", async ({ page }) => {
   await page.goto("/en/visit");
-  await page.getByRole("navigation", { name: "Language" }).getByRole("link", { name: "es", exact: true }).first().click();
+  await page.getByRole("navigation", { name: "Language" }).getByRole("link", { name: "Español", exact: true }).first().click();
   await expect(page).toHaveURL(/\/es\/visitanos$/);
 });
 
@@ -92,7 +92,7 @@ test.describe("with motion", () => {
     });
     await page.goto("/en");
     await expect(page.locator("html")).toHaveAttribute("data-preloader", "done", { timeout: 10_000 });
-    await page.getByRole("navigation", { name: "Language" }).getByRole("link", { name: "es", exact: true }).first().click();
+    await page.getByRole("navigation", { name: "Language" }).getByRole("link", { name: "Español", exact: true }).first().click();
     await expect(page).toHaveURL(/\/es$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
     await expect(page.locator("html")).toHaveClass(/\bmotion\b/);
