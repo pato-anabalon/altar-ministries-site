@@ -30,7 +30,7 @@ export async function ExperiencesList({ locale, showCta = true }: { locale: Loca
                   {experience.name}
                 </h3>
                 <div className="grid gap-3">
-                  {(experience.schedule || experience.location) && (
+                  {(experience.schedule || experience.location || experience.language) && (
                     <p className="grid gap-1">
                       {experience.schedule && (
                         <span data-testid="experiences-list-item-schedule" className="type-ui">
@@ -40,6 +40,11 @@ export async function ExperiencesList({ locale, showCta = true }: { locale: Loca
                       {experience.location && (
                         <span data-testid="experiences-list-item-location" className="type-small text-muted">
                           {experience.location}
+                        </span>
+                      )}
+                      {experience.language && (
+                        <span data-testid="experiences-list-item-language" className="type-small text-muted">
+                          {experience.language}
                         </span>
                       )}
                     </p>

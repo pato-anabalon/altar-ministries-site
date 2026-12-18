@@ -21,7 +21,7 @@ export default async function CommunityPage({ params }: PageProps<"/[locale]/com
   setRequestLocale(locale);
   const page = getPage("community", locale);
   const programmes = getCommunity(locale);
-  const photo = getPhoto("conversation", locale);
+  const photo = getPhoto("pantry", locale);
   const t = await getTranslations("community");
 
   return (

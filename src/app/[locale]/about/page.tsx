@@ -3,6 +3,7 @@ import { ArrowRight, Plus } from "lucide-react";
 import { Container } from "@/components/atoms/Container";
 import { Photo } from "@/components/atoms/Photo";
 import { Section } from "@/components/atoms/Section";
+import { TextLink } from "@/components/atoms/TextLink";
 import { Reveal } from "@/components/molecules/Reveal";
 import { PageHeader } from "@/components/organisms/PageHeader";
 import { Link } from "@/i18n/navigation";
@@ -30,6 +31,13 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
     { id: "history", href: "/about/history", label: t("history"), detail: getPage("history", locale).title },
     { id: "dna", href: "/about/dna", label: t("dna"), detail: getPage("dna", locale).title },
     { id: "leadership", href: "/about/leadership", label: t("leadership"), detail: getPage("leadership", locale).title },
+  ] as const;
+  // The institutional profile (the client's text; English is Nodo's translation, under review) and
+  // the Trust's public record, which holds its Trust Deed.
+  const documents = [
+    { id: "profile-es", href: "/resources/altar-perfil-institucional-2026-es.pdf", label: t("profileEs") },
+    { id: "profile-en", href: "/resources/altar-perfil-institucional-2026-en.pdf", label: t("profileEn") },
+    { id: "charities-register", href: "https://register.charities.govt.nz/Charity/CC63289", label: t("trustRegister") },
   ] as const;
   const exploreSize = capToLongestWord("clamp(1.75rem, 1.2rem + 2vw, 3rem)", explore.map((item) => item.label));
 
@@ -107,6 +115,19 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
           <Reveal data-testid="about-governance" className="mt-16 grid gap-4 border-t border-rule pt-8 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-10">
             <h2 className="type-h3">{t("governance")}</h2>
             <p className="type-body measure text-muted">{page.governance}</p>
+          </Reveal>
+          <Reveal data-testid="about-documents" className="mt-12 grid gap-4 border-t border-rule pt-8 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] md:gap-10">
+            <h2 className="type-h3">{t("documents")}</h2>
+            {/* Relaxed leading: a label that wraps keeps its underline clear of the next line. */}
+            <ul className="grid content-start gap-4 type-ui leading-[1.6]">
+              {documents.map((document) => (
+                <li key={document.id}>
+                  <TextLink externalHref={document.href} data-testid={`about-documents-link--${document.id}`}>
+                    {document.label}
+                  </TextLink>
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </Container>
       </Section>

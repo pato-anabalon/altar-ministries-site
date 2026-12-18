@@ -2,6 +2,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Button } from "@/components/atoms/Button";
+import { TextLink } from "@/components/atoms/TextLink";
 import { Container } from "@/components/atoms/Container";
 import { Placeholder } from "@/components/atoms/Placeholder";
 import { Section } from "@/components/atoms/Section";
@@ -70,6 +71,15 @@ export default async function EventPage({ params }: PageProps<"/[locale]/events/
                   </div>
                 )}
               </dl>
+              {event.links.length > 0 && (
+                <p className="flex flex-wrap gap-x-5 gap-y-2 type-ui">
+                  {event.links.map((link) => (
+                    <TextLink key={link.url} externalHref={link.url} data-testid="event-detail-link">
+                      {link.label}
+                    </TextLink>
+                  ))}
+                </p>
+              )}
               <div className="pt-2">
                 <Button href={{ pathname: "/contact", query: { about: event.title, topic: "other" } }} arrow data-testid="event-detail-ask">
                   {t("askCta")}

@@ -13,7 +13,7 @@ const FEATURED = ["pantry", "kids-presents", "migrant-support"];
 export async function CommunityBand({ locale }: { locale: Locale }) {
   const page = getPage("community", locale);
   const programmes = getCommunity(locale).filter((item) => FEATURED.includes(item.id));
-  const photo = getPhoto("conversation", locale);
+  const photo = getPhoto("pantry", locale);
   const t = await getTranslations("home");
 
   return (

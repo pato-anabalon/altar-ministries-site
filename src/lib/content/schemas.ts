@@ -24,6 +24,8 @@ export const experienceSchema = z
     summary: localizedText,
     schedule: localizedText.optional(),
     location: localizedText.optional(),
+    /** The language the gathering is held in. */
+    language: localizedText.optional(),
     details: localizedText.optional(),
     status,
   })
@@ -46,7 +48,7 @@ export const leadersSchema = z
         })
         .strict(),
     ),
-    ministersInTraining: z.array(text),
+    ministersInTraining: z.array(z.object({ name: text, /** Path under /public; null shows the name alone. */ photo: text.nullable() }).strict()),
   })
   .strict();
 
@@ -138,6 +140,8 @@ export const eventSchema = z
     location: localizedText.optional(),
     /** Poster or photo at its own ratio (posters are never cropped), shown in lists and on the event's page. */
     image: imageSchema.extend({ width: z.number().int().positive(), height: z.number().int().positive() }).optional(),
+    /** Outside pages for the event, e.g. its Eventfinda listing. */
+    links: z.array(linkSchema).default([]),
     status,
   })
   .strict();

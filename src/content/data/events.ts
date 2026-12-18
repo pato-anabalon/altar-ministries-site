@@ -6,7 +6,8 @@
  */
 export const events = [
   {
-    // Poster from the client (design-source/events/all-for-love.jpg).
+    // Poster from the client (design-source/events/all-for-love.jpg); programme and Eventfinda listing
+    // from the client's answers (17 Dec 2026). The Christmas dinner is part of this event.
     id: "todo-por-amor-2026",
     slug: { en: "todo-por-amor-2026", es: "todo-por-amor-2026" },
     title: { en: "Todo por Amor", es: "Todo por Amor" },
@@ -29,6 +30,12 @@ export const events = [
       width: 1350,
       height: 1687,
     },
+    links: [
+      {
+        label: { en: "Event listing on Eventfinda", es: "Ficha del evento en Eventfinda" },
+        url: "https://www.eventfinda.co.nz/2026/todo-por-amor-the-story-that-changed-the-world/auckland/ponsonby",
+      },
+    ],
   },
   {
     // Client's first review (11 Dec 2026) and the invitation flyer.

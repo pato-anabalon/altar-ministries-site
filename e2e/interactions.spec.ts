@@ -58,6 +58,33 @@ test("a ministry opens as a dialog with its own URL and closes back to the list"
 test.describe("with motion", () => {
   test.use({ reducedMotion: "no-preference" });
 
+  test("the home gallery turns on its own, pauses, and follows a drag", async ({ page }) => {
+    await page.goto("/en");
+    await expect(page.locator("html")).toHaveAttribute("data-preloader", "done", { timeout: 10_000 });
+    const ring = page.getByTestId("home-gallery-ring");
+    await expect(page.getByTestId(/^home-gallery-ring-item--/)).toHaveCount(9);
+    await ring.scrollIntoViewIfNeeded();
+    const front = ring.locator("[data-ring-card]").first();
+    const angle = () => front.evaluate((card) => card.style.transform);
+    const start = await angle();
+    await expect.poll(angle).not.toBe(start);
+
+    const pause = page.getByTestId("home-gallery-ring-pause");
+    await pause.click();
+    await expect(pause).toHaveAttribute("aria-pressed", "true");
+    await page.waitForTimeout(1500); // let the ring settle to a stop
+    const still = await angle();
+    await page.waitForTimeout(300);
+    expect(await angle()).toBe(still);
+
+    const box = (await ring.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2 + 150, box.y + box.height / 2, { steps: 5 });
+    await page.mouse.up();
+    expect(await angle()).not.toBe(still);
+  });
+
   test("switching language from the hero loads the other document with its motion state", async ({ page }) => {
     const errors: string[] = [];
     page.on("console", (message) => {

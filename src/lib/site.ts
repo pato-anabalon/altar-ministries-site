@@ -5,8 +5,9 @@ export const site = {
   /** Confirmed by the client (2026-11-22). */
   email: "contact@altar.org.nz",
   instagram: "https://www.instagram.com/altar.ministries/",
-  /** Temporary: points to Instagram until the client confirms the streaming platform and URL. */
-  streamUrl: "https://www.instagram.com/altar.ministries/",
+  /** Official YouTube channel (client, 17 Dec 2026). Online Experiences run on YouTube or Zoom; the
+   * link for each one is shared in the "Altar Experience" WhatsApp group. */
+  streamUrl: "https://www.youtube.com/@AltarMinistriesorg",
   /** Sunday Experience venue (from the client's prototype, 2026-11-20). */
   venue: {
     name: "St Stephen's Presbyterian Church",

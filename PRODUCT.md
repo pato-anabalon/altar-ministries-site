@@ -12,7 +12,7 @@ web
 3. **Network and allies** (Global): church plants, partners in faith, supporters and donors.
 
 ## Product Purpose
-Bilingual website for Altar Ministries, a young church in Ponsonby, Auckland (founded 1 April 2023, first initiative of the Nexus Initiative Trust). It exists so a stranger feels invited to an Experience and turns up on Sunday. Success: planned visits, contact enquiries, newsletter sign-ups, online views.
+Bilingual website for Altar Ministries, a young church in Ponsonby, Auckland (first gatherings 1 April 2024, first initiative of the Nexus Initiative Trust). It exists so a stranger feels invited to an Experience and turns up on Sunday. Success: planned visits, contact enquiries, newsletter sign-ups, online views.
 
 ## Positioning
 A relational church that calls itself "contracultura": the opposite of a megachurch and of modern ecclesiastical opulence. Familiar and intimate, yet majestic. Gatherings are called **Experiences**, not services, because each one seeks encounter, revelation and transformation. Truly bilingual (EN/ES), home to migrants, local families and new generations.
