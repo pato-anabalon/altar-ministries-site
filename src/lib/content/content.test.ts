@@ -102,7 +102,8 @@ describe("pending content", () => {
 
   it("keeps phase 2 pages out of production until their material arrives", () => {
     vi.stubEnv("NODE_ENV", "production");
-    expect(phase2Nav.filter((item) => isPageLive(item.key))).toEqual([]);
+    // Give went live with the client's bank account (18 Dec 2026).
+    expect(phase2Nav.filter((item) => isPageLive(item.key)).map((item) => item.key)).toEqual(["give"]);
     vi.stubEnv("SITE_ENV", "test");
     expect(phase2Nav.every((item) => isPageLive(item.key))).toBe(true);
     expect(isPageLive("about")).toBe(true);

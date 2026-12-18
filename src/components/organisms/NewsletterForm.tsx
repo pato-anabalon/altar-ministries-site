@@ -3,6 +3,7 @@
 import { useId, useRef, useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/atoms/Button";
+import { TextLink } from "@/components/atoms/TextLink";
 import { controlClasses, FormField, Select } from "@/components/molecules/FormField";
 import { fieldErrors, HONEYPOT, newsletterSchema, type FormResult, type NewsletterInput } from "@/lib/forms";
 import { site } from "@/lib/site";
@@ -113,7 +114,9 @@ export function NewsletterForm() {
             aria-invalid={Boolean(errors.consent)}
             aria-describedby={errors.consent ? `${id}-consent-error` : undefined}
           />
-          <span>{t("consentNewsletter")}</span>
+          <span>
+            {t("consentNewsletter")} <TextLink href="/resources/policies">{t("policiesLink")}</TextLink>
+          </span>
         </label>
         {errors.consent && (
           <p id={`${id}-consent-error`} data-testid="newsletter-form-consent-error" className="type-small">

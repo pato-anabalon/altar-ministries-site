@@ -12,6 +12,7 @@ Lo marcado como *pending* se ve en el sitio de prueba y no en producción.
 - [ ] **Eventfinda.** Pidieron agregar el link del sitio a la ficha de Todo por Amor en Eventfinda. Lo hace quien administra la ficha: confirmar si nos dan acceso o lo hacen ellos. Desde el sitio ya enlazamos a Eventfinda.
 - [ ] **Perfil institucional en inglés.** Lo tradujo Nodo y se publica como "en revisión": pedir que lo revisen. Al pasarlo a PDF se actualizaron la fecha de inicio (2024), los roles y el equipo (sin ancianos ni vacantes), como en el sitio.
 - [ ] **Historia.** Confirmar que el campamento de Ahipara se llama "Sacred Fire" / "Fuego Sagrado", y avisar que el hito del 21-10-2024 dice "Charities Services" (el cliente escribió "Charities Commission", que dejó de existir en 2012).
+- [ ] **Fotos de Community.** Una foto de "Acompañamiento a migrantes y apoyo práctico" y otra de "Apoyo a otras organizaciones benéficas" (en la grilla de fotos de la página Community; despensa, cena de Navidad y regalos para niños ya tienen la suya). Mientras tanto van dos fotos generales: la selfie entre las bancas (IMG_1305) y Navidad 2025.
 - [ ] **Guía de ayuno en inglés (2025).** Dijeron que la envían; falta recibirla. La de 2026 en inglés sigue pendiente.
 - [ ] **René y Gladis Crivello.** El Instagram de LAPET Pacific no se confirmó; hoy su ficha enlaza solo a Facebook.
 
@@ -25,7 +26,7 @@ Lo marcado como *pending* se ve en el sitio de prueba y no en producción.
 - [x] **Nombres:** Natalie Molina Jaque y Juan Pablo Dadah; biografías aprobadas.
 - [x] **Anatole Sobogo:** la foto (de su Instagram) tiene permiso; se suma su cumpleaños (17 de octubre).
 - [x] **David Firman:** web, teléfono e Instagram confirmados.
-- [x] **Prophetic Ministry:** vuelve, con su descripción.
+- [x] **Teaching & Prophetic Ministry** (antes Prophetic Ministry; renombrado el 18-12-2026): vuelve, con su descripción.
 - [x] **Outdoor Experience:** foto de enero de 2026; no se crea evento pasado.
 - [x] **YouTube:** https://www.youtube.com/@AltarMinistriesorg (Sermons y "Watch online").
 - [x] **Experiencias en línea:** YouTube o Zoom; el link se comparte en el grupo de WhatsApp "Altar Experience".
@@ -60,8 +61,8 @@ Lo marcado como *pending* se ve en el sitio de prueba y no en producción.
 
 Estas páginas ya tienen su estructura y se activan cuando llegue el material:
 
-- [ ] **Give:** el método de donación aprobado (el cliente envió una imagen "Ways to Give" en `design-source/photos-2026-12/`).
+- [x] **Give:** publicada el 18-12-2026 con la cuenta de Nexus Initiative Trust (06-0878-0929408-00) , con una foto de las bancas de St Stephen’s; la foto "Ways to Give" (niña con regalo) acompaña a Regalos para niños.
 - [ ] **Opportunities:** los avisos y el proceso de postulación.
-- [ ] **Our Churches:** el perfil y el enlace de cada iglesia.
+- [ ] **Our Churches / "More from Global":** Viento Recio (Numea, Nueva Caledonia) ya está cargada, pero la página y la sección "More from Global" de /global se ocultaron para el lanzamiento (18-12-2026) hasta que el cliente las pula. Opcional: una descripción y el enlace (web o redes) de cada iglesia.
 - [ ] **Supporters:** nombres, logos y permiso de uso.
 - [ ] **Bookshop:** el plan de la librería (modelo, catálogo y pagos).

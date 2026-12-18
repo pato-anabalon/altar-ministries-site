@@ -28,9 +28,9 @@ Estructura lista con placeholders (hito 11). Para activar una página: cargar su
 
 | Página | Qué falta para activarla |
 |---|---|
-| Giving / Donations | Método de donación aprobado |
+| Giving / Donations | **Activa** (18-12-2026): cuenta de Nexus Initiative Trust, foto de las bancas de St Stephen’s y la de "Ways to Give" junto a Regalos para niños |
 | Opportunities | Avisos aprobados y proceso de postulación |
-| Our Churches | Perfiles y enlaces de cada iglesia |
+| Our Churches | Ya tiene a Viento Recio (Numea, 18-12-2026), pero sigue `pending` para el lanzamiento: su único enlace era "More from Global" en /global, oculto (`SHOW_MORE` en `global/page.tsx`) hasta que el cliente pula esa parte. Para activarla: mostrar esa sección y quitar `status: "pending"` |
 | Supporters | Nombres, logos y permisos de uso |
 | Bookshop | Plan de librería (modelo, catálogo, pagos) |
 
@@ -43,7 +43,7 @@ Estructura lista con placeholders (hito 11). Para activar una página: cargar su
 - [ ] Aprobar identidad visual (logo, paleta, tipografías)
 - [ ] Dominio (después de la presentación al cliente)
 - [ ] Fotos, biografías, políticas, enlaces y archivos en ambos idiomas
-- [ ] Método de donación
+- [x] Método de donación: cuenta de Nexus Initiative Trust, publicada en Give (18-12-2026)
 - [ ] Formato del newsletter global
 - [ ] Relación con Partners in Faith (quiénes aparecen y cómo)
 - [ ] Definir qué significa "On Track"
@@ -100,7 +100,7 @@ Aplicada en EN y ES. Los textos en español de los ministerios, el home y Global
 - [x] Foto de Anatole Sobogo: tiene permiso (viene de su Instagram); se suma su cumpleaños, 17 de octubre
 - [ ] Confirmar que la foto del púlpito corresponde a David y Denise Firman
 - [ ] Instagram de LAPET Pacific sin confirmar (David Firman confirmado el 17-12-2026)
-- [x] Prophetic Ministry vuelve, con la descripción del cliente (17-12-2026)
+- [x] Teaching & Prophetic Ministry (antes Prophetic Ministry, renombrado el 18-12-2026) vuelve, con la descripción del cliente (17-12-2026)
 
 ## Material provisional (reemplazar cuando llegue)
 
@@ -122,7 +122,7 @@ Aplicada en EN y ES. Los textos en español de los ministerios, el home y Global
 - [x] Textos redactados por Nodo (intro de Comunidad, intro de Global, aspiración en ES): aprobados (17-12-2026)
 - [x] Biografías de Juan Pablo y Natalie: nuevas, del cliente (17-12-2026)
 - [x] Archivos de Resources (PDFs del ayuno) y textos de Policies recibidos; predicaciones solo como enlace a YouTube, audio y audiolibros no van por ahora
-- [ ] Política de privacidad y de cookies aprobadas: enlazarlas desde los formularios (contacto y boletín)
+- [x] Políticas aprobadas (12-12-2026) y publicadas; los formularios de contacto y boletín enlazan a `/resources/policies` (18-12-2026)
 - [ ] Descripción larga, lugar e imagen de cada evento (hoy solo título, fecha y resumen)
 - [x] Perfil institucional en PDF en About (`public/resources/altar-perfil-institucional-2026-{es,en}.pdf`, fuente en `design-source/docs/perfil-institucional-2026.{es,en}.md`); el EN, en revisión
 - [x] Preguntas frecuentes: el cliente no tiene por ahora (17-12-2026)

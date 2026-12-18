@@ -89,7 +89,9 @@ export const ministrySchema = z
   })
   .strict();
 
-export const communitySchema = z.object({ id, title: localizedText, body: localizedText, status }).strict();
+export const communitySchema = z
+  .object({ id, title: localizedText, body: localizedText, /** Shown in the Community page's photo grid; none = a placeholder. */ photo: imageSchema.optional(), status })
+  .strict();
 
 export const globalSchema = z
   .object({

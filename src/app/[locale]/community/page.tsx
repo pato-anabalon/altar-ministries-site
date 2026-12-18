@@ -2,11 +2,12 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
 import { Photo } from "@/components/atoms/Photo";
+import { Placeholder } from "@/components/atoms/Placeholder";
 import { Section } from "@/components/atoms/Section";
 import { Reveal } from "@/components/molecules/Reveal";
 import { PageHeader } from "@/components/organisms/PageHeader";
 import type { Locale } from "@/i18n/routing";
-import { getCommunity, getPage, getPhoto } from "@/lib/content";
+import { getCommunity, getPage } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/community">) {
@@ -15,14 +16,31 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/communit
   return pageMetadata({ locale, href: "/community", title: page.title, description: page.intro });
 }
 
-/** Community support: every programme the church runs, and how to receive or help. */
+/**
+ * Tiles of the programmes' photo grid, in programme order: two portraits, one wide (its photo is
+ * cropped 16:9 for it), two squares. `sizes` follow the tile widths in the 4-column sticky aside.
+ */
+const HALF = "(min-width: 1024px) 15vw, (min-width: 448px) 14rem, 50vw";
+const FULL = "(min-width: 1024px) 30vw, (min-width: 448px) 28rem, 100vw";
+const TILES = [
+  { aspect: "aspect-[4/5]", ratio: "4/5", sizes: HALF, wide: false },
+  { aspect: "aspect-[4/5]", ratio: "4/5", sizes: HALF, wide: false },
+  { aspect: "aspect-video", ratio: "16/9", sizes: FULL, wide: true },
+  { aspect: "aspect-square", ratio: "1/1", sizes: HALF, wide: false },
+  { aspect: "aspect-square", ratio: "1/1", sizes: HALF, wide: false },
+];
+
+/**
+ * Community support: every programme the church runs, and how to receive or help. Beside the list,
+ * a small grid with a photo of each programme, captioned with its name.
+ */
 export default async function CommunityPage({ params }: PageProps<"/[locale]/community">) {
   const locale = (await params).locale as Locale;
   setRequestLocale(locale);
   const page = getPage("community", locale);
   const programmes = getCommunity(locale);
-  const photo = getPhoto("pantry", locale);
   const t = await getTranslations("community");
+  const tCommon = await getTranslations("common");
 
   return (
     <>
@@ -43,14 +61,25 @@ export default async function CommunityPage({ params }: PageProps<"/[locale]/com
                 </Reveal>
               ))}
             </dl>
-            <Reveal variant="photo" className="max-w-md lg:col-span-4 lg:col-start-9 lg:max-w-none lg:self-start lg:sticky lg:top-28">
-              <Photo
-                data-testid="community-programmes-photo"
-                src={photo.src}
-                alt={photo.alt}
-                sizes="(min-width: 1024px) 30vw, (min-width: 448px) 448px, 100vw"
-              />
-            </Reveal>
+            <ul
+              data-testid="community-programmes-photos"
+              className="grid max-w-md grid-cols-2 gap-3 lg:sticky lg:top-28 lg:col-span-4 lg:col-start-9 lg:max-w-none lg:self-start"
+            >
+              {programmes.map((programme, index) => {
+                const tile = TILES[index % TILES.length]!;
+                return (
+                  <li key={programme.id} data-testid={`community-programmes-photo--${programme.id}`} className={tile.wide ? "col-span-2" : undefined}>
+                    <Reveal variant="photo" delay={index * 0.08}>
+                      {programme.photo ? (
+                        <Photo src={programme.photo.src} alt={programme.photo.alt} caption={programme.title} sizes={tile.sizes} className={tile.aspect} />
+                      ) : (
+                        <Placeholder label={tCommon("photoOf", { name: programme.title })} ratio={tile.ratio} />
+                      )}
+                    </Reveal>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </Container>
       </Section>

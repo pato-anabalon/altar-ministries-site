@@ -18,7 +18,7 @@
     "communityCta": "How we serve",
     "messagesTitle": "Messages",
     "messagesAll": "All messages",
-    "messagesVideo": "Video: latest message",
+    "messagesPlay": "Play the video: {title}",
     "eventsCta": "All events",
     "noEvents": "There are no upcoming events right now. Check back soon.",
     "newsletterCta": "Subscribe",
@@ -191,7 +191,9 @@
   },
   "give": {
     "waysTitle": "Ways to give",
-    "waysPending": "Ways to give: donation method awaiting approval",
+    "offeringsTitle": "Donations and offerings",
+    "accountName": "Account name",
+    "accountNumber": "Account number",
     "towardsTitle": "Give towards",
     "seeCommunity": "See community support"
   },

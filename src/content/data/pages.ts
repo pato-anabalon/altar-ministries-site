@@ -129,9 +129,9 @@ export const pages = {
   },
   // Phase 2: pending until the client supplies each page's material (docs/PENDIENTES.md). Only
   // titles here; the missing material is shown as placeholders, never written for them.
+  // Live since the client sent the bank account (18 Dec 2026).
   give: {
     title: { en: "Give", es: "Donar" },
-    status: "pending",
   },
   opportunities: {
     title: { en: "Opportunities", es: "Oportunidades" },
@@ -143,7 +143,8 @@ export const pages = {
   },
   churches: {
     title: { en: "Our churches", es: "Nuestras iglesias" },
-    // Client prototype (Global → Our Churches).
+    // Client prototype (Global → Our Churches). Holds Viento Recio (18 Dec 2026), but stays pending
+    // for launch: its only link, "More from Global", is hidden until the client reworks that part.
     intro: {
       en: "This directory will feature formally established churches as their details are approved.",
       es: "Este directorio presentará las iglesias formalmente establecidas a medida que se aprueben sus datos.",
